@@ -148,6 +148,25 @@ test('una respuesta larga se recorta sin romper el JSON', () => {
   assert.equal(obj.truncated.characters > 30000, true);
 });
 
+// #2340 de Funnelchat: list_events no tiene perPage y el aviso lo sugería; meta perdía la firma de las entregas.
+test('el aviso de un recorte solo nombra parámetros de la acción, y meta conserva lo propio de la ruta', async () => {
+  const meta = { total: 61, active: 56, envelope_version: 'v1', signature_header: 'X-Funnelchat-Signature', signature_format: 't=<unix>,v1=<hex>' };
+  const catalogo = { data: Array.from({ length: 61 }, (_, i) => ({ type: `evento.${i}`, description: 'x'.repeat(700) })), meta };
+  const api = apiFalsa((p) => (p.path === '/api/v1/webhooks/events' ? { body: catalogo } : { body: { data: Array.from({ length: 200 }, (_, i) => ({ id: i, nota: 'y'.repeat(300) })), meta: { current_page: 1, total: 200, path: 'http://x', from: 1, to: 200, links: [] } } }));
+  const { llamar } = await conectar({ api });
+
+  const eventos = await llamar('webhooks', { action: 'list_events', params: {} });
+  assert.ok(eventos.datos.truncated.shown < 61);
+  const propios = Object.entries(tabla.tools.find((t) => t.name === 'webhooks').actions.list_events.params).filter(([, d]) => d.in === 'query').map(([k]) => k);
+  for (const k of ['perPage', 'per_page']) if (!propios.includes(k)) assert.doesNotMatch(eventos.datos.truncated.hint, new RegExp(k));
+  for (const k of propios) assert.match(eventos.datos.truncated.hint, new RegExp(k));
+  assert.deepEqual(eventos.datos.meta, meta);
+
+  const contactos = await llamar('contacts', { action: 'list', params: {} });
+  assert.match(contactos.datos.truncated.hint, /perPage/);
+  assert.deepEqual(contactos.datos.meta, { current_page: 1, total: 200 });
+});
+
 test('los listados llegan sin links ni meta.links', async () => {
   const api = apiFalsa(() => ({ body: { data: [{ id: 1 }], links: { next: 'http://x?page=2' }, meta: { current_page: 1, last_page: 3, total: 41, links: [1, 2] } } }));
   const { llamar } = await conectar({ api });

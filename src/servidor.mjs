@@ -178,25 +178,40 @@ function aQuery(nombre, valor, def) {
   return [[n, String(valor)]];
 }
 
-// Los listados de Laravel traen links y meta.links que el modelo no usa: quedan la página y el total.
+// Los listados de Laravel traen links y meta.links que el modelo no usa: se van esos y lo demás de la paginación
+// (path, from, to, prev_cursor). Lo propio de cada ruta en meta queda, como la firma de webhooks list_events.
+const META_PAGINACION = new Set(['links', 'path', 'from', 'to', 'prev_cursor']);
+
 function compactar(b) {
   if (!b || typeof b !== 'object' || !Array.isArray(b.data) || !b.meta || typeof b.meta !== 'object') return b;
   const { links, meta, ...resto } = b;
-  const pagina = {};
-  for (const k of ['current_page', 'last_page', 'per_page', 'total', 'next_cursor']) if (meta[k] !== undefined) pagina[k] = meta[k];
+  const pagina = Object.fromEntries(Object.entries(meta).filter(([k, v]) => !META_PAGINACION.has(k) && v !== undefined));
   if (links?.next || meta.next_cursor) pagina.next = true;
   return { ...resto, meta: pagina };
 }
 
+// El aviso de un recorte solo nombra lo que la acción acepta para pedir menos: perPage no existe en todas.
+function pista(accion) {
+  if (!accion) return 'Respuesta recortada: pide menos con perPage o con filtros.';
+  const params = Object.entries(accion.params || {})
+    .filter(([k, d]) => d.in === 'query' && k !== 'page')
+    .map(([k]) => k);
+  if (!params.length) return 'Respuesta recortada: esta acción no tiene parámetros para pedir menos.';
+  // perPage primero: es lo que siempre achica la respuesta; de los filtros, los primeros.
+  const orden = [...params.filter((k) => k === 'perPage'), ...params.filter((k) => k !== 'perPage')];
+  return `Respuesta recortada: pide menos con ${orden.slice(0, 6).join(', ')}.`;
+}
+
 // Una respuesta que no entra se recorta sin romper el JSON: de una lista quedan los primeros elementos.
-export function recortar(cuerpo, max = MAX_RESPUESTA) {
+export function recortar(cuerpo, max = MAX_RESPUESTA, accion = undefined) {
   const t = texto(cuerpo);
   if (t.length <= max) return t;
+  const hint = pista(accion);
   const lista = Array.isArray(cuerpo) ? cuerpo : Array.isArray(cuerpo?.data) ? cuerpo.data : null;
   if (lista) {
     const arma = (n) => {
       const parte = lista.slice(0, n);
-      const aviso = { shown: n, of: lista.length, hint: 'Respuesta recortada: pide menos con perPage o con filtros.' };
+      const aviso = { shown: n, of: lista.length, hint };
       return Array.isArray(cuerpo) ? { data: parte, truncated: aviso } : { ...cuerpo, data: parte, truncated: aviso };
     };
     let n = lista.length;
@@ -204,7 +219,7 @@ export function recortar(cuerpo, max = MAX_RESPUESTA) {
     if (n > 0) return texto(arma(n));
   }
   return texto({
-    truncated: { characters: t.length, hint: 'Respuesta recortada: pide menos con perPage o con filtros.' },
+    truncated: { characters: t.length, hint },
     preview: t.slice(0, max - 200),
   });
 }
@@ -230,7 +245,7 @@ async function ejecutar(ctx, a, valores) {
   }
   let cuerpo = r.body === null || r.body === '' ? { status: r.status, ok: true } : compactar(r.body);
   if (r.deprecation) cuerpo = { ...(typeof cuerpo === 'object' && !Array.isArray(cuerpo) ? cuerpo : { data: cuerpo }), deprecation: r.deprecation };
-  return ok(recortar(cuerpo));
+  return ok(recortar(cuerpo, MAX_RESPUESTA, a));
 }
 
 // ---------- status ----------
