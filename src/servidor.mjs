@@ -33,16 +33,29 @@ export function instrucciones({ readOnly = false } = {}) {
 const accionesVisibles = (tool, readOnly) =>
   Object.fromEntries(Object.entries(tool.actions).filter(([, a]) => !readOnly || a.read_only));
 
+// Lo mínimo para llamar una acción sin pedir help: cuáles leen y cuáles escriben, y los params
+// obligatorios de cada una entre paréntesis («get(device)»).
+export function resumenAcciones(acciones) {
+  const firma = ([n, a]) => (a.required.length ? `${n}(${a.required.join(', ')})` : n);
+  const lista = Object.entries(acciones);
+  const leen = lista.filter(([, a]) => a.read_only).map(firma);
+  const escriben = lista.filter(([, a]) => !a.read_only).map(firma);
+  return [leen.length ? `Leen: ${leen.join(', ')}.` : '', escriben.length ? `Escriben: ${escriben.join(', ')}.` : '', 'Entre paréntesis, lo obligatorio de params.']
+    .filter(Boolean)
+    .join(' ');
+}
+
 export function definiciones({ readOnly = false } = {}) {
   const recursos = [];
   for (const t of tabla.tools) {
-    const acciones = Object.values(accionesVisibles(t, readOnly));
+    const visibles = accionesVisibles(t, readOnly);
+    const acciones = Object.values(visibles);
     if (!acciones.length) continue;
     const soloLectura = acciones.every((a) => a.read_only);
     const destructiva = acciones.some((a) => a.destructive);
     const properties = {
-      action: { type: 'string', enum: ['help', ...Object.keys(accionesVisibles(t, readOnly))] },
-      params: { type: 'object', description: 'Parámetros de la acción (ver help).' },
+      action: { type: 'string', enum: ['help', ...Object.keys(visibles)], description: resumenAcciones(visibles) },
+      params: { type: 'object', description: 'Parámetros de la acción. Tipos, opcionales y un ejemplo: action=help con params.action.' },
     };
     if (destructiva) properties.confirm = { type: 'boolean', description: 'true solo con el sí de la persona.' };
     // Lo que no se dice vale lo que dice el protocolo: readOnlyHint false, destructiveHint true y
@@ -134,6 +147,7 @@ export function ayuda(tool, cual, { readOnly = false } = {}) {
   const linea = (n) => {
     const p = a.params[n];
     let s = p.type;
+    if (p.max !== undefined) s += ` ≤ ${p.max}`;
     if (p.enum) s += ` ∈ ${p.enum.join('|')}`;
     if (p.desc) s += ` — ${p.desc}`;
     return [n, s];
@@ -210,25 +224,40 @@ function aQuery(nombre, valor, def) {
   return [[n, String(valor)]];
 }
 
-// Los listados de Laravel traen links y meta.links que el modelo no usa: quedan la página y el total.
+// Los listados de Laravel traen links y meta.links que el modelo no usa: se van esos y lo demás de la paginación
+// (path, from, to, prev_cursor). Lo propio de cada ruta en meta queda, como la firma de webhooks list_events.
+const META_PAGINACION = new Set(['links', 'path', 'from', 'to', 'prev_cursor']);
+
 function compactar(b) {
   if (!b || typeof b !== 'object' || !Array.isArray(b.data) || !b.meta || typeof b.meta !== 'object') return b;
   const { links, meta, ...resto } = b;
-  const pagina = {};
-  for (const k of ['current_page', 'last_page', 'per_page', 'total', 'next_cursor']) if (meta[k] !== undefined) pagina[k] = meta[k];
+  const pagina = Object.fromEntries(Object.entries(meta).filter(([k, v]) => !META_PAGINACION.has(k) && v !== undefined));
   if (links?.next || meta.next_cursor) pagina.next = true;
   return { ...resto, meta: pagina };
 }
 
+// El aviso de un recorte solo nombra lo que la acción acepta para pedir menos: perPage no existe en todas.
+function pista(accion) {
+  if (!accion) return 'Respuesta recortada: pide menos con perPage o con filtros.';
+  const params = Object.entries(accion.params || {})
+    .filter(([k, d]) => d.in === 'query' && k !== 'page')
+    .map(([k]) => k);
+  if (!params.length) return 'Respuesta recortada: esta acción no tiene parámetros para pedir menos.';
+  // perPage primero: es lo que siempre achica la respuesta; de los filtros, los primeros.
+  const orden = [...params.filter((k) => k === 'perPage'), ...params.filter((k) => k !== 'perPage')];
+  return `Respuesta recortada: pide menos con ${orden.slice(0, 6).join(', ')}.`;
+}
+
 // Una respuesta que no entra se recorta sin romper el JSON: de una lista quedan los primeros elementos.
-export function recortar(cuerpo, max = MAX_RESPUESTA) {
+export function recortar(cuerpo, max = MAX_RESPUESTA, accion = undefined) {
   const t = texto(cuerpo);
   if (t.length <= max) return t;
+  const hint = pista(accion);
   const lista = Array.isArray(cuerpo) ? cuerpo : Array.isArray(cuerpo?.data) ? cuerpo.data : null;
   if (lista) {
     const arma = (n) => {
       const parte = lista.slice(0, n);
-      const aviso = { shown: n, of: lista.length, hint: 'Respuesta recortada: pide menos con perPage o con filtros.' };
+      const aviso = { shown: n, of: lista.length, hint };
       return Array.isArray(cuerpo) ? { data: parte, truncated: aviso } : { ...cuerpo, data: parte, truncated: aviso };
     };
     let n = lista.length;
@@ -236,7 +265,7 @@ export function recortar(cuerpo, max = MAX_RESPUESTA) {
     if (n > 0) return texto(arma(n));
   }
   return texto({
-    truncated: { characters: t.length, hint: 'Respuesta recortada: pide menos con perPage o con filtros.' },
+    truncated: { characters: t.length, hint },
     preview: t.slice(0, max - 200),
   });
 }
@@ -262,7 +291,7 @@ async function ejecutar(ctx, a, valores) {
   }
   let cuerpo = r.body === null || r.body === '' ? { status: r.status, ok: true } : compactar(r.body);
   if (r.deprecation) cuerpo = { ...(typeof cuerpo === 'object' && !Array.isArray(cuerpo) ? cuerpo : { data: cuerpo }), deprecation: r.deprecation };
-  return ok(recortar(cuerpo));
+  return ok(recortar(cuerpo, MAX_RESPUESTA, a));
 }
 
 // ---------- status ----------
@@ -333,8 +362,28 @@ async function estado(ctx) {
   else if (ctx.readOnly) out.next_step = 'Solo lectura: mira mensajes, contactos y conversaciones; para mandar, usa el MCP sin --read-only.';
   else if (wh.ok && !subs.length)
     out.next_step = 'Crea un webhook para saber qué pasa con tus mensajes: webhooks action=create con events message.received y message.status_changed.';
-  else out.next_step = `Listo para mandar: messages action=send params.device_id=${conectados[0].id}, phone y text.`;
+  else out.next_step = pasoParaMandar(conectados);
   return ok(out);
+}
+
+// Un número oficial (Cloud API de Meta: connection coexistence o dedicated) manda texto libre solo
+// dentro de las 24 h desde que el contacto escribió; a un teléfono nuevo le responde 422
+// window_closed. Para el ejemplo de texto libre va un QR si hay; si no, la plantilla.
+const esOficial = (d) => (d.connection ? d.connection !== 'qr' : d.provider === 2);
+
+function pasoParaMandar(conectados) {
+  const qr = conectados.find((d) => !esOficial(d));
+  const oficial = conectados.find(esOficial);
+  const tipo = (d) => (d.connection ? ` (connection ${d.connection})` : '');
+  if (qr) {
+    const aviso = oficial ? ` Por el oficial ${oficial.id}, a un teléfono nuevo va una plantilla aprobada: messages action=send_template params.device=${oficial.id}.` : '';
+    return `Listo para mandar por ${qr.id}${tipo(qr)}: messages action=send params.device_id=${qr.id}, phone y text.${aviso}`;
+  }
+  return (
+    `Listo para mandar por el número oficial ${oficial.id}${tipo(oficial)}: a un teléfono nuevo, o que no te escribió en las últimas 24 h, ` +
+    `solo sale una plantilla aprobada: messages action=send_template params.device=${oficial.id}, template (templates action=list params.status=APPROVED params.deviceId=${oficial.id}) y phone. ` +
+    'El texto libre (messages action=send) solo va dentro de esas 24 h.'
+  );
 }
 
 // ---------- servidor ----------
@@ -392,24 +441,29 @@ export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = f
     }
     if (!esObjeto(params)) return error({ error: 'invalid_params', message: 'params tiene que ser un objeto, como {"device_id": "dev_…"}.' });
 
+    // Una escritura en el modo de solo lectura está bloqueada, no falta: lo mismo al llamarla y en su help.
+    const bloqueada = (cual) =>
+      readOnly && propia(tool.actions, cual)
+        ? error({ error: 'read_only', message: `${name}.${cual} cambia datos y este servidor es de solo lectura.`, actions: listaAcciones })
+        : null;
+
     if (accion === 'help') {
       const cual = params.action;
       if (cual === undefined) return ok(ayuda(tool, null, { readOnly }));
+      if (typeof cual !== 'string') return error({ error: 'invalid_params', message: `params.action tiene que ser el nombre de una acción, como "${listaAcciones[1]}".` });
       const h = ayuda(tool, cual, { readOnly });
       if (h) return ok(h);
-      const p = parecido(String(cual), Object.keys(acciones));
+      const b = bloqueada(cual);
+      if (b) return b;
+      const p = parecido(cual, Object.keys(acciones));
       return error({ error: 'unknown_action', message: `${name} no tiene la acción ${cual}.`, ...(p ? { did_you_mean: p } : {}), actions: Object.keys(acciones) });
     }
     const a = propia(acciones, accion);
     if (!a) {
+      const b = bloqueada(accion);
+      if (b) return b;
       const p = parecido(accion, Object.keys(acciones));
-      const soloLectura = readOnly && propia(tool.actions, accion);
-      return error({
-        error: soloLectura ? 'read_only' : 'unknown_action',
-        message: soloLectura ? `${name}.${accion} cambia datos y este servidor es de solo lectura.` : `${name} no tiene la acción ${accion}.`,
-        ...(p && !soloLectura ? { did_you_mean: p } : {}),
-        actions: listaAcciones,
-      });
+      return error({ error: 'unknown_action', message: `${name} no tiene la acción ${accion}.`, ...(p ? { did_you_mean: p } : {}), actions: listaAcciones });
     }
 
     const v = validarParams(a, params);

@@ -187,7 +187,11 @@ test('--read-only: ninguna escritura en la lista ni en la llamada, tampoco el QR
       assert.equal(r.datos.error, 'read_only', `${tool}.${args.action}`);
     }
     const h = await llamar(soloLectura, 'messages', { action: 'help', params: { action: 'send' } });
-    assert.equal(h.datos.error, 'unknown_action');
+    assert.equal(h.datos.error, 'read_only');
+    for (const action of ['refresh_health', 'test_capi']) {
+      const r = await llamar(soloLectura, 'numbers', { action, params: { device: SEMILLA.oficial } });
+      assert.equal(r.datos.error, 'read_only', `numbers.${action}`);
+    }
   });
 });
 

@@ -172,3 +172,32 @@ test('una entrada de diseno.json que no corresponde a ninguna llamada frena la g
   assert.throws(() => generar(specVieja(), disenoMini({ ejemplos: { 'templates.no_existe': {} } })), /ejemplos sin llamada/);
   assert.throws(() => generar(specVieja(), disenoMini({ nombres: { 'GET /api/v1/otra': 'x' } })), /nombres sin llamada/);
 });
+
+test('escrituras_por_get saca de --read-only un GET que guarda algo, y avisa o frena cuando sobra', () => {
+  const probar = (marca) => ({
+    '/api/v1/templates/{template}/check': {
+      get: {
+        tags: ['Plantillas'],
+        summary: 'Probar una plantilla con Meta',
+        ...(marca ? { 'x-fc-access': marca } : {}),
+        parameters: [{ name: 'template', in: 'path', required: true, schema: { type: 'string' } }],
+      },
+    },
+  });
+  const clave = 'GET /api/v1/templates/{template}/check';
+  const accion = (r) => Object.values(r.tools[0].actions).find((a) => a.method === 'GET');
+  assert.equal(accion(generar(specVieja(probar()), disenoMini())).read_only, true);
+  const escribe = generar(specVieja(probar()), disenoMini({ escrituras_por_get: { [clave]: 'Guarda lo que respondió Meta.' } }));
+  assert.equal(accion(escribe).read_only, false);
+  assert.equal(escribe.avisos.some((x) => x.startsWith('escrituras_por_get')), false);
+  // La spec ya lo marca con x-fc-access write: sigue fuera y avisa que sobra.
+  const marcada = generar(specVieja(probar('write')), disenoMini({ escrituras_por_get: { [clave]: 'x' } }));
+  assert.equal(accion(marcada).read_only, false);
+  assert.ok(marcada.avisos.some((x) => x.startsWith('escrituras_por_get') && x.includes('se puede borrar')));
+  assert.throws(() => generar(specVieja(), disenoMini({ escrituras_por_get: { [clave]: 'x' } })), /escrituras_por_get sin llamada/);
+  assert.throws(() => generar(specVieja(), disenoMini({ escrituras_por_get: { 'POST /api/v1/templates': 'x' } })), /no es un GET/);
+  assert.throws(
+    () => generar(specVieja(probar()), disenoMini({ escrituras_por_get: { [clave]: 'x' }, lecturas_por_post: { [clave]: 'x' } })),
+    /en escrituras_por_get y en lecturas_por_post/,
+  );
+});

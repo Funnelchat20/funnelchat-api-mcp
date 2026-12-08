@@ -211,6 +211,18 @@ test('--read-only: sin escrituras en la lista y sin llegar al sandbox', opciones
   assert.equal(l.isError, false, l.txt);
 });
 
+test('status no sugiere texto libre por el número oficial del sandbox (#2349)', opciones, async () => {
+  await reiniciar();
+  // Con un webhook, status llega al paso de mandar.
+  const wh = await sandbox('/api/v1/webhooks', { method: 'POST', body: { url: 'https://example.com/hook', events: ['message.received'] } });
+  assert.equal(wh.status, 201, JSON.stringify(wh.body));
+  const st = await llamar(stdio, 'status');
+  assert.equal(st.isError, false, st.txt);
+  assert.match(st.datos.next_step, new RegExp(`messages action=send params\\.device_id=${SEMILLA.qr}`));
+  assert.match(st.datos.next_step, new RegExp(`oficial ${SEMILLA.oficial}.*send_template`));
+  await reiniciar();
+});
+
 test('search_docs y status por HTTP', opciones, async () => {
   const d = await llamar(stdio, 'search_docs', { query: 'ventana de 24 horas plantilla', limit: 3 });
   assert.equal(d.datos.results.length, 3);

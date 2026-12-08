@@ -395,9 +395,10 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
   const noDestructivas = sinComentarios(diseno.no_destructivas);
   const envios = sinComentarios(diseno.envios);
   const lecturasPost = sinComentarios(diseno.lecturas_por_post);
+  const escriturasGet = sinComentarios(diseno.escrituras_por_get);
   const parches = sinComentarios(diseno.parches);
   const ejemplos = sinComentarios(diseno.ejemplos);
-  const usados = { nombres: new Set(), destructivas: new Set(), noDestructivas: new Set(), envios: new Set(), lecturas: new Set(), parches: new Set(), ejemplos: new Set() };
+  const usados = { nombres: new Set(), destructivas: new Set(), noDestructivas: new Set(), envios: new Set(), lecturas: new Set(), escrituras: new Set(), parches: new Set(), ejemplos: new Set() };
 
   // Las operaciones de la spec, por grupo del portal (tags[0]).
   const porGrupo = new Map();
@@ -445,6 +446,7 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
         params[nom] = { in: p.in, type: forma(s), schema: esquema(s) };
         const e = enumDe(s);
         if (e?.length) params[nom].enum = e;
+        if (typeof ref(s).maximum === 'number') params[nom].max = ref(s).maximum;
         const d = corta(p.description || ref(s).description);
         if (d) params[nom].desc = d;
         if (p.name.endsWith('[]')) params[nom].brackets = true;
@@ -469,6 +471,7 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
             params[k] = { in: 'body', type: forma(v), schema: esquema(v) };
             const e = enumDe(v);
             if (e?.length) params[k].enum = e;
+            if (typeof ref(v).maximum === 'number') params[k].max = ref(v).maximum;
             const d = corta(ref(v).description);
             if (d) params[k].desc = d;
             props[k] = v;
@@ -559,6 +562,14 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
 
       // Un GET que la spec marca con x-fc-access write no es una lectura: el QR de un número da su control.
       let lectura = metodo === 'GET' && op['x-fc-access'] !== 'write';
+      // Y uno que la spec no marca pero guarda algo lo dice diseno.json.
+      if (escriturasGet[clave]) {
+        usados.escrituras.add(clave);
+        if (metodo !== 'GET') throw new Error(`diseno.json escrituras_por_get: «${clave}» no es un GET`);
+        if (lecturasPost[clave]) throw new Error(`diseno.json: «${clave}» está en escrituras_por_get y en lecturas_por_post`);
+        if (op['x-fc-access'] === 'write') avisos.push(`escrituras_por_get: la spec ya marca «${clave}» con x-fc-access write; se puede borrar de diseno.json`);
+        lectura = false;
+      }
       if (lecturasPost[clave]) {
         usados.lecturas.add(clave);
         lectura = true;
@@ -586,6 +597,9 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
           for (const n of ['phone', 'text', 'name', 'url', 'client_reference']) {
             if (params[n]?.in === 'body' && !(n in ej) && Object.keys(ej).length < 5) ej[n] = ejemplo(props[n] || {}, n);
           }
+          // Un listado sin obligatorios muestra al menos cómo se pide el tamaño de la página.
+          const pagina = ['perPage', 'per_page'].find((n) => params[n]?.in === 'query');
+          if (!Object.keys(ej).length && pagina) ej[pagina] = ref(props[pagina]).default ?? 25;
         }
         // Lo que se dejó de ofrecer no sale en el ejemplo.
         for (const k of Object.keys(quitados)) if (!quitados[k].valores) delete ej[k];
@@ -629,6 +643,7 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
   sobran(noDestructivas, usados.noDestructivas, 'no_destructivas');
   sobran(envios, usados.envios, 'envios');
   sobran(lecturasPost, usados.lecturas, 'lecturas_por_post');
+  sobran(escriturasGet, usados.escrituras, 'escrituras_por_get');
   sobran(parches, usados.parches, 'parches');
   sobran(ejemplos, usados.ejemplos, 'ejemplos');
 
