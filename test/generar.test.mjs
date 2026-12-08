@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { corta, generar, motivoDeLaSpec } from '../scripts/generar.mjs';
+import { corta, generar, motivoDeLaSpec, nombreCanonico } from '../scripts/generar.mjs';
 
 const raiz = new URL('..', import.meta.url).pathname;
 const diseno = JSON.parse(readFileSync(new URL('../diseno.json', import.meta.url), 'utf8'));
@@ -24,6 +24,60 @@ test('motivoDeLaSpec() lee el aviso «No se puede deshacer» hasta el párrafo s
   assert.equal(motivoDeLaSpec({ description: '> ⚠️ **No se puede deshacer:** la nota se borra.\n\n**Permiso requerido:** x' }), 'La nota se borra.');
   assert.equal(motivoDeLaSpec({ description: '**Permiso requerido:** x\n\nBorra un borrador.' }), null);
   assert.equal(motivoDeLaSpec({}), null);
+});
+
+// #2346: un nombre por concepto, en snake_case; el id de la ruta con _id (o _uid si es un uid).
+test('nombreCanonico() pasa a snake_case y le pone _id al id de la ruta', () => {
+  assert.equal(nombreCanonico('perPage', { in: 'query' }), 'per_page');
+  assert.equal(nombreCanonico('per_page', { in: 'query' }), 'per_page');
+  assert.equal(nombreCanonico('tagIds', { in: 'body' }), 'tag_ids');
+  assert.equal(nombreCanonico('deviceId', { in: 'query' }), 'device_id');
+  assert.equal(nombreCanonico('whatsApp_business_app', { in: 'body' }), 'whatsapp_business_app');
+  assert.equal(nombreCanonico('device', { in: 'path', desc: 'Id del número (dev_…)' }), 'device_id');
+  assert.equal(nombreCanonico('kanbanSetting', { in: 'path' }), 'kanban_setting_id');
+  assert.equal(nombreCanonico('group', { in: 'path', desc: 'uid del grupo' }), 'group_uid');
+  assert.equal(nombreCanonico('familyId', { in: 'path' }), 'family_id');
+  assert.equal(nombreCanonico('id', { in: 'path' }), 'id');
+  assert.equal(nombreCanonico('platform', { in: 'path', enum: ['stripe'] }), 'platform');
+  // Un campo del cuerpo no es un id de la ruta.
+  assert.equal(nombreCanonico('template', { in: 'body' }), 'template');
+});
+
+test('dos nombres de la API para lo mismo quedan en uno: el que no es alias, o el id de la ruta que va también en el cuerpo', () => {
+  const spec = {
+    openapi: '3.1.0',
+    paths: {
+      '/api/v1/contacts/{contact}/message': {
+        post: {
+          tags: ['Mensajes'],
+          summary: 'Mandar a un contacto',
+          parameters: [{ name: 'contact', in: 'path', required: true, schema: { type: 'string' } }],
+          requestBody: { content: { 'application/json': { schema: { type: 'object', properties: { contact_id: { type: 'string', description: 'El mismo contacto de la ruta.' }, text: { type: 'string' } }, required: ['contact_id'] } } } },
+        },
+      },
+      '/api/v1/webhooks': {
+        get: {
+          tags: ['Webhooks'],
+          summary: 'Listar',
+          'x-fc-listing': true,
+          parameters: [
+            { name: 'perPage', in: 'query', schema: { type: 'integer' } },
+            { name: 'per_page', in: 'query', description: 'Nombre anterior de perPage.', schema: { type: 'integer' } },
+          ],
+        },
+      },
+    },
+  };
+  const d = { tools: [{ name: 'messages', title: 'M', description: 'M', grupos: ['Mensajes'], quitar: ['contacts', 'message'] }, { name: 'webhooks', title: 'W', description: 'W', grupos: ['Webhooks'], quitar: ['webhooks'] }] };
+  const { tools } = generar(spec, d);
+  const mandar = tools[0].actions.create;
+  assert.deepEqual(Object.keys(mandar.params), ['contact_id', 'text']);
+  assert.equal(mandar.params.contact_id.api, 'contact');
+  assert.equal(mandar.params.contact_id.copia, 'contact_id');
+  assert.deepEqual(mandar.required, ['contact_id']);
+  const listar = tools[1].actions.list;
+  assert.deepEqual(Object.keys(listar.params), ['per_page']);
+  assert.equal(listar.params.per_page.api, 'perPage');
 });
 
 test('generated/tabla.json está al día con la spec y diseno.json', () => {

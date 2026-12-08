@@ -64,17 +64,17 @@ test('cada lectura, llamada solo con los obligatorios que dice el schema, pasa l
   assert.equal(n, 141);
 });
 
-test('help da el tope de perPage, y los listados sin obligatorios traen un ejemplo con el tamaño de página', async () => {
+test('help da el tope de per_page, y los listados sin obligatorios traen un ejemplo con el tamaño de página', async () => {
   const { llamar } = await conectar();
   const tags = await llamar('tags', { action: 'help', params: { action: 'list' } });
-  assert.equal(tags.datos.optional.perPage, 'integer ≤ 100 — Elementos por página');
-  assert.deepEqual(tags.datos.example, { action: 'list', params: { perPage: 25 } });
+  assert.equal(tags.datos.optional.per_page, 'integer ≤ 100 — Elementos por página');
+  assert.deepEqual(tags.datos.example, { action: 'list', params: { per_page: 25 } });
   // Sin maximum en la spec, help no inventa un tope.
   const numeros = await llamar('numbers', { action: 'help', params: { action: 'list' } });
-  assert.equal(numeros.datos.optional.perPage, 'integer');
+  assert.equal(numeros.datos.optional.per_page, 'integer');
   for (const t of tabla.tools) {
     for (const [n, a] of Object.entries(t.actions)) {
-      const pagina = ['perPage', 'per_page'].find((k) => a.params[k]?.in === 'query');
+      const pagina = ['per_page', 'page_size'].find((k) => a.params[k]?.in === 'query');
       if (pagina) assert.notDeepEqual(a.example, {}, `${t.name}.${n}: sin ejemplo`);
       // Un ejemplo vacío solo queda donde no hay nada obligatorio, y todo ejemplo pasa la validación.
       if (!Object.keys(a.example).length) assert.deepEqual(a.required, [], `${t.name}.${n}`);

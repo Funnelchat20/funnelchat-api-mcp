@@ -98,10 +98,12 @@ after(async () => {
 
 test('parámetros mal escritos: unknown_params con la sugerencia, nunca una llamada a medias', opciones, async () => {
   await sinTocarElSandbox(async () => {
-    const s = await llamar(stdio, 'messages', { action: 'send', params: { device: SEMILLA.qr, to: '5491155550000', message: 'Hola' } });
+    const s = await llamar(stdio, 'messages', { action: 'send', params: { device_id: SEMILLA.qr, phon: '5491155550000', message: 'Hola' } });
     assert.equal(s.datos.error, 'unknown_params');
-    assert.equal(s.datos.did_you_mean.device, 'device_id');
-    assert.ok(s.datos.help.required.device_id, 'trae el help');
+    assert.deepEqual(s.datos.unknown, ['phon', 'message']);
+    assert.equal(s.datos.did_you_mean.phon, 'phone');
+    assert.equal(s.datos.help, undefined, 'sin el help entero');
+    assert.match(s.datos.hint, /messages action=help params\.action=send/);
     const b = await llamar(stdio, 'contacts', { action: 'delete', params: { all: true, name: 'Ana' }, confirm: true });
     assert.equal(b.datos.error, 'unknown_params', 'un borrado no se queda sin su filtro');
     const l = await llamar(stdio, 'contacts', { action: 'list', params: { country: 'AR' } });

@@ -2,7 +2,7 @@
 
 El servidor MCP de la API pública de Funnelchat. Con él, tu asistente (Claude Code, Cursor u otro cliente MCP) usa tus números de WhatsApp, tus mensajes, contactos, plantillas, grupos y webhooks con tu clave de API: los mismos permisos, límites y errores que la API.
 
-Cubre todas las llamadas que publica el [portal de desarrolladores](https://developers-portal.funnelchat.app/docs/) con 20 tools, unos 5.500 tokens en total (3.800 con `--read-only`).
+Cubre todas las llamadas que publica el [portal de desarrolladores](https://developers-portal.funnelchat.app/docs/) con 20 tools, unos 5.600 tokens en total (3.800 con `--read-only`).
 
 ## Antes de empezar
 
@@ -86,7 +86,9 @@ Cada tool agrupa las llamadas de un recurso y recibe `action`, `params` y, en lo
 { "action": "send", "params": { "device_id": "dev_…", "phone": "5491122334455", "text": "Hola, Ana" } }
 ```
 
-El schema de cada tool ya dice qué acciones leen y cuáles escriben, con lo obligatorio de `params` entre paréntesis: `get(device)`, `reserve_username(device, username)`. `help` lista las acciones del tool; con `params.action` da todos los parámetros de una (tipos, opcionales y los topes que trae la spec, como `perPage ≤ 100`) y su ejemplo.
+El schema de cada tool ya dice qué acciones leen y cuáles escriben, con lo obligatorio de `params` entre paréntesis: `get(device_id)`, `reserve_username(device_id, username)`. `help` lista las acciones del tool; con `params.action` da todos los parámetros de una (tipos, opcionales y los topes que trae la spec, como `per_page ≤ 100`) y su ejemplo.
+
+Los parámetros tienen un solo nombre en todos los tools, en snake_case: `per_page`, `device_id`, `contact_id`, `tag_ids`, `date_from`. El nombre que usa la API (`perPage`, `device`, `deviceId`, `tagIds`, `dateFrom`) también vale: el MCP lo traduce al llamar.
 
 <!-- TOOLS:INICIO (lo escribe npm run generate) -->
 
@@ -119,7 +121,7 @@ Generado desde la spec del portal v0.7.0-54-g5c9ed62 (sha256 `b98c53bd7dc1…`):
 
 ### Antes de llamar a la API
 
-- **Los parámetros se revisan contra la spec**: nombres, obligatorios, tipos y valores permitidos. Si sobra o falta algo, la llamada no sale y el error dice qué corregir, con el `help` de la acción. Un filtro mal escrito nunca devuelve la lista entera.
+- **Los parámetros se revisan contra la spec**: nombres, obligatorios, tipos y valores permitidos. Si sobra o falta algo, la llamada no sale y el error dice qué corregir (el parámetro, el nombre parecido si lo hay y cómo pedir el `help`). Un filtro mal escrito nunca devuelve la lista entera.
 - **Lo que no se deshace pide `confirm: true`**: mandar un WhatsApp (un mensaje, una plantilla, una tarjeta de contacto o un formulario, reenviar o escribirle a un grupo), borrar contactos, etiquetas o campos, cancelar una difusión o un envío programado, borrar una campaña, desconectar o borrar un número, sacar personas de un grupo… Sin `confirm`, el MCP no llama a la API y le pide al asistente que te pregunte primero, con la pregunta corta que trae en `ask` (en un envío, dice qué se manda y a quién). `help` marca esas acciones con «no se deshace».
 - **`--read-only`** deja solo las lecturas: no crea, no cambia ni borra nada, y tampoco da el QR de un número, porque con él se toma el control del número. Deja fuera también lo que le pregunta a Meta y guarda la respuesta (`numbers` `refresh_health` y `test_capi`). Una acción que escribe responde `read_only`, también en su `help`.
 
