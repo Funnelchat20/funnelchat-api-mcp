@@ -551,7 +551,7 @@
      "grupo": "Números",
      "permission": "accounts:write",
      "purpose": "Sirve para pedirle a Meta la salud actualizada de un número; la respuesta indica si se refrescó de verdad o si devolvió el dato previo por la espera de 60 segundos u otra actualización en curso",
-     "read_only": true,
+     "read_only": false,
      "destructive": false,
      "body": null,
      "required": [
@@ -915,7 +915,7 @@
      "grupo": "Conversions API",
      "permission": "accounts:read",
      "purpose": "Úsalo para verificar la conexión con Conversions API: chequea los permisos del token y que el WABA tenga dataset, sin enviar eventos de prueba, y te da el link al Events Manager",
-     "read_only": true,
+     "read_only": false,
      "destructive": false,
      "body": null,
      "required": [
