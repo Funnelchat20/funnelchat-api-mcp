@@ -33,16 +33,29 @@ export function instrucciones({ readOnly = false } = {}) {
 const accionesVisibles = (tool, readOnly) =>
   Object.fromEntries(Object.entries(tool.actions).filter(([, a]) => !readOnly || a.read_only));
 
+// Lo mínimo para llamar una acción sin pedir help: cuáles leen y cuáles escriben, y los params
+// obligatorios de cada una entre paréntesis («get(device)»).
+export function resumenAcciones(acciones) {
+  const firma = ([n, a]) => (a.required.length ? `${n}(${a.required.join(', ')})` : n);
+  const lista = Object.entries(acciones);
+  const leen = lista.filter(([, a]) => a.read_only).map(firma);
+  const escriben = lista.filter(([, a]) => !a.read_only).map(firma);
+  return [leen.length ? `Leen: ${leen.join(', ')}.` : '', escriben.length ? `Escriben: ${escriben.join(', ')}.` : '', 'Entre paréntesis, lo obligatorio de params.']
+    .filter(Boolean)
+    .join(' ');
+}
+
 export function definiciones({ readOnly = false } = {}) {
   const recursos = [];
   for (const t of tabla.tools) {
-    const acciones = Object.values(accionesVisibles(t, readOnly));
+    const visibles = accionesVisibles(t, readOnly);
+    const acciones = Object.values(visibles);
     if (!acciones.length) continue;
     const soloLectura = acciones.every((a) => a.read_only);
     const destructiva = acciones.some((a) => a.destructive);
     const properties = {
-      action: { type: 'string', enum: ['help', ...Object.keys(accionesVisibles(t, readOnly))] },
-      params: { type: 'object', description: 'Parámetros de la acción (ver help).' },
+      action: { type: 'string', enum: ['help', ...Object.keys(visibles)], description: resumenAcciones(visibles) },
+      params: { type: 'object', description: 'Parámetros de la acción. Tipos, opcionales y un ejemplo: action=help con params.action.' },
     };
     if (destructiva) properties.confirm = { type: 'boolean', description: 'true solo con el sí de la persona.' };
     // Lo que no se dice vale lo que dice el protocolo: readOnlyHint false, destructiveHint true y
@@ -102,6 +115,7 @@ export function ayuda(tool, cual, { readOnly = false } = {}) {
   const linea = (n) => {
     const p = a.params[n];
     let s = p.type;
+    if (p.max !== undefined) s += ` ≤ ${p.max}`;
     if (p.enum) s += ` ∈ ${p.enum.join('|')}`;
     if (p.desc) s += ` — ${p.desc}`;
     return [n, s];

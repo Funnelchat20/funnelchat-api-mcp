@@ -957,7 +957,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "page": {
        "in": "query",
@@ -969,7 +970,9 @@
        }
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     }
    }
@@ -1047,7 +1050,9 @@
        }
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "create": {
@@ -1144,6 +1149,7 @@
          "null"
         ]
        },
+       "max": 10080,
        "desc": "Minutos de vida del link"
       }
      },
@@ -2511,6 +2517,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Puntaje mínimo, de 0 a 100"
       },
       "leadScoreMax": {
@@ -2521,6 +2528,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Puntaje máximo, de 0 a 100"
       },
       "leadScoreDisqualified": {
@@ -2618,6 +2626,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "orderBy": {
@@ -2982,6 +2991,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       }
      },
@@ -3021,6 +3031,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "orderBy": {
@@ -3070,7 +3081,9 @@
        "desc": "Número de página"
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "create_quick_reply": {
@@ -3823,6 +3836,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Puntaje mínimo, incluido"
       },
       "lead_score_max": {
@@ -3833,6 +3847,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Puntaje máximo, incluido"
       },
       "lead_score_disqualified": {
@@ -4010,6 +4025,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "orderBy": {
@@ -4538,6 +4554,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "page": {
@@ -4971,6 +4988,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "page": {
@@ -5106,6 +5124,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Movimientos por página"
       },
       "cursor": {
@@ -5183,6 +5202,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Puntaje mínimo de hot"
       },
       "warm_threshold": {
@@ -5193,6 +5213,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Puntaje mínimo de warm"
       },
       "min_signals": {
@@ -5203,6 +5224,7 @@
          "integer"
         ]
        },
+       "max": 20,
        "desc": "Señales mínimas para clasificar"
       },
       "hysteresis": {
@@ -5213,6 +5235,7 @@
          "integer"
         ]
        },
+       "max": 25,
        "desc": "Margen que protege la categoría del decaimiento"
       },
       "decay_enabled": {
@@ -5744,6 +5767,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "page": {
@@ -5802,6 +5826,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "orderBy": {
@@ -5853,7 +5878,9 @@
        "desc": "Número de página"
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "create": {
@@ -6045,6 +6072,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "orderBy": {
@@ -6278,6 +6306,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Puntaje mínimo, de 0 a 100"
       },
       "leadScoreMax": {
@@ -6288,6 +6317,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Puntaje máximo, de 0 a 100"
       },
       "leadScoreDisqualified": {
@@ -6563,6 +6593,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "page": {
@@ -6655,6 +6686,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "orderBy": {
@@ -6706,7 +6738,9 @@
        "desc": "Número de página"
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "create": {
@@ -7933,6 +7967,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Plantillas por página"
       },
       "orderBy": {
@@ -8117,7 +8152,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "status": {
        "in": "query",
@@ -8211,7 +8247,9 @@
        }
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "list_live": {
@@ -8254,7 +8292,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "name": {
        "in": "query",
@@ -8313,7 +8352,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "name": {
        "in": "query",
@@ -8383,7 +8423,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       }
      },
      "example": {
@@ -8610,7 +8651,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "page": {
        "in": "query",
@@ -8861,7 +8903,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "page": {
        "in": "query",
@@ -8951,7 +8994,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "start_date": {
        "in": "query",
@@ -9238,7 +9282,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       }
      },
      "example": {
@@ -10066,7 +10111,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "sortBy": {
        "in": "query",
@@ -10116,7 +10162,9 @@
        }
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "create": {
@@ -10271,7 +10319,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "group_name_variations": {
        "in": "body",
@@ -10462,7 +10511,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "admins_per_group": {
        "in": "body",
@@ -10472,7 +10522,8 @@
          "integer",
          "null"
         ]
-       }
+       },
+       "max": 20
       },
       "pixel": {
        "in": "body",
@@ -10809,7 +10860,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "group_name_variations": {
        "in": "body",
@@ -11053,7 +11105,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "admins_per_group": {
        "in": "body",
@@ -11063,7 +11116,8 @@
          "integer",
          "null"
         ]
-       }
+       },
+       "max": 20
       },
       "pixel": {
        "in": "body",
@@ -11392,7 +11446,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "name": {
        "in": "query",
@@ -11492,7 +11547,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "deviceId": {
        "in": "query",
@@ -11641,7 +11697,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "status": {
        "in": "query",
@@ -11863,7 +11920,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       }
      },
      "example": {
@@ -12052,7 +12110,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       }
      },
      "example": {
@@ -12134,7 +12193,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "start_date": {
        "in": "query",
@@ -12329,7 +12389,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "status": {
        "in": "query",
@@ -12419,7 +12480,9 @@
        "desc": "true: solo envíos sin carpeta"
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "create_scheduled_message": {
@@ -13410,7 +13473,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "status": {
        "in": "query",
@@ -13576,7 +13640,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "page": {
        "in": "query",
@@ -13639,7 +13704,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100000
       },
       "perPage": {
        "in": "query",
@@ -13648,7 +13714,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "type": {
        "in": "query",
@@ -14222,7 +14289,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "devices": {
        "in": "query",
@@ -14267,7 +14335,9 @@
        "desc": "Busca en IP, teléfono, email, nombre, país o grupo"
       }
      },
-     "example": {},
+     "example": {
+      "per_page": 25
+     },
      "example_from": "armado"
     },
     "get_stats_country_metrics": {
@@ -14563,6 +14633,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "orderBy": {
@@ -14614,7 +14685,9 @@
        "desc": "Número de página"
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "search_contacts": {
@@ -14637,6 +14710,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página Alias en el cuerpo: per_page"
       },
       "page": {
@@ -14861,6 +14935,7 @@
          "null"
         ]
        },
+       "max": 100,
        "desc": "Opcional"
       },
       "lead_score_max": {
@@ -14872,6 +14947,7 @@
          "null"
         ]
        },
+       "max": 100,
        "desc": "Lead score máximo, de 0 a 100"
       },
       "custom_field_filters": {
@@ -14988,6 +15064,7 @@
          "null"
         ]
        },
+       "max": 100,
        "desc": "Alias de perPage"
       }
      },
@@ -15227,6 +15304,7 @@
          "null"
         ]
        },
+       "max": 100,
        "desc": "Opcional"
       },
       "lead_score_max": {
@@ -15238,6 +15316,7 @@
          "null"
         ]
        },
+       "max": 100,
        "desc": "Lead score máximo, de 0 a 100"
       },
       "custom_field_filters": {
@@ -15576,6 +15655,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "orderByMethod": {
@@ -15730,6 +15810,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "orderByMethod": {
@@ -15786,6 +15867,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "page": {
@@ -15799,7 +15881,9 @@
        "desc": "Número de página"
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "create_folder": {
@@ -15974,6 +16058,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "search": {
@@ -16086,6 +16171,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "page": {
@@ -16297,6 +16383,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "orderBy": {
@@ -16348,7 +16435,9 @@
        "desc": "Número de página"
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "get": {
@@ -16413,6 +16502,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "page": {
@@ -16561,6 +16651,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "page": {
@@ -16663,6 +16754,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "page": {
@@ -16712,6 +16804,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "page": {
@@ -16725,7 +16818,9 @@
        "desc": "Número de página"
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "create_folder": {
@@ -17245,6 +17340,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Cuántas respuestas por página"
       }
      },
@@ -17327,6 +17423,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Versiones por página"
       }
      },
@@ -18186,10 +18283,13 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Formularios por página"
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     }
    }
@@ -18219,6 +18319,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "page": {
@@ -18232,7 +18333,9 @@
        "desc": "Número de página"
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "create": {
@@ -18322,6 +18425,7 @@
          "null"
         ]
        },
+       "max": 65535,
        "desc": "Días en una etapa hasta contar como estancado"
       },
       "view_mode": {
@@ -18586,6 +18690,7 @@
          "null"
         ]
        },
+       "max": 65535,
        "desc": "Días hasta contar como estancado; null deja de marcar"
       },
       "view_mode": {
@@ -18798,6 +18903,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "page": {
@@ -19452,6 +19558,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Puntaje mínimo, de 0 a 100"
       },
       "leadScoreMax": {
@@ -19462,6 +19569,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Puntaje máximo, de 0 a 100"
       },
       "leadScoreDisqualified": {
@@ -19546,6 +19654,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "orderBy": {
@@ -19652,6 +19761,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Elementos por página"
       },
       "page": {
@@ -19665,7 +19775,9 @@
        "desc": "Número de página"
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "create": {
@@ -19961,7 +20073,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "page": {
        "in": "query",
@@ -19973,7 +20086,9 @@
        }
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "create": {
@@ -20403,7 +20518,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "per_page": {
        "in": "query",
@@ -20413,6 +20529,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Nombre anterior de perPage"
       },
       "page": {
@@ -20502,6 +20619,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Contactos por página, de 1 a 100"
       },
       "search": {
@@ -20555,7 +20673,9 @@
        "desc": "Página, desde 1"
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "list_mac_contacts_history": {
@@ -20578,6 +20698,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Contactos por página, de 1 a 100"
       },
       "search": {
@@ -20631,7 +20752,9 @@
        "desc": "Página, desde 1"
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "get_agent": {
@@ -20694,6 +20817,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Personas por página, de 1 a 100"
       },
       "orderBy": {
@@ -20743,7 +20867,9 @@
        "desc": "Página, desde 1"
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "get": {
@@ -20780,7 +20906,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "page": {
        "in": "query",
@@ -20792,7 +20919,9 @@
        }
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "get_whatsapp_business_account": {
@@ -20895,6 +21024,7 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Productos por página, de 1 a 100"
       },
       "page": {
@@ -21096,10 +21226,13 @@
          "integer"
         ]
        },
+       "max": 100,
        "desc": "Ventas por página, de 1 a 100"
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "list_custom_domains": {
@@ -21121,7 +21254,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "page": {
        "in": "query",
@@ -21133,7 +21267,9 @@
        }
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "create_custom_domain": {
@@ -21308,6 +21444,7 @@
          "null"
         ]
        },
+       "max": 100,
        "desc": "Nombre anterior de perPage"
       },
       "search": {
@@ -21328,10 +21465,13 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "list_alerts_catalog": {
@@ -21453,7 +21593,8 @@
         "t": [
          "integer"
         ]
-       }
+       },
+       "max": 100
       },
       "page": {
        "in": "query",
@@ -21465,7 +21606,9 @@
        }
       }
      },
-     "example": {},
+     "example": {
+      "perPage": 25
+     },
      "example_from": "armado"
     },
     "get_alerts_quiet_hours": {
