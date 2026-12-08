@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.2.1 (08-12-2026)
+
+- fix: --read-only deja fuera numbers.refresh_health y numbers.test_capi, y el help de una escritura responde read_only (#8)
+- fix: el aviso de recorte solo nombra parámetros de la acción y meta conserva la firma (Funnelchat#2340) (#6)
+
 ## Sin publicar
 
 - **El aviso de una respuesta recortada solo nombra parámetros que la acción tiene** (`perPage` primero, si está). `webhooks list_events` sugería `perPage`, que esa acción no acepta (Funnelchat#2340).
