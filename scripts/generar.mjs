@@ -553,6 +553,7 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
       if (escriturasGet[clave]) {
         usados.escrituras.add(clave);
         if (metodo !== 'GET') throw new Error(`diseno.json escrituras_por_get: «${clave}» no es un GET`);
+        if (lecturasPost[clave]) throw new Error(`diseno.json: «${clave}» está en escrituras_por_get y en lecturas_por_post`);
         if (op['x-fc-access'] === 'write') avisos.push(`escrituras_por_get: la spec ya marca «${clave}» con x-fc-access write; se puede borrar de diseno.json`);
         lectura = false;
       }

@@ -114,8 +114,13 @@ test('--read-only: help de una escritura dice read_only, no que la acción no ex
   // Lo mismo que responde la llamada.
   const r = await llamar('messages', { action: 'send', params: { device_id: 'dev_Ac7Ku7iIZDXJTjdCu0UB1mX', phone: '5491122334455', text: 'Hola' } });
   assert.deepEqual(h.datos, r.datos);
-  const q = await llamar('numbers', { action: 'help', params: { action: 'refresh_health' } });
-  assert.equal(q.datos.error, 'read_only');
+  for (const action of ['refresh_health', 'test_capi']) {
+    const q = await llamar('numbers', { action: 'help', params: { action } });
+    assert.equal(q.datos.error, 'read_only', action);
+  }
+  // params.action que no es un texto no se convierte en el nombre de una acción.
+  const lista = await llamar('messages', { action: 'help', params: { action: ['send'] } });
+  assert.equal(lista.datos.error, 'invalid_params');
   // Lo que no existe sigue sin existir, y el help de una lectura sigue.
   const no = await llamar('messages', { action: 'help', params: { action: 'sned' } });
   assert.equal(no.datos.error, 'unknown_action');

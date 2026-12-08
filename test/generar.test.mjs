@@ -168,4 +168,8 @@ test('escrituras_por_get saca de --read-only un GET que guarda algo, y avisa o f
   assert.ok(marcada.avisos.some((x) => x.startsWith('escrituras_por_get') && x.includes('se puede borrar')));
   assert.throws(() => generar(specVieja(), disenoMini({ escrituras_por_get: { [clave]: 'x' } })), /escrituras_por_get sin llamada/);
   assert.throws(() => generar(specVieja(), disenoMini({ escrituras_por_get: { 'POST /api/v1/templates': 'x' } })), /no es un GET/);
+  assert.throws(
+    () => generar(specVieja(probar()), disenoMini({ escrituras_por_get: { [clave]: 'x' }, lecturas_por_post: { [clave]: 'x' } })),
+    /en escrituras_por_get y en lecturas_por_post/,
+  );
 });
