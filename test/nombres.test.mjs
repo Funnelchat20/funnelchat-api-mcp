@@ -39,7 +39,7 @@ test('las llamadas del issue salen al primer intento, con el nombre que la API e
     ['numbers', { action: 'get_qr', params: { device_id: DEV } }],
     ['tags', { action: 'delete', params: { tag_ids: [TAG] }, confirm: true }],
     ['templates', { action: 'list', params: { device_id: DEV } }],
-    ['messages', { action: 'send_template', params: { device_id: DEV, template_id: 'tpl_x', phone: '5491122334455' } }],
+    ['messages', { action: 'send_template', params: { device_id: DEV, template_id: 'tpl_x', phone: '5491122334455' }, confirm: true }],
   ];
   for (const [tool, args] of llamadas) {
     const r = await llamar(tool, args);
@@ -66,7 +66,7 @@ test('el nombre de la API y la otra convención valen como alias', async () => {
     ['contacts', { action: 'get', params: { contact: CTC } }, (p) => assert.equal(p.path, `/api/v1/contacts/${CTC}`)],
     ['tags', { action: 'list_contacts', params: { tag: TAG, dateFrom: '2026-12-01' } }, (p) => assert.deepEqual(p.query, [['dateFrom', '2026-12-01']])],
     ['broadcasts', { action: 'search_contacts', params: { dateFrom: '2026-12-01', deviceId: DEV } }, (p) => assert.deepEqual(p.body, { date_from: '2026-12-01', device_id: DEV })],
-    ['messages', { action: 'send', params: { device: DEV, phone: '5491122334455', text: 'Hola' } }, (p) => assert.equal(p.body.device_id, DEV)],
+    ['messages', { action: 'send', params: { device: DEV, phone: '5491122334455', text: 'Hola' }, confirm: true }, (p) => assert.equal(p.body.device_id, DEV)],
   ];
   for (const [tool, args, revisar] of llamadas) {
     const antes = api.pedidos.length;
@@ -80,7 +80,7 @@ test('el nombre de la API y la otra convención valen como alias', async () => {
 test('el id de la ruta que la API también pide en el cuerpo es un solo parámetro y va a los dos lados', async () => {
   const { llamar, api } = await conectar({ api: apiFalsa(() => ({ status: 200, body: { id: 'msg_x' } })) });
   assert.deepEqual(accion('messages', 'send_to_contact').required, ['contact_id', 'device_id']);
-  const r = await llamar('messages', { action: 'send_to_contact', params: { contact_id: CTC, device_id: DEV, text: 'Hola' } });
+  const r = await llamar('messages', { action: 'send_to_contact', params: { contact_id: CTC, device_id: DEV, text: 'Hola' }, confirm: true });
   assert.equal(r.isError, false, r.txt);
   assert.equal(api.pedidos[0].path, `/api/v1/contacts/${CTC}/message`);
   assert.deepEqual(api.pedidos[0].body, { contact_id: CTC, device_id: DEV, text: 'Hola' });

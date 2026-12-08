@@ -103,7 +103,8 @@ const pregunta = (a) => (a.sends ? PREGUNTA_ENVIO : PREGUNTA);
 const pedirConfirmacion = (a) => `No se puede deshacer. ${a.destructive_reason} ${pregunta(a)}`;
 const NOTA = 'Con note: true queda como nota interna del chat y no le llega al contacto, pero pide confirm igual.';
 
-// La pregunta corta para la persona. En un envío dice qué se manda y a quién, con lo que trae params.
+// La pregunta corta para la persona. En un envío dice qué se manda y a quién, con lo que trae params
+// (ya con el nombre de la tabla: template_id, group_uid).
 const corto = (x, max = 80) => {
   const t = Array.from(String(x).replace(/\s+/g, ' ').trim());
   return t.length > max ? `${t.slice(0, max - 1).join('')}…` : t.join('');
@@ -118,16 +119,16 @@ export function preguntaCorta(a, params = {}) {
   if (!a.sends) return `¿${a.summary}? No se puede deshacer.`;
   const p = params;
   let que = '';
-  if (dado(p.template)) que = `la plantilla ${corto(p.template, 40)}`;
+  if (dado(p.template_id)) que = `la plantilla ${corto(p.template_id, 40)}`;
   else if (dado(p.form_id)) que = `el formulario ${corto(p.form_id, 40)}`;
   else if (dado(p.contact_card_ids)) que = `la tarjeta de ${enumerar(p.contact_card_ids)}`;
-  else if (dado(p.message)) que = `el mensaje ${corto(p.message, 40)}`;
+  else if (dado(p.message_id)) que = `el mensaje ${corto(p.message_id, 40)}`;
   const texto = [p.text, p.caption].find(dado);
   if (texto !== undefined) que = que ? `${que} con «${corto(texto)}»` : `«${corto(texto)}»`;
   const archivo = [p.file_name, p.file, p.media_url].find(dado);
   if (archivo !== undefined) que = `${que ? `${que} y ` : ''}el archivo ${corto(archivo, 60)}`;
-  const destino = [p.targets, p.phone, p.whatsapp_id, p.contact_id, p.contact].find(dado);
-  const para = dado(p.group) ? ` al grupo ${corto(p.group, 40)}` : destino !== undefined ? ` a ${enumerar(destino)}` : '';
+  const destino = [p.targets, p.phone, p.whatsapp_id, p.contact_id].find(dado);
+  const para = dado(p.group_uid) ? ` al grupo ${corto(p.group_uid, 40)}` : destino !== undefined ? ` a ${enumerar(destino)}` : '';
   return p.note === true ? `¿Guardo ${que || 'la nota'} como nota interna${para ? ` del chat con ${para.slice(3)}` : ''}?` : `¿Mando ${que || 'el mensaje'}${para}?`;
 }
 
@@ -381,12 +382,12 @@ function pasoParaMandar(conectados) {
   const oficial = conectados.find(esOficial);
   const tipo = (d) => (d.connection ? ` (connection ${d.connection})` : '');
   if (qr) {
-    const aviso = oficial ? ` Por el oficial ${oficial.id}, a un teléfono nuevo va una plantilla aprobada: messages action=send_template params.device=${oficial.id}.` : '';
+    const aviso = oficial ? ` Por el oficial ${oficial.id}, a un teléfono nuevo va una plantilla aprobada: messages action=send_template params.device_id=${oficial.id}.` : '';
     return `Listo para mandar por ${qr.id}${tipo(qr)}: messages action=send params.device_id=${qr.id}, phone y text.${aviso}`;
   }
   return (
     `Listo para mandar por el número oficial ${oficial.id}${tipo(oficial)}: a un teléfono nuevo, o que no te escribió en las últimas 24 h, ` +
-    `solo sale una plantilla aprobada: messages action=send_template params.device=${oficial.id}, template (templates action=list params.status=APPROVED params.deviceId=${oficial.id}) y phone. ` +
+    `solo sale una plantilla aprobada: messages action=send_template params.device_id=${oficial.id}, template_id (templates action=list params.status=APPROVED params.device_id=${oficial.id}) y phone. ` +
     'El texto libre (messages action=send) solo va dentro de esas 24 h.'
   );
 }
