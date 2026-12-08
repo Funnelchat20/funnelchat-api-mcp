@@ -77,6 +77,7 @@ export function definiciones({ readOnly = false } = {}) {
 
 // ---------- resultados ----------
 
+const esObjeto = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const texto = (obj) => (typeof obj === 'string' ? obj : JSON.stringify(obj));
 const ok = (obj) => ({ content: [{ type: 'text', text: texto(obj) }] });
 const error = (obj) => ({ isError: true, content: [{ type: 'text', text: texto(obj) }] });
@@ -85,6 +86,8 @@ const error = (obj) => ({ isError: true, content: [{ type: 'text', text: texto(o
 
 const PREGUNTA = 'Antes de llamarla, cuéntale a la persona qué se va a perder y pregúntale si quiere seguir; confirm: true va solo con su sí.';
 const pedirConfirmacion = (a) => `No se puede deshacer. ${a.destructive_reason} ${PREGUNTA}`;
+// La pregunta corta que el asistente le hace a la persona: el summary es un infinitivo («Borrar contactos»).
+const preguntaCorta = (a) => `¿Confirmas ${a.summary.charAt(0).toLowerCase()}${a.summary.slice(1)}? No se puede deshacer.`;
 
 export function ayuda(tool, cual, { readOnly = false } = {}) {
   const acciones = accionesVisibles(tool, readOnly);
@@ -228,7 +231,9 @@ async function ejecutar(ctx, a, valores) {
     if (r.deprecation) out.deprecation = r.deprecation;
     return error(out);
   }
-  let cuerpo = r.body === null || r.body === '' ? { status: r.status, ok: true } : compactar(r.body);
+  // Sin cuerpo, o con {} (así responden algunos borrados), el resultado dice igual qué pasó.
+  const vacio = r.body === null || r.body === '' || (esObjeto(r.body) && !Object.keys(r.body).length);
+  let cuerpo = vacio ? { status: r.status, ok: true } : compactar(r.body);
   if (r.deprecation) cuerpo = { ...(typeof cuerpo === 'object' && !Array.isArray(cuerpo) ? cuerpo : { data: cuerpo }), deprecation: r.deprecation };
   return ok(recortar(cuerpo));
 }
@@ -307,7 +312,8 @@ async function estado(ctx) {
 
 // ---------- servidor ----------
 
-const esObjeto = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+// «a», «a y b», «a, b y c».
+const enumerar = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}`);
 
 export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = false, http = false, fetch: f = globalThis.fetch } = {}) {
   const ctx = { apiKey, baseUrl, readOnly, http, fetch: f };
@@ -337,7 +343,7 @@ export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = f
     if (sobran.length) {
       return error({
         error: 'invalid_arguments',
-        message: `${name} recibe solo action, params${tool && Object.values(acciones).some((a) => a.destructive) ? ' y confirm' : ''}: ${sobran.join(', ')} va dentro de params.`,
+        message: `${name} recibe solo ${Object.values(acciones).some((a) => a.destructive) ? 'action, params y confirm' : 'action y params'}. ${enumerar(sobran)} ${sobran.length > 1 ? 'van' : 'va'} dentro de params.`,
         example: { action: args.action ?? 'help', params: Object.fromEntries(sobran.map((k) => [k, args[k]])) },
       });
     }
@@ -383,6 +389,7 @@ export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = f
       return error({
         error: 'confirmation_required',
         message: `No se llamó a ${name}.${accion} porque no se puede deshacer. ${a.destructive_reason} ${PREGUNTA}`,
+        ask: preguntaCorta(a),
         action: `${name}.${accion}`,
         params,
       });

@@ -90,6 +90,11 @@ test('params fuera de params, sin action o con una acción que no existe: errore
   let r = await llamar('messages', { action: 'send', device_id: 'dev_x', text: 'Hola' });
   assert.equal(r.datos.error, 'invalid_arguments');
   assert.deepEqual(r.datos.example.params, { device_id: 'dev_x', text: 'Hola' });
+  assert.equal(r.datos.message, 'messages recibe solo action y params. device_id y text van dentro de params.');
+  r = await llamar('messages', { action: 'send', device_id: 'dev_x', phone: '5491122334455', text: 'Hola' });
+  assert.equal(r.datos.message, 'messages recibe solo action y params. device_id, phone y text van dentro de params.');
+  r = await llamar('contacts', { action: 'delete', force: true });
+  assert.equal(r.datos.message, 'contacts recibe solo action, params y confirm. force va dentro de params.');
   r = await llamar('messages', {});
   assert.equal(r.datos.error, 'missing_action');
   assert.match(r.datos.message, /send/);

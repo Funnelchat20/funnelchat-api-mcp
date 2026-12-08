@@ -16,6 +16,7 @@ test('lo que no se deshace no sale sin confirm, y el error pide preguntarle a la
   assert.match(r.datos.message, /pregúntale si quiere seguir/);
   assert.match(r.datos.message, /se borran todos los de la cuenta/);
   assert.doesNotMatch(r.datos.message, /[Rr]epite la llamada/);
+  assert.equal(r.datos.ask, '¿Confirmas borrar contactos? No se puede deshacer.');
   assert.equal(api.pedidos.length, 0);
   // confirm dentro de params no vale: es un parámetro que delete no tiene.
   const dentro = await llamar('contacts', { action: 'delete', params: { contactIds: ['ctc_AAOzYSKDiqHT4hM8LdPB8Ut'], confirm: true } });
@@ -36,6 +37,17 @@ test('cada acción que no se deshace tiene su motivo, y ningún ejemplo trae con
     assert.equal(clave(t, n).destructive, true, `${t}.${n}`);
   }
   assert.equal(clave('messages', 'remove_reaction').destructive, false);
+});
+
+test('confirmation_required trae en ask una pregunta corta para la persona, en cada acción que no se deshace', async () => {
+  const { llamar, api } = await conectar();
+  for (const { tool, nombre, a } of acciones.filter((x) => x.a.destructive)) {
+    const r = await llamar(tool.name, { action: nombre, params: a.example });
+    assert.equal(r.datos.error, 'confirmation_required', `${tool.name}.${nombre}: ${r.txt.slice(0, 200)}`);
+    assert.match(r.datos.ask, /^¿Confirmas [a-záéíóúñ][^?]*\? No se puede deshacer\.$/, `${tool.name}.${nombre}`);
+    assert.ok(r.datos.ask.length <= 80, `${tool.name}.${nombre}: ${r.datos.ask}`);
+  }
+  assert.equal(api.pedidos.length, 0);
 });
 
 test('help de una acción que no se deshace lo dice, sin confirm en el ejemplo', async () => {
@@ -153,6 +165,23 @@ test('los listados llegan sin links ni meta.links', async () => {
   const { llamar } = await conectar({ api });
   const r = await llamar('contacts', { action: 'list', params: {} });
   assert.deepEqual(r.datos, { data: [{ id: 1 }], meta: { current_page: 1, last_page: 3, total: 41, next: true } });
+});
+
+test('un éxito sin cuerpo o con {} dice status y ok: true; si trae datos, llegan tal cual', async () => {
+  for (const [status, body] of [[204, undefined], [200, undefined], [200, {}], [202, {}]]) {
+    const api = apiFalsa(() => ({ status, body }));
+    const { llamar } = await conectar({ api });
+    const r = await llamar('contacts', { action: 'delete', params: { contactIds: ['ctc_AAOzYSKDiqHT4hM8LdPB8Ut'] }, confirm: true });
+    assert.equal(r.isError, false, r.txt);
+    assert.deepEqual(r.datos, { status, ok: true }, `${status} ${JSON.stringify(body)}`);
+  }
+  const api = apiFalsa(() => ({ body: { deleted: 0 } }));
+  const { llamar } = await conectar({ api });
+  const r = await llamar('tags', { action: 'delete', params: { tagIds: ['tag_AAOzYSKDiqHT4hM8LdPB8Ut'] }, confirm: true });
+  assert.deepEqual(r.datos, { deleted: 0 });
+  // Una lista vacía es una respuesta: no se cambia por ok.
+  const vacia = await conectar({ api: apiFalsa(() => ({ body: [] })) });
+  assert.deepEqual((await vacia.llamar('tags', { action: 'list', params: {} })).datos, []);
 });
 
 test('cada pedido lleva la clave y el User-Agent con la versión; un error trae status y el cuerpo de la API', async () => {
