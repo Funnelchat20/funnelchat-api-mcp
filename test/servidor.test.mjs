@@ -90,6 +90,53 @@ test('--read-only: solo lecturas en la lista, y una escritura no llega a la API'
   assert.equal(api.pedidos.some((p) => p.path.endsWith('/qr')), false);
 });
 
+test('--read-only: lo que le pregunta a Meta y guarda la respuesta no es una lectura', async () => {
+  const numeros = tabla.tools.find((t) => t.name === 'numbers').actions;
+  const enumSoloLectura = definiciones({ readOnly: true }).find((d) => d.name === 'numbers').inputSchema.properties.action.enum;
+  const { llamar, api } = await conectar({ readOnly: true });
+  for (const n of ['refresh_health', 'test_capi']) {
+    assert.equal(numeros[n].read_only, false, n);
+    assert.equal(enumSoloLectura.includes(n), false, n);
+    const r = await llamar('numbers', { action: n, params: { device: 'dev_Ac7Ku7iIZDXJTjdCu0UB1mX' } });
+    assert.equal(r.datos.error, 'read_only', n);
+  }
+  assert.ok(enumSoloLectura.includes('get_health'), 'ver la salud sigue');
+  assert.equal(api.pedidos.length, 0);
+});
+
+test('--read-only: help de una escritura dice read_only, no que la acción no existe', async () => {
+  const { llamar, api } = await conectar({ readOnly: true });
+  const h = await llamar('messages', { action: 'help', params: { action: 'send' } });
+  assert.equal(h.isError, true);
+  assert.equal(h.datos.error, 'read_only');
+  assert.match(h.datos.message, /messages\.send cambia datos y este servidor es de solo lectura/);
+  assert.equal(h.datos.did_you_mean, undefined);
+  // Lo mismo que responde la llamada.
+  const r = await llamar('messages', { action: 'send', params: { device_id: 'dev_Ac7Ku7iIZDXJTjdCu0UB1mX', phone: '5491122334455', text: 'Hola' } });
+  assert.deepEqual(h.datos, r.datos);
+  for (const action of ['refresh_health', 'test_capi']) {
+    const q = await llamar('numbers', { action: 'help', params: { action } });
+    assert.equal(q.datos.error, 'read_only', action);
+  }
+  // params.action que no es un texto no se convierte en el nombre de una acción.
+  const lista = await llamar('messages', { action: 'help', params: { action: ['send'] } });
+  assert.equal(lista.datos.error, 'invalid_params');
+  // Lo que no existe sigue sin existir, y el help de una lectura sigue.
+  const no = await llamar('messages', { action: 'help', params: { action: 'sned' } });
+  assert.equal(no.datos.error, 'unknown_action');
+  const constructor = await llamar('messages', { action: 'help', params: { action: 'constructor' } });
+  assert.equal(constructor.datos.error, 'unknown_action');
+  const lect = await llamar('numbers', { action: 'help', params: { action: 'get_health' } });
+  assert.equal(lect.isError, false, lect.txt);
+  assert.equal(lect.datos.action, 'get_health');
+  assert.equal(api.pedidos.length, 0);
+  // Sin --read-only, el help de la escritura da sus parámetros.
+  const { llamar: llamarTodo } = await conectar();
+  const todo = await llamarTodo('messages', { action: 'help', params: { action: 'send' } });
+  assert.equal(todo.isError, false, todo.txt);
+  assert.equal(todo.datos.action, 'send');
+});
+
 test('cada GET que la spec marca con x-fc-access write queda fuera de --read-only', () => {
   const spec = JSON.parse(readFileSync(new URL('../spec/funnelchat.json', import.meta.url), 'utf8'));
   const escritura = new Set(

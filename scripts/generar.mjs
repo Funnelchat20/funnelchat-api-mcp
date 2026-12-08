@@ -394,9 +394,10 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
   const destructivas = sinComentarios(diseno.destructivas);
   const noDestructivas = sinComentarios(diseno.no_destructivas);
   const lecturasPost = sinComentarios(diseno.lecturas_por_post);
+  const escriturasGet = sinComentarios(diseno.escrituras_por_get);
   const parches = sinComentarios(diseno.parches);
   const ejemplos = sinComentarios(diseno.ejemplos);
-  const usados = { nombres: new Set(), destructivas: new Set(), noDestructivas: new Set(), lecturas: new Set(), parches: new Set(), ejemplos: new Set() };
+  const usados = { nombres: new Set(), destructivas: new Set(), noDestructivas: new Set(), lecturas: new Set(), escrituras: new Set(), parches: new Set(), ejemplos: new Set() };
 
   // Las operaciones de la spec, por grupo del portal (tags[0]).
   const porGrupo = new Map();
@@ -548,6 +549,14 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
 
       // Un GET que la spec marca con x-fc-access write no es una lectura: el QR de un número da su control.
       let lectura = metodo === 'GET' && op['x-fc-access'] !== 'write';
+      // Y uno que la spec no marca pero guarda algo lo dice diseno.json.
+      if (escriturasGet[clave]) {
+        usados.escrituras.add(clave);
+        if (metodo !== 'GET') throw new Error(`diseno.json escrituras_por_get: «${clave}» no es un GET`);
+        if (lecturasPost[clave]) throw new Error(`diseno.json: «${clave}» está en escrituras_por_get y en lecturas_por_post`);
+        if (op['x-fc-access'] === 'write') avisos.push(`escrituras_por_get: la spec ya marca «${clave}» con x-fc-access write; se puede borrar de diseno.json`);
+        lectura = false;
+      }
       if (lecturasPost[clave]) {
         usados.lecturas.add(clave);
         lectura = true;
@@ -616,6 +625,7 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
   sobran(destructivas, usados.destructivas, 'destructivas');
   sobran(noDestructivas, usados.noDestructivas, 'no_destructivas');
   sobran(lecturasPost, usados.lecturas, 'lecturas_por_post');
+  sobran(escriturasGet, usados.escrituras, 'escrituras_por_get');
   sobran(parches, usados.parches, 'parches');
   sobran(ejemplos, usados.ejemplos, 'ejemplos');
 

@@ -356,24 +356,29 @@ export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = f
     }
     if (!esObjeto(params)) return error({ error: 'invalid_params', message: 'params tiene que ser un objeto, como {"device_id": "dev_…"}.' });
 
+    // Una escritura en el modo de solo lectura está bloqueada, no falta: lo mismo al llamarla y en su help.
+    const bloqueada = (cual) =>
+      readOnly && propia(tool.actions, cual)
+        ? error({ error: 'read_only', message: `${name}.${cual} cambia datos y este servidor es de solo lectura.`, actions: listaAcciones })
+        : null;
+
     if (accion === 'help') {
       const cual = params.action;
       if (cual === undefined) return ok(ayuda(tool, null, { readOnly }));
+      if (typeof cual !== 'string') return error({ error: 'invalid_params', message: `params.action tiene que ser el nombre de una acción, como "${listaAcciones[1]}".` });
       const h = ayuda(tool, cual, { readOnly });
       if (h) return ok(h);
-      const p = parecido(String(cual), Object.keys(acciones));
+      const b = bloqueada(cual);
+      if (b) return b;
+      const p = parecido(cual, Object.keys(acciones));
       return error({ error: 'unknown_action', message: `${name} no tiene la acción ${cual}.`, ...(p ? { did_you_mean: p } : {}), actions: Object.keys(acciones) });
     }
     const a = propia(acciones, accion);
     if (!a) {
+      const b = bloqueada(accion);
+      if (b) return b;
       const p = parecido(accion, Object.keys(acciones));
-      const soloLectura = readOnly && propia(tool.actions, accion);
-      return error({
-        error: soloLectura ? 'read_only' : 'unknown_action',
-        message: soloLectura ? `${name}.${accion} cambia datos y este servidor es de solo lectura.` : `${name} no tiene la acción ${accion}.`,
-        ...(p && !soloLectura ? { did_you_mean: p } : {}),
-        actions: listaAcciones,
-      });
+      return error({ error: 'unknown_action', message: `${name} no tiene la acción ${accion}.`, ...(p ? { did_you_mean: p } : {}), actions: listaAcciones });
     }
 
     const v = validarParams(a, params);
