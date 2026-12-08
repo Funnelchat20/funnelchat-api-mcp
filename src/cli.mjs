@@ -4,10 +4,12 @@
 //   funnelchat-mcp                 stdio, con la clave de FUNNELCHAT_API_KEY
 //   funnelchat-mcp --http          HTTP en POST /mcp; la clave llega en cada pedido
 //   funnelchat-mcp --read-only     solo las lecturas, en cualquiera de los dos
+//   funnelchat-mcp --strict        stdio: no arranca (sale con 2) si la clave falta o está mal formada
 
 import { parseArgs } from 'node:util';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { baseDelEntorno } from './base.mjs';
+import { revisarClave } from './clave.mjs';
 import { iniciarHttp } from './http.mjs';
 import { crearServidor, VERSION } from './servidor.mjs';
 
@@ -19,6 +21,8 @@ Uso:
 
 Opciones:
   --read-only               Solo lecturas: no crea, no cambia ni borra nada.
+  --strict                  En stdio, no arranca (sale con código 2) si FUNNELCHAT_API_KEY
+                            falta o no tiene la forma de una clave. Sin él, solo avisa en stderr.
   --base-url <url>          El host de la API (por defecto https://api.funnelchat.com;
                             el sandbox: http://127.0.0.1:4010). También FUNNELCHAT_BASE_URL.
   --http                    Por HTTP en vez de stdio.
@@ -32,7 +36,8 @@ Opciones:
   -h, --help                Esta ayuda.
 
 La clave:
-  stdio: FUNNELCHAT_API_KEY.
+  stdio: FUNNELCHAT_API_KEY, entre comillas simples porque lleva «|»:
+         claude mcp add funnelchat -e 'FUNNELCHAT_API_KEY=tu_clave' -- npx -y @funnelchat-hq/mcp
   HTTP:  Authorization: Bearer <clave> (o X-API-Key) en cada pedido; sin clave responde 401.
 `;
 
@@ -48,6 +53,7 @@ try {
     options: {
       http: { type: 'boolean' },
       'read-only': { type: 'boolean' },
+      strict: { type: 'boolean' },
       'base-url': { type: 'string' },
       host: { type: 'string' },
       port: { type: 'string' },
@@ -80,8 +86,20 @@ try {
 }
 const readOnly = !!op['read-only'];
 
+if (op.strict && op.http) {
+  console.error('--strict es solo para stdio: en HTTP la clave llega en cada pedido y sin ella responde 401.');
+  process.exit(2);
+}
+
 if (!op.http) {
-  const server = crearServidor({ apiKey: process.env.FUNNELCHAT_API_KEY?.trim() || undefined, baseUrl, readOnly });
+  // stdout es el JSON-RPC: el aviso va a stderr, que los clientes MCP muestran en su log.
+  const { apiKey, problema } = revisarClave(process.env.FUNNELCHAT_API_KEY);
+  if (problema && op.strict) {
+    console.error(`funnelchat-mcp: ${problema} Con --strict no arranca.`);
+    process.exit(2);
+  }
+  if (problema) console.error(`funnelchat-mcp: ${problema}`);
+  const server = crearServidor({ apiKey, baseUrl, readOnly });
   await server.connect(new StdioServerTransport());
 } else {
   if (process.env.FUNNELCHAT_API_KEY) {

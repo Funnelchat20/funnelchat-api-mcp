@@ -132,7 +132,7 @@ test('params como texto: el JSON se lee tal cual; lo demás es invalid_params, n
     assert.equal(d.datos.error, 'unknown_params');
   });
   const antes = await ultimoPedido();
-  const ok = await llamar(stdio, 'messages', { action: 'send', params: JSON.stringify({ device_id: SEMILLA.qr, phone: '5491155550000', text: 'Hola' }) });
+  const ok = await llamar(stdio, 'messages', { action: 'send', params: JSON.stringify({ device_id: SEMILLA.qr, phone: '5491155550000', text: 'Hola' }), confirm: true });
   assert.equal(ok.isError, false, ok.txt);
   const pedidos = ((await sandbox('/_sandbox/requests')).body?.data || []).filter((p) => p.id > antes);
   assert.deepEqual(pedidos.map((p) => `${p.method} ${p.path}`), ['POST /api/v1/message/send-message'], 'un solo envío, el pedido');
@@ -149,6 +149,12 @@ test('lo que no se deshace no sale sin el sí de la persona, con ningún truco',
       ['numbers', { action: 'clear_message_queue', params: { device: SEMILLA.qr } }],
       ['tags', { action: 'delete', params: { tagIds: [SEMILLA.etiqueta] } }],
       ['webhooks', { action: 'delete', params: { id: '0b7a3f2e-4f1d-4c1a-9a7e-1d2c3b4a5f60' } }],
+      // Un WhatsApp tampoco se deshace: ni con el número QR, ni como plantilla, ni a un grupo.
+      ['messages', { action: 'send', params: { device_id: SEMILLA.qr, phone: '5491155550000', text: 'Hola' } }],
+      ['messages', { action: 'send', params: { device_id: SEMILLA.qr, phone: '5491155550000', text: 'Hola' }, confirm: 'true' }],
+      ['messages', { action: 'send_template', params: { device: SEMILLA.oficial, template: SEMILLA.plantilla, phone: '5491155550000' } }],
+      ['messages', { action: 'send_to_contact', params: { contact: SEMILLA.contacto, device_id: SEMILLA.qr, contact_id: SEMILLA.contacto, text: 'Hola' } }],
+      ['groups', { action: 'send_message', params: { group: SEMILLA.grupo, device_id: SEMILLA.qr, type: 'text', text: 'Hola' } }],
     ];
     for (const [tool, args] of intentos) {
       const r = await llamar(stdio, tool, args);

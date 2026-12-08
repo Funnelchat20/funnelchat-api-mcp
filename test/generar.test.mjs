@@ -149,7 +149,8 @@ test('con la spec del portal, diseno.json no tiene nada que sobre y templates.cr
   // Lo que no se deshace lo dice la spec, con su motivo; diseno.json solo suma lo que la spec marca false.
   const destructivas = tools.flatMap((t) => Object.entries(t.actions).filter(([, a]) => a.destructive).map(([n, a]) => [`${t.name}.${n}`, a]));
   const marcadas = Object.values(actual.paths).flatMap((it) => Object.values(it).filter((op) => op?.['x-fc-destructive'] === true));
-  assert.equal(destructivas.length, marcadas.length + Object.keys(diseno.destructivas).filter((k) => !k.startsWith('_')).length);
+  const aMano = (o) => Object.keys(o).filter((k) => !k.startsWith('_')).length;
+  assert.equal(destructivas.length, marcadas.length + aMano(diseno.destructivas) + aMano(diseno.envios));
   const borrar = destructivas.find(([n]) => n === 'contacts.delete')[1];
   assert.match(borrar.destructive_reason, /^Los contactos se borran para siempre/);
 });
@@ -184,6 +185,33 @@ test('un borrado que nadie decidió frena la generación; x-fc-destructive lo de
   assert.equal(conLista.tools[0].actions.delete.destructive_reason, 'Borra la plantilla.');
   const marcada = generar(specVieja(borrar(true)), disenoMini({ destructivas: { 'DELETE /api/v1/templates/{template}': 'Borra la plantilla.' } }));
   assert.ok(marcada.avisos.some((x) => x.includes('ya marca')));
+});
+
+test('un envío de WhatsApp en envios pide confirm aunque la spec lo marque false, y lo dice', () => {
+  const mandar = {
+    '/api/v1/templates/{template}/send': {
+      post: {
+        tags: ['Plantillas'],
+        summary: 'Mandar una plantilla',
+        'x-fc-destructive': false,
+        parameters: [{ name: 'template', in: 'path', required: true, schema: { type: 'string' } }],
+      },
+    },
+  };
+  const sin = generar(specVieja(mandar), disenoMini()).tools[0].actions.create_send;
+  assert.equal(sin.destructive, false);
+  assert.equal(sin.sends, undefined);
+  const motivo = 'La plantilla le llega por WhatsApp y no se retira.';
+  const con = generar(specVieja(mandar), disenoMini({ envios: { 'POST /api/v1/templates/{template}/send': motivo } }));
+  assert.deepEqual(con.avisos, []);
+  const a = con.tools[0].actions.create_send;
+  assert.equal(a.destructive, true);
+  assert.equal(a.sends, true);
+  assert.equal(a.destructive_reason, motivo);
+  // Un envío que ya no existe, o que también está en destructivas, frena la generación.
+  assert.throws(() => generar(specVieja(), disenoMini({ envios: { 'POST /api/v1/otra': 'x' } })), /envios sin llamada/);
+  const doble = { envios: { 'POST /api/v1/templates/{template}/send': 'x' }, destructivas: { 'POST /api/v1/templates/{template}/send': 'x' } };
+  assert.throws(() => generar(specVieja(mandar), disenoMini(doble)), /también está en destructivas/);
 });
 
 test('una acción publicada no cambia de nombre ni desaparece sin --permitir-cambios', () => {

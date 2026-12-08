@@ -1,5 +1,5 @@
 {
-  "_comment": "Escrito a mano: lo único que no sale de la spec. Qué grupos del portal (tags[0] de cada operación) van a cada tool, el título y la descripción de una línea de cada tool, qué sustantivos de la ruta se quitan del nombre de la acción, los nombres de acción que el algoritmo no saca bien, qué acciones no se deshacen, qué POST solo leen y qué GET guardan algo, los parches a la spec y los ejemplos de las acciones principales. scripts/generar.mjs arma con esto y la spec generated/tabla.json, y falla si algo de aquí no corresponde a ninguna llamada.",
+  "_comment": "Escrito a mano: lo único que no sale de la spec. Qué grupos del portal (tags[0] de cada operación) van a cada tool, el título y la descripción de una línea de cada tool, qué sustantivos de la ruta se quitan del nombre de la acción, los nombres de acción que el algoritmo no saca bien, qué acciones no se deshacen (y qué envíos de WhatsApp piden confirm), qué POST solo leen y qué GET guardan algo, los parches a la spec y los ejemplos de las acciones principales. scripts/generar.mjs arma con esto y la spec generated/tabla.json, y falla si algo de aquí no corresponde a ninguna llamada.",
   "tools": [
     {
       "name": "numbers",
@@ -273,6 +273,16 @@
     "_comment": "La spec dice qué no se deshace con x-fc-destructive y qué se pierde con su aviso «No se puede deshacer». Aquí va solo lo que la spec no marca, o marca false y el MCP pide confirmación igual; el texto es lo que el modelo le cuenta a la persona antes de preguntarle. Cuando la spec marque una, el generador avisa que sobra.",
     "DELETE /api/v1/forms/{id}": "Borra el borrador del formulario: la API no tiene cómo recuperarlo y hay que armarlo de nuevo.",
     "POST /api/v1/groups/{group}/join-requests/reject": "Rechaza las solicitudes: esas personas tienen que pedir entrar de nuevo."
+  },
+  "envios": {
+    "_comment": "Lo que manda un WhatsApp: le llega a alguien en cuanto sale y no se retira, así que pide confirm aunque la spec lo marque x-fc-destructive false. El texto es lo que el modelo le cuenta a la persona; el MCP suma la pregunta (ask) con lo que se manda y a quién.",
+    "POST /api/v1/message/send-message": "El mensaje le llega por WhatsApp en cuanto sale y no hay cómo retirarlo.",
+    "POST /api/v1/devices/{device}/templates/{template}/send-template": "La plantilla le llega por WhatsApp en cuanto sale, no hay cómo retirarla y Meta puede cobrarla.",
+    "POST /api/v1/contacts/{contact}/message/contact-card": "La tarjeta de contacto le llega por WhatsApp en cuanto sale y no hay cómo retirarla.",
+    "POST /api/v1/contacts/{contact}/message": "El mensaje le llega por WhatsApp al contacto en cuanto sale y no hay cómo retirarlo.",
+    "POST /api/v1/contacts/{contact}/messages/{message}/forward": "El mensaje les llega por WhatsApp a todos los destinos en cuanto sale y no hay cómo retirarlo.",
+    "POST /api/v1/contacts/{contact}/message/form": "El formulario le llega por WhatsApp al contacto en cuanto sale y no hay cómo retirarlo.",
+    "POST /api/v1/groups/{group}/messages": "El mensaje les llega por WhatsApp a todos los del grupo en cuanto sale y no hay cómo retirarlo."
   },
   "no_destructivas": {
     "_comment": "Lo que parece un borrado, la spec no marca con x-fc-destructive y se deshace con otra acción: no pide confirm. Si la spec lo marca false, el generador avisa que sobra."

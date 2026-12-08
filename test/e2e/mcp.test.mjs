@@ -100,6 +100,12 @@ test('los dos transportes listan los mismos 20 tools, con annotations', opciones
   assert.equal(a.tools.find((t) => t.name === 'campaigns').annotations.destructiveHint, true);
   assert.equal(a.tools.find((t) => t.name === 'status').annotations.readOnlyHint, true);
   assert.equal(a.tools.find((t) => t.name === 'contacts').annotations.destructiveHint, true);
+  // Mandar un WhatsApp no se deshace: el cliente pide aprobación y el schema trae confirm.
+  for (const n of ['messages', 'groups']) {
+    const t = a.tools.find((x) => x.name === n);
+    assert.equal(t.annotations.destructiveHint, true, n);
+    assert.equal(t.inputSchema.properties.confirm.type, 'boolean', n);
+  }
   assert.match(stdio.getInstructions(), /status/);
 });
 
@@ -113,6 +119,7 @@ test('status, help, mandar un texto y verlo leído', opciones, async () => {
   const envio = await llamar(stdio, 'messages', {
     action: 'send',
     params: { device_id: SEMILLA.qr, phone: '5491155550000', text: 'Hola desde el MCP', client_reference: 'mcp-e2e-1' },
+    confirm: true,
   });
   assert.equal(envio.isError, false, envio.txt);
   assert.equal(envio.datos.message.status, 'queued');
@@ -155,7 +162,7 @@ test('webhook: crear, probar, ver sus entregas y recibir los cambios de estado; 
   const d = await llamar(stdio, 'webhooks', { action: 'list_deliveries', params: { id } });
   assert.equal(d.isError, false, d.txt);
   if (!soloHttps) {
-    await llamar(stdio, 'messages', { action: 'send', params: { device_id: SEMILLA.qr, phone: '5491155550000', text: 'Segundo', client_reference: 'mcp-e2e-2' } });
+    await llamar(stdio, 'messages', { action: 'send', params: { device_id: SEMILLA.qr, phone: '5491155550000', text: 'Segundo', client_reference: 'mcp-e2e-2' }, confirm: true });
     for (let i = 0; i < 30 && !recibidos.includes('message.status_changed'); i++) await espera(300);
     assert.ok(recibidos.includes('message.status_changed'), `recibidos: ${recibidos.join(', ')}`);
   }
@@ -166,7 +173,7 @@ test('webhook: crear, probar, ver sus entregas y recibir los cambios de estado; 
 });
 
 test('un error de la API vuelve tal cual, con su status', opciones, async () => {
-  const r = await llamar(stdio, 'messages', { action: 'send', params: { device_id: SEMILLA.qr, phone: '5491155550000', text: 'Hola', client_reference: 'con espacios' } });
+  const r = await llamar(stdio, 'messages', { action: 'send', params: { device_id: SEMILLA.qr, phone: '5491155550000', text: 'Hola', client_reference: 'con espacios' }, confirm: true });
   assert.equal(r.isError, true);
   assert.equal(r.datos.status, 422);
   assert.ok(r.datos.errors?.client_reference);
@@ -202,6 +209,18 @@ test('--read-only: sin escrituras en la lista y sin llegar al sandbox', opciones
   assert.equal(await pedidosAlSandbox(), antes);
   const l = await llamar(soloLectura, 'contacts', { action: 'list', params: { perPage: 1 } });
   assert.equal(l.isError, false, l.txt);
+});
+
+test('status no sugiere texto libre por el número oficial del sandbox (#2349)', opciones, async () => {
+  await reiniciar();
+  // Con un webhook, status llega al paso de mandar.
+  const wh = await sandbox('/api/v1/webhooks', { method: 'POST', body: { url: 'https://example.com/hook', events: ['message.received'] } });
+  assert.equal(wh.status, 201, JSON.stringify(wh.body));
+  const st = await llamar(stdio, 'status');
+  assert.equal(st.isError, false, st.txt);
+  assert.match(st.datos.next_step, new RegExp(`messages action=send params\\.device_id=${SEMILLA.qr}`));
+  assert.match(st.datos.next_step, new RegExp(`oficial ${SEMILLA.oficial}.*send_template`));
+  await reiniciar();
 });
 
 test('search_docs y status por HTTP', opciones, async () => {
