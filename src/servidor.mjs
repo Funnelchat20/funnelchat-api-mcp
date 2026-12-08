@@ -330,8 +330,28 @@ async function estado(ctx) {
   else if (ctx.readOnly) out.next_step = 'Solo lectura: mira mensajes, contactos y conversaciones; para mandar, usa el MCP sin --read-only.';
   else if (wh.ok && !subs.length)
     out.next_step = 'Crea un webhook para saber qué pasa con tus mensajes: webhooks action=create con events message.received y message.status_changed.';
-  else out.next_step = `Listo para mandar: messages action=send params.device_id=${conectados[0].id}, phone y text.`;
+  else out.next_step = pasoParaMandar(conectados);
   return ok(out);
+}
+
+// Un número oficial (Cloud API de Meta: connection coexistence o dedicated) manda texto libre solo
+// dentro de las 24 h desde que el contacto escribió; a un teléfono nuevo le responde 422
+// window_closed. Para el ejemplo de texto libre va un QR si hay; si no, la plantilla.
+const esOficial = (d) => (d.connection ? d.connection !== 'qr' : d.provider === 2);
+
+function pasoParaMandar(conectados) {
+  const qr = conectados.find((d) => !esOficial(d));
+  const oficial = conectados.find(esOficial);
+  const tipo = (d) => (d.connection ? ` (connection ${d.connection})` : '');
+  if (qr) {
+    const aviso = oficial ? ` Por el oficial ${oficial.id}, a un teléfono nuevo va una plantilla aprobada: messages action=send_template params.device=${oficial.id}.` : '';
+    return `Listo para mandar por ${qr.id}${tipo(qr)}: messages action=send params.device_id=${qr.id}, phone y text.${aviso}`;
+  }
+  return (
+    `Listo para mandar por el número oficial ${oficial.id}${tipo(oficial)}: a un teléfono nuevo, o que no te escribió en las últimas 24 h, ` +
+    `solo sale una plantilla aprobada: messages action=send_template params.device=${oficial.id}, template (templates action=list params.status=APPROVED params.deviceId=${oficial.id}) y phone. ` +
+    'El texto libre (messages action=send) solo va dentro de esas 24 h.'
+  );
 }
 
 // ---------- servidor ----------

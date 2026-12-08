@@ -184,6 +184,58 @@ test('status con números conectados y sin webhooks sugiere crear uno', async ()
   assert.match(r.datos.next_step, /webhooks action=create/);
 });
 
+// #2349: un número oficial (coexistence o dedicated) responde 422 window_closed al texto libre a un
+// teléfono nuevo; status no lo sugiere por ahí.
+const OFICIAL = 'dev_Am0fic1a1Num3ro0000000x';
+const QR = 'dev_AqrNum3ro0000000000000x';
+const conNumeros = (data) =>
+  apiFalsa((p) =>
+    p.path === '/api/v1/devices'
+      ? { body: { data } }
+      : p.path === '/api/v1/webhooks'
+        ? { body: { data: [{ id: 'wh_1', status: 'active', events: ['message.received'] }] } }
+        : { body: { data: {} } },
+  );
+
+test('status: con un oficial primero y un QR, el texto libre va por el QR', async () => {
+  const api = conNumeros([
+    { id: OFICIAL, connected: 1, connection: 'dedicated', provider: 2 },
+    { id: QR, connected: 1, connection: 'qr', provider: 1 },
+  ]);
+  const r = await (await conectar({ api })).llamar('status');
+  assert.match(r.datos.next_step, new RegExp(`por ${QR} \\(connection qr\\): messages action=send params\\.device_id=${QR},`));
+  assert.doesNotMatch(r.datos.next_step, new RegExp(`device_id=${OFICIAL}`));
+  assert.match(r.datos.next_step, new RegExp(`oficial ${OFICIAL}.*plantilla.*send_template params\\.device=${OFICIAL}`));
+});
+
+test('status: con solo números oficiales sugiere la plantilla, no texto libre', async () => {
+  for (const d of [
+    { id: OFICIAL, connected: 1, connection: 'dedicated', provider: 2 },
+    { id: OFICIAL, connected: true, connection: 'coexistence', provider: 2 },
+    // Un número antiguo sin connection: provider 2 es Meta.
+    { id: OFICIAL, connected: 1, connection: null, provider: 2 },
+  ]) {
+    const r = await (await conectar({ api: conNumeros([d, { id: QR, connected: 0, connection: 'qr' }]) })).llamar('status');
+    const paso = r.datos.next_step;
+    assert.match(paso, new RegExp(`messages action=send_template params\\.device=${OFICIAL}`), d.connection);
+    assert.match(paso, /plantilla aprobada/);
+    assert.match(paso, /24 h/);
+    assert.match(paso, /templates action=list params\.status=APPROVED/);
+    assert.doesNotMatch(paso, /action=send params/);
+    assert.doesNotMatch(paso, new RegExp(QR));
+    if (d.connection) assert.match(paso, new RegExp(`connection ${d.connection}`));
+    else assert.doesNotMatch(paso, /connection/);
+  }
+});
+
+test('status: con solo un QR sigue sugiriendo el texto libre', async () => {
+  for (const d of [{ id: QR, connected: 1, connection: 'qr', provider: 1 }, { id: QR, connected: 1 }]) {
+    const r = await (await conectar({ api: conNumeros([d]) })).llamar('status');
+    assert.match(r.datos.next_step, new RegExp(`^Listo para mandar por ${QR}.*: messages action=send params\\.device_id=${QR},`));
+    assert.doesNotMatch(r.datos.next_step, /send_template|oficial/);
+  }
+});
+
 test('una respuesta larga se recorta sin romper el JSON', () => {
   const grande = { data: Array.from({ length: 500 }, (_, i) => ({ id: `evt_${i}`, texto: 'x'.repeat(200) })), meta: { total: 500 } };
   const t = recortar(grande, 30000);
