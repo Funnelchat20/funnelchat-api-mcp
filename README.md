@@ -14,13 +14,15 @@ Cubre todas las llamadas que publica el [portal de desarrolladores](https://deve
 ### Claude Code
 
 ```bash
-claude mcp add funnelchat -e FUNNELCHAT_API_KEY=tu_clave -- npx -y @funnelchat-hq/mcp
+claude mcp add funnelchat -e 'FUNNELCHAT_API_KEY=tu_clave' -- npx -y @funnelchat-hq/mcp
 ```
+
+La clave lleva `|`: va entre comillas simples, como arriba; sin ellas, la terminal parte el comando en el `|`. Si la tomas de una variable (`-e "FUNNELCHAT_API_KEY=$FUNNELCHAT_API_KEY"`), defínela antes en esa misma terminal: si no, queda vacía. Si la clave falta o no tiene la forma de una clave, el MCP lo avisa en stderr al arrancar (lo ves con `claude --debug` o en el log del cliente); con `--strict` al final (`… -- npx -y @funnelchat-hq/mcp --strict`), no arranca y el cliente lo marca como fallido.
 
 Para que solo pueda leer, agrega `--read-only` al final:
 
 ```bash
-claude mcp add funnelchat -e FUNNELCHAT_API_KEY=tu_clave -- npx -y @funnelchat-hq/mcp --read-only
+claude mcp add funnelchat -e 'FUNNELCHAT_API_KEY=tu_clave' -- npx -y @funnelchat-hq/mcp --read-only
 ```
 
 ### Cursor
@@ -67,7 +69,7 @@ npx @funnelchat-hq/sandbox
 Y apunta el MCP a él con `FUNNELCHAT_BASE_URL`. Contra el sandbox sirve cualquier clave bien formada:
 
 ```bash
-claude mcp add funnelchat-sandbox -e 'FUNNELCHAT_API_KEY=1|fc_live_sandbox' -e FUNNELCHAT_BASE_URL=http://127.0.0.1:4010 -- npx -y @funnelchat-hq/mcp
+claude mcp add funnelchat-sandbox -e 'FUNNELCHAT_API_KEY=1|fc_live_sandbox' -e 'FUNNELCHAT_BASE_URL=http://127.0.0.1:4010' -- npx -y @funnelchat-hq/mcp
 ```
 
 Sin `FUNNELCHAT_BASE_URL`, el MCP va a la API real (`https://api.funnelchat.com`). El tool `status` dice siempre a qué URL está apuntando.
@@ -151,9 +153,10 @@ npx -y @funnelchat-hq/mcp --http --port 3333
 
 | Opción                    | Variable              | Qué hace                                                                                                                                                                                |
 | ------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                           | `FUNNELCHAT_API_KEY`  | La clave, en stdio.                                                                                                                                                                     |
+|                           | `FUNNELCHAT_API_KEY`  | La clave, en stdio. Lleva `\|`: va entre comillas simples.                                                                                                                              |
 | `--base-url <url>`        | `FUNNELCHAT_BASE_URL` | El host de la API. Por defecto `https://api.funnelchat.com`; el sandbox, `http://127.0.0.1:4010`. Si termina en `/api/v1`, `/api` o `/v1`, se quita. `FUNNELCHAT_API_URL` también vale. |
 | `--read-only`             |                       | Solo lecturas.                                                                                                                                                                          |
+| `--strict`                |                       | En stdio, no arranca (sale con código `2`) si `FUNNELCHAT_API_KEY` falta o no tiene la forma de una clave (`<id>\|fc_live_…`). Sin él, solo lo avisa en stderr. No va con `--http`.     |
 | `--http`                  |                       | HTTP en vez de stdio.                                                                                                                                                                   |
 | `--host <host>`           |                       | Dónde escucha en HTTP. Por defecto `127.0.0.1`.                                                                                                                                         |
 | `--port <n>`              | `PORT`                | El puerto en HTTP. Por defecto `3333`.                                                                                                                                                  |
