@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { normalizarBase, baseDelEntorno } from '../src/base.mjs';
-import { definiciones, recortar, tabla, VERSION } from '../src/servidor.mjs';
+import { definiciones, preguntaCorta, recortar, tabla, VERSION } from '../src/servidor.mjs';
 import { apiFalsa, conectar } from './ayuda.mjs';
 
 const acciones = tabla.tools.flatMap((t) => Object.entries(t.actions).map(([n, a]) => ({ tool: t, nombre: n, a })));
@@ -31,7 +31,7 @@ test('un WhatsApp no sale sin confirm: el error dice qué se manda y a quién, y
   const ctc = 'ctc_AAOzYSKDiqHT4hM8LdPB8Ut';
   const envios = [
     ['messages', 'send', { device_id: dev, phone: '5491122334455', text: 'Hola, Ana' }, '¿Mando «Hola, Ana» a 5491122334455?'],
-    ['messages', 'send', { device_id: dev, phone: '5491122334455', text: 'Llamó', note: true }, '¿Mando «Llamó» a 5491122334455 como nota interna?'],
+    ['messages', 'send', { device_id: dev, phone: '5491122334455', text: 'Llamó', note: true }, '¿Guardo «Llamó» como nota interna del chat con 5491122334455?'],
     ['messages', 'send_template', { device: dev, template: 'tpl_AlgBF7nTNqV0atiwNuKFmT8', phone: '5491122334455' }, '¿Mando la plantilla tpl_AlgBF7nTNqV0atiwNuKFmT8 a 5491122334455?'],
     ['messages', 'send_contact_card', { contact: ctc, device_id: dev, contact_card_ids: ['ctc_AXpXvekJxkQAxurPveX5pXf'] }, '¿Mando la tarjeta de ctc_AXpXvekJxkQAxurPveX5pXf a ctc_AAOzYSKDiqHT4hM8LdPB8Ut?'],
     ['messages', 'send_to_contact', { contact: ctc, device_id: dev, contact_id: ctc, text: 'Hola' }, `¿Mando «Hola» a ${ctc}?`],
@@ -49,6 +49,19 @@ test('un WhatsApp no sale sin confirm: el error dice qué se manda y a quién, y
       assert.equal((await llamar(tool, { action: accion, params, confirm })).datos.error, 'confirmation_required', `${tool}.${accion} confirm ${confirm}`);
     }
   }
+  // La pregunta nombra lo que se manda aunque venga con texto: el formulario, el archivo; y no se alarga.
+  const a = (tool, n) => tabla.tools.find((x) => x.name === tool).actions[n];
+  assert.equal(preguntaCorta(a('messages', 'send_form'), { contact: ctc, form_id: 'frm_1', text: 'Completa esto' }), `¿Mando el formulario frm_1 con «Completa esto» a ${ctc}?`);
+  assert.equal(preguntaCorta(a('messages', 'send'), { phone: '1', text: 'Mira', file: 'https://x.com/f.pdf' }), '¿Mando «Mira» y el archivo https://x.com/f.pdf a 1?');
+  assert.equal(preguntaCorta(a('messages', 'send'), { phone: '1', text: '   ' }), '¿Mando el mensaje a 1?');
+  assert.equal(preguntaCorta(a('messages', 'forward'), { message: 'msg_1', targets: [] }), '¿Mando el mensaje msg_1?');
+  const muchos = Array.from({ length: 30 }, (_, i) => ({ contact_id: `ctc_${i}`, device_id: dev }));
+  assert.equal(preguntaCorta(a('messages', 'forward'), { message: 'msg_1', targets: muchos }), '¿Mando el mensaje msg_1 a ctc_0, ctc_1, ctc_2 y 27 más?');
+  const largo = preguntaCorta(a('messages', 'send'), { phone: '1', text: '😀'.repeat(200) });
+  assert.ok(Array.from(largo).length < 100 && !/[\ud800-\udbff](?![\udc00-\udfff])/.test(largo), largo);
+  assert.equal(preguntaCorta(a('contacts', 'delete'), {}), '¿Borrar contactos? No se puede deshacer.');
+  const nota = await llamar('messages', { action: 'send', params: { device_id: dev, phone: '5491122334455', text: 'Llamó', note: true } });
+  assert.match(nota.datos.message, /nota interna del chat y no le llega al contacto/);
   // confirm dentro de params no es la confirmación: no es un parámetro del envío.
   const dentro = await llamar('messages', { action: 'send', params: { device_id: dev, phone: '5491122334455', text: 'Hola', confirm: true } });
   assert.equal(dentro.datos.error, 'unknown_params');
@@ -71,7 +84,9 @@ test('lo que no envía sigue sin confirm, y un confirm donde nada lo pide no se 
   // tickets no tiene nada que pida confirmación: un confirm suelto es un error que lo dice, y no llama.
   const t = await llamar('tickets', { action: 'list', params: {}, confirm: true });
   assert.equal(t.datos.error, 'invalid_arguments');
-  assert.match(t.datos.message, /nada de tickets pide confirmación/);
+  assert.match(t.datos.message, /Nada de tickets pide confirmación/);
+  const dos = await llamar('tickets', { action: 'list', params: {}, confirm: true, status: 'open' });
+  assert.deepEqual(dos.datos.example.params, { status: 'open' }, 'confirm no se sugiere dentro de params');
   assert.equal(api.pedidos.length, 3);
 });
 

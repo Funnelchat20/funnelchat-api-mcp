@@ -85,30 +85,37 @@ const error = (obj) => ({ isError: true, content: [{ type: 'text', text: texto(o
 // ---------- help ----------
 
 const PREGUNTA = 'Antes de llamarla, cuéntale a la persona qué se va a perder y pregúntale si quiere seguir; confirm: true va solo con su sí.';
-const PREGUNTA_ENVIO = 'Antes de mandarlo, muéstrale a la persona qué se manda y a quién (ask) y pregúntale si quiere seguir; confirm: true va solo con su sí.';
+const PREGUNTA_ENVIO = 'Antes de mandarlo, muéstrale a la persona qué se manda y a quién y pregúntale si quiere seguir; confirm: true va solo con su sí.';
 const pregunta = (a) => (a.sends ? PREGUNTA_ENVIO : PREGUNTA);
 const pedirConfirmacion = (a) => `No se puede deshacer. ${a.destructive_reason} ${pregunta(a)}`;
+const NOTA = 'Con note: true queda como nota interna del chat y no le llega al contacto, pero pide confirm igual.';
 
 // La pregunta corta para la persona. En un envío dice qué se manda y a quién, con lo que trae params.
 const corto = (x, max = 80) => {
-  const t = String(x).replace(/\s+/g, ' ').trim();
-  return t.length > max ? `${t.slice(0, max - 1)}…` : t;
+  const t = Array.from(String(x).replace(/\s+/g, ' ').trim());
+  return t.length > max ? `${t.slice(0, max - 1).join('')}…` : t.join('');
 };
-const enumerar = (x) => [x].flat().map((v) => (esObjeto(v) ? (v.contact_id ?? JSON.stringify(v)) : String(v))).join(', ');
+const enumerar = (x) => {
+  const v = [x].flat().map((y) => corto(esObjeto(y) ? (y.contact_id ?? JSON.stringify(y)) : y, 40));
+  return v.length > 3 ? `${v.slice(0, 3).join(', ')} y ${v.length - 3} más` : v.join(', ');
+};
+const dado = (x) => x !== undefined && x !== null && corto(x) !== '' && !(Array.isArray(x) && !x.length);
 
 export function preguntaCorta(a, params = {}) {
   if (!a.sends) return `¿${a.summary}? No se puede deshacer.`;
   const p = params;
-  let que = 'el mensaje';
-  if (p.text || p.caption) que = `«${corto(p.text || p.caption)}»`;
-  else if (p.template) que = `la plantilla ${p.template}`;
-  else if (p.form_id) que = `el formulario ${p.form_id}`;
-  else if (p.contact_card_ids) que = `la tarjeta de ${enumerar(p.contact_card_ids)}`;
-  else if (p.message) que = `el mensaje ${p.message}`;
-  else if (p.file || p.media_url) que = `el archivo ${p.file_name || p.file || p.media_url}`;
-  const destino = p.targets ?? p.phone ?? p.whatsapp_id ?? p.contact_id ?? p.contact;
-  const para = p.group ? ` al grupo ${p.group}` : destino !== undefined ? ` a ${enumerar(destino)}` : '';
-  return `¿Mando ${que}${para}${p.note === true ? ' como nota interna' : ''}?`;
+  let que = '';
+  if (dado(p.template)) que = `la plantilla ${corto(p.template, 40)}`;
+  else if (dado(p.form_id)) que = `el formulario ${corto(p.form_id, 40)}`;
+  else if (dado(p.contact_card_ids)) que = `la tarjeta de ${enumerar(p.contact_card_ids)}`;
+  else if (dado(p.message)) que = `el mensaje ${corto(p.message, 40)}`;
+  const texto = [p.text, p.caption].find(dado);
+  if (texto !== undefined) que = que ? `${que} con «${corto(texto)}»` : `«${corto(texto)}»`;
+  const archivo = [p.file_name, p.file, p.media_url].find(dado);
+  if (archivo !== undefined) que = `${que ? `${que} y ` : ''}el archivo ${corto(archivo, 60)}`;
+  const destino = [p.targets, p.phone, p.whatsapp_id, p.contact_id, p.contact].find(dado);
+  const para = dado(p.group) ? ` al grupo ${corto(p.group, 40)}` : destino !== undefined ? ` a ${enumerar(destino)}` : '';
+  return p.note === true ? `¿Guardo ${que || 'la nota'} como nota interna${para ? ` del chat con ${para.slice(3)}` : ''}?` : `¿Mando ${que || 'el mensaje'}${para}?`;
 }
 
 export function ayuda(tool, cual, { readOnly = false } = {}) {
@@ -361,13 +368,13 @@ export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = f
     const sobran = Object.keys(args).filter((k) => !['action', 'params', ...(conConfirm ? ['confirm'] : [])].includes(k));
     if (sobran.length) {
       const recibe = `${name} recibe solo action, params${Object.values(acciones).some((a) => a.destructive) ? ' y confirm' : ''}`;
-      if (sobran.length === 1 && sobran[0] === 'confirm') {
-        return error({ error: 'invalid_arguments', message: `${recibe}: nada de ${name} pide confirmación, así que confirm no se usa. Llámalo sin confirm.` });
-      }
+      const sinConfirm = sobran.includes('confirm') ? ` Nada de ${name} pide confirmación: llámalo sin confirm.` : '';
+      const fuera = sobran.filter((k) => k !== 'confirm');
+      if (!fuera.length) return error({ error: 'invalid_arguments', message: `${recibe}.${sinConfirm}` });
       return error({
         error: 'invalid_arguments',
-        message: `${recibe}: ${sobran.join(', ')} va dentro de params.`,
-        example: { action: args.action ?? 'help', params: Object.fromEntries(sobran.map((k) => [k, args[k]])) },
+        message: `${recibe}: ${fuera.join(', ')} va dentro de params.${sinConfirm}`,
+        example: { action: args.action ?? 'help', params: Object.fromEntries(fuera.map((k) => [k, args[k]])) },
       });
     }
     const accion = args.action;
@@ -411,7 +418,7 @@ export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = f
     if (a.destructive && args.confirm !== true) {
       return error({
         error: 'confirmation_required',
-        message: `No se llamó a ${name}.${accion} porque no se puede deshacer. ${a.destructive_reason} ${pregunta(a)}`,
+        message: `No se llamó a ${name}.${accion} porque no se puede deshacer. ${a.destructive_reason}${a.sends && v.valores.note === true ? ` ${NOTA}` : ''} ${pregunta(a)}`,
         ask: preguntaCorta(a, v.valores),
         action: `${name}.${accion}`,
         params,
