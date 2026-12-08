@@ -445,6 +445,7 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
         params[nom] = { in: p.in, type: forma(s), schema: esquema(s) };
         const e = enumDe(s);
         if (e?.length) params[nom].enum = e;
+        if (typeof ref(s).maximum === 'number') params[nom].max = ref(s).maximum;
         const d = corta(p.description || ref(s).description);
         if (d) params[nom].desc = d;
         if (p.name.endsWith('[]')) params[nom].brackets = true;
@@ -469,6 +470,7 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
             params[k] = { in: 'body', type: forma(v), schema: esquema(v) };
             const e = enumDe(v);
             if (e?.length) params[k].enum = e;
+            if (typeof ref(v).maximum === 'number') params[k].max = ref(v).maximum;
             const d = corta(ref(v).description);
             if (d) params[k].desc = d;
             props[k] = v;
@@ -584,6 +586,9 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
           for (const n of ['phone', 'text', 'name', 'url', 'client_reference']) {
             if (params[n]?.in === 'body' && !(n in ej) && Object.keys(ej).length < 5) ej[n] = ejemplo(props[n] || {}, n);
           }
+          // Un listado sin obligatorios muestra al menos cómo se pide el tamaño de la página.
+          const pagina = ['perPage', 'per_page'].find((n) => params[n]?.in === 'query');
+          if (!Object.keys(ej).length && pagina) ej[pagina] = ref(props[pagina]).default ?? 25;
         }
         // Lo que se dejó de ofrecer no sale en el ejemplo.
         for (const k of Object.keys(quitados)) if (!quitados[k].valores) delete ej[k];

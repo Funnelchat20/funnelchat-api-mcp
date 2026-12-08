@@ -2,7 +2,7 @@
 
 El servidor MCP de la API pública de Funnelchat. Con él, tu asistente (Claude Code, Cursor u otro cliente MCP) usa tus números de WhatsApp, tus mensajes, contactos, plantillas, grupos y webhooks con tu clave de API: los mismos permisos, límites y errores que la API.
 
-Cubre todas las llamadas que publica el [portal de desarrolladores](https://developers-portal.funnelchat.app/docs/) con 20 tools, unos 3.200 tokens en total.
+Cubre todas las llamadas que publica el [portal de desarrolladores](https://developers-portal.funnelchat.app/docs/) con 20 tools, unos 5.500 tokens en total (3.800 con `--read-only`).
 
 ## Antes de empezar
 
@@ -84,7 +84,7 @@ Cada tool agrupa las llamadas de un recurso y recibe `action`, `params` y, en lo
 { "action": "send", "params": { "device_id": "dev_…", "phone": "5491122334455", "text": "Hola, Ana" } }
 ```
 
-`help` lista las acciones del tool; con `params.action` da los parámetros de una, con su ejemplo.
+El schema de cada tool ya dice qué acciones leen y cuáles escriben, con lo obligatorio de `params` entre paréntesis: `get(device)`, `reserve_username(device, username)`. `help` lista las acciones del tool; con `params.action` da todos los parámetros de una (tipos, opcionales y los topes que trae la spec, como `perPage ≤ 100`) y su ejemplo.
 
 <!-- TOOLS:INICIO (lo escribe npm run generate) -->
 
