@@ -116,7 +116,8 @@ const enumerar = (x) => {
 const dado = (x) => x !== undefined && x !== null && corto(x) !== '' && !(Array.isArray(x) && !x.length);
 
 export function preguntaCorta(a, params = {}) {
-  if (!a.sends) return `¿${a.summary}? No se puede deshacer.`;
+  // Lo que no envía: el summary es un infinitivo («Borrar contactos»).
+  if (!a.sends) return `¿Confirmas ${a.summary.charAt(0).toLowerCase()}${a.summary.slice(1)}? No se puede deshacer.`;
   const p = params;
   let que = '';
   if (dado(p.template_id)) que = `la plantilla ${corto(p.template_id, 40)}`;
@@ -295,7 +296,9 @@ async function ejecutar(ctx, a, valores) {
     if (r.deprecation) out.deprecation = r.deprecation;
     return error(out);
   }
-  let cuerpo = r.body === null || r.body === '' ? { status: r.status, ok: true } : compactar(r.body);
+  // Sin cuerpo, o con {} (así responden algunos borrados), el resultado dice igual qué pasó.
+  const vacio = r.body === null || r.body === '' || (esObjeto(r.body) && !Object.keys(r.body).length);
+  let cuerpo = vacio ? { status: r.status, ok: true } : compactar(r.body);
   if (r.deprecation) cuerpo = { ...(typeof cuerpo === 'object' && !Array.isArray(cuerpo) ? cuerpo : { data: cuerpo }), deprecation: r.deprecation };
   return ok(recortar(cuerpo, MAX_RESPUESTA, a));
 }
@@ -394,6 +397,9 @@ function pasoParaMandar(conectados) {
 
 // ---------- servidor ----------
 
+// «a», «a y b», «a, b y c».
+const unir = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}`);
+
 export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = false, http = false, fetch: f = globalThis.fetch } = {}) {
   const ctx = { apiKey, baseUrl, readOnly, http, fetch: f };
   const porNombre = Object.fromEntries(tabla.tools.map((t) => [t.name, t]));
@@ -422,13 +428,13 @@ export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = f
     const conConfirm = Object.values(tool.actions).some((a) => a.destructive);
     const sobran = Object.keys(args).filter((k) => !['action', 'params', ...(conConfirm ? ['confirm'] : [])].includes(k));
     if (sobran.length) {
-      const recibe = `${name} recibe solo action, params${Object.values(acciones).some((a) => a.destructive) ? ' y confirm' : ''}`;
+      const recibe = `${name} recibe solo ${Object.values(acciones).some((a) => a.destructive) ? 'action, params y confirm' : 'action y params'}`;
       const sinConfirm = sobran.includes('confirm') ? ` Nada de ${name} pide confirmación: llámalo sin confirm.` : '';
       const fuera = sobran.filter((k) => k !== 'confirm');
       if (!fuera.length) return error({ error: 'invalid_arguments', message: `${recibe}.${sinConfirm}` });
       return error({
         error: 'invalid_arguments',
-        message: `${recibe}: ${fuera.join(', ')} va dentro de params.${sinConfirm}`,
+        message: `${recibe}. ${unir(fuera)} ${fuera.length > 1 ? 'van' : 'va'} dentro de params.${sinConfirm}`,
         example: { action: args.action ?? 'help', params: Object.fromEntries(fuera.map((k) => [k, args[k]])) },
       });
     }
