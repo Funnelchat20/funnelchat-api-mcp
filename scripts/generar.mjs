@@ -15,7 +15,7 @@
 // La spec es la que publica el portal de desarrolladores: cada operación lleva su grupo del portal en
 // `tags[0]`, su nombre en `summary` y, con x-fc-destructive, si se deshace y qué se pierde. Lo único
 // escrito a mano es diseno.json: qué grupos van a cada tool, los nombres de acción que el algoritmo no
-// saca bien, lo que no se deshace y la spec no marca, los ejemplos de las acciones principales y los
+// saca bien, lo que no se deshace y la spec no marca (los envíos de WhatsApp, entre ellos), los ejemplos de las acciones principales y los
 // parches a la spec mientras la spec no los traiga.
 //
 // Falla si un grupo queda sin tool, si una llamada queda fuera, si dos acciones de un tool chocan, si un
@@ -393,10 +393,11 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
   const nombres = sinComentarios(diseno.nombres);
   const destructivas = sinComentarios(diseno.destructivas);
   const noDestructivas = sinComentarios(diseno.no_destructivas);
+  const envios = sinComentarios(diseno.envios);
   const lecturasPost = sinComentarios(diseno.lecturas_por_post);
   const parches = sinComentarios(diseno.parches);
   const ejemplos = sinComentarios(diseno.ejemplos);
-  const usados = { nombres: new Set(), destructivas: new Set(), noDestructivas: new Set(), lecturas: new Set(), parches: new Set(), ejemplos: new Set() };
+  const usados = { nombres: new Set(), destructivas: new Set(), noDestructivas: new Set(), envios: new Set(), lecturas: new Set(), parches: new Set(), ejemplos: new Set() };
 
   // Las operaciones de la spec, por grupo del portal (tags[0]).
   const porGrupo = new Map();
@@ -533,6 +534,16 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
         motivo = destructivas[clave];
         destructiva = true;
       }
+      // Un envío de WhatsApp le llega a alguien y no se retira: pide confirm como un borrado, aunque la
+      // spec no lo marque, y el MCP arma la pregunta con lo que se manda y a quién.
+      const envio = !!envios[clave];
+      if (envio) {
+        usados.envios.add(clave);
+        if (destructivas[clave] || noDestructivas[clave]) throw new Error(`diseno.json envios: «${clave}» también está en destructivas o no_destructivas`);
+        if (marca === true) avisos.push(`envios: la spec ya marca «${clave}» con x-fc-destructive; el motivo de diseno.json reemplaza el de la spec`);
+        motivo = envios[clave];
+        destructiva = true;
+      }
       if (noDestructivas[clave]) {
         usados.noDestructivas.add(clave);
         if (marca === true) throw new Error(`diseno.json no_destructivas: la spec marca «${clave}» como destructiva`);
@@ -598,6 +609,7 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
         example_from: origenEj,
       };
       if (destructiva) accion.destructive_reason = motivo;
+      if (envio) accion.sends = true;
       if (Object.keys(quitados).length) accion.unavailable = quitados;
       acciones[nombre] = accion;
     }
@@ -615,6 +627,7 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
   sobran(nombres, usados.nombres, 'nombres');
   sobran(destructivas, usados.destructivas, 'destructivas');
   sobran(noDestructivas, usados.noDestructivas, 'no_destructivas');
+  sobran(envios, usados.envios, 'envios');
   sobran(lecturasPost, usados.lecturas, 'lecturas_por_post');
   sobran(parches, usados.parches, 'parches');
   sobran(ejemplos, usados.ejemplos, 'ejemplos');

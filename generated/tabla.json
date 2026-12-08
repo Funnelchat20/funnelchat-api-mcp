@@ -1245,7 +1245,7 @@
      "permission": "conversations:send",
      "purpose": "Sirve para enviar un mensaje de texto o un archivo a un teléfono, aunque todavía no sea tu contacto (se crea solo), o a un contacto por su contact_id, indicando en el cuerpo el número desde el que sale",
      "read_only": false,
-     "destructive": false,
+     "destructive": true,
      "body": "object",
      "required": [
       "device_id"
@@ -1416,7 +1416,9 @@
       "text": "Hola Lucía, tu pedido 8841 ya salió.",
       "client_reference": "pedido-8841"
      },
-     "example_from": "diseno"
+     "example_from": "diseno",
+     "destructive_reason": "El mensaje le llega por WhatsApp en cuanto sale y no hay cómo retirarlo.",
+     "sends": true
     },
     "send_template": {
      "summary": "Mandar una plantilla",
@@ -1426,7 +1428,7 @@
      "permission": "conversations:send",
      "purpose": "Sirve para enviar una plantilla desde uno de tus números a un teléfono o contacto, completando sus variables, por ejemplo un recordatorio, una confirmación o una novedad",
      "read_only": false,
-     "destructive": false,
+     "destructive": true,
      "body": "object",
      "required": [
       "device",
@@ -1528,7 +1530,9 @@
       },
       "client_reference": "bienvenida-8841"
      },
-     "example_from": "diseno"
+     "example_from": "diseno",
+     "destructive_reason": "La plantilla le llega por WhatsApp en cuanto sale, no hay cómo retirarla y Meta puede cobrarla.",
+     "sends": true
     },
     "get": {
      "summary": "Ver un mensaje",
@@ -1580,7 +1584,7 @@
      "permission": "conversations:send",
      "purpose": "Sirve para compartirle a un contacto una o más tarjetas de contacto desde uno de tus números, por ejemplo para pasarle el contacto de un vendedor o de soporte",
      "read_only": false,
-     "destructive": false,
+     "destructive": true,
      "body": "object",
      "required": [
       "contact",
@@ -1643,7 +1647,9 @@
       ],
       "client_reference": "derivacion-ventas"
      },
-     "example_from": "spec"
+     "example_from": "spec",
+     "destructive_reason": "La tarjeta de contacto le llega por WhatsApp en cuanto sale y no hay cómo retirarla.",
+     "sends": true
     },
     "send_to_contact": {
      "summary": "Mandar un mensaje a un contacto",
@@ -1653,7 +1659,7 @@
      "permission": "conversations:send",
      "purpose": "Úsalo para enviarle a un contacto un mensaje de texto o un archivo desde uno de tus números, con opción de responder a un mensaje previo, sumar opciones o vista previa de link",
      "read_only": false,
-     "destructive": false,
+     "destructive": true,
      "body": "object",
      "required": [
       "contact",
@@ -1920,7 +1926,9 @@
       "text": "Sí, tenemos talle M. ¿Te lo reservo?",
       "client_reference": "consulta-5521"
      },
-     "example_from": "diseno"
+     "example_from": "diseno",
+     "destructive_reason": "El mensaje le llega por WhatsApp al contacto en cuanto sale y no hay cómo retirarlo.",
+     "sends": true
     },
     "forward": {
      "summary": "Reenviar un mensaje",
@@ -1930,7 +1938,7 @@
      "permission": "conversations:send",
      "purpose": "Úsalo para reenviar un mensaje de una conversación a otros contactos, eligiendo desde qué número sale cada envío; la respuesta indica el resultado por destino",
      "read_only": false,
-     "destructive": false,
+     "destructive": true,
      "body": "object",
      "required": [
       "contact",
@@ -2012,7 +2020,9 @@
       ],
       "client_reference": "reenvio-8841"
      },
-     "example_from": "diseno"
+     "example_from": "diseno",
+     "destructive_reason": "El mensaje les llega por WhatsApp a todos los destinos en cuanto sale y no hay cómo retirarlo.",
+     "sends": true
     },
     "mark_read": {
      "summary": "Marcar un mensaje como leído",
@@ -2201,7 +2211,7 @@
      "permission": "conversations:send",
      "purpose": "Sirve para pedirle datos a un contacto dentro de WhatsApp, por ejemplo para una inscripción o una encuesta, con un formulario que ya publicaste",
      "read_only": false,
-     "destructive": false,
+     "destructive": true,
      "body": "object",
      "required": [
       "contact",
@@ -2279,7 +2289,9 @@
       "button_text": "Completar",
       "client_reference": "taller-nov"
      },
-     "example_from": "spec"
+     "example_from": "spec",
+     "destructive_reason": "El formulario le llega por WhatsApp al contacto en cuanto sale y no hay cómo retirarlo.",
+     "sends": true
     }
    }
   },
@@ -8635,7 +8647,7 @@
      "permission": "communities:send",
      "purpose": "Úsalo para mandarle a un grupo un texto, o una imagen, un video, un audio o un documento, desde uno de tus números",
      "read_only": false,
-     "destructive": false,
+     "destructive": true,
      "body": "object",
      "required": [
       "group",
@@ -8736,7 +8748,9 @@
       "type": "text",
       "text": "¡Hola a todos! Mañana a las 19:00 empieza la clase 3.\nEl link llega por aquí."
      },
-     "example_from": "spec"
+     "example_from": "spec",
+     "destructive_reason": "El mensaje les llega por WhatsApp a todos los del grupo en cuanto sale y no hay cómo retirarlo.",
+     "sends": true
     },
     "list_participants": {
      "summary": "Ver los participantes de un grupo",

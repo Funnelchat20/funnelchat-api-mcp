@@ -75,7 +75,7 @@ test('variantes de un cuerpo: boards.create acepta mode stages y tags', async ()
 
 test('params como texto JSON se lee; como texto que no es JSON, error (nunca {})', async () => {
   const { llamar, api } = await conectar();
-  const r = await llamar('messages', { action: 'send', params: '{"device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX", "phone": "5491122334455", "text": "Hola"}' });
+  const r = await llamar('messages', { action: 'send', params: '{"device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX", "phone": "5491122334455", "text": "Hola"}', confirm: true });
   assert.equal(r.isError, false, r.txt);
   assert.equal(api.pedidos[0].body.device_id, 'dev_Ac7Ku7iIZDXJTjdCu0UB1mX');
   const mal = await llamar('messages', { action: 'send', params: 'device_id=dev_x' });

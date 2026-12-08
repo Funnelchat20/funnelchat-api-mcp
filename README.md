@@ -94,13 +94,13 @@ Generado desde la spec del portal v0.7.0-54-g5c9ed62 (sha256 `b98c53bd7dc1…`):
 | --- | --- | ---: | ---: | ---: |
 | `numbers` | Números de WhatsApp: ver, crear por QR, editar, desconectar, salud, cola de mensajes y Conversions API. | 22 | 12 | 5 |
 | `connect_links` | Links para conectar un número por QR, tuyo o de un cliente, o para reconectarlo. | 4 | 2 | 1 |
-| `messages` | Mandar mensajes y plantillas, ver un mensaje, marcarlo leído, reaccionar, reenviar y mandar formularios. | 11 | 1 | 0 |
+| `messages` | Mandar mensajes y plantillas, ver un mensaje, marcarlo leído, reaccionar, reenviar y mandar formularios. | 11 | 1 | 6 |
 | `conversations` | Conversaciones: mensajes con un contacto, listar, contar, marcar leídas y respuestas rápidas. | 13 | 8 | 1 |
 | `contacts` | Contactos: ver, crear, editar y borrar, su ventana de 24 h, sus notas y su puntaje. | 16 | 8 | 2 |
 | `tags` | Etiquetas: crearlas, editarlas y ponerlas o quitarlas a contactos. | 9 | 4 | 1 |
 | `custom_fields` | Campos personalizados y sus valores en cada contacto. | 8 | 3 | 1 |
 | `templates` | Plantillas de WhatsApp: ver, crear, editar, traer de Meta, métricas y borrar. | 7 | 3 | 1 |
-| `groups` | Grupos de WhatsApp: ver, seguir, mandarles un mensaje, participantes y canales. | 11 | 9 | 0 |
+| `groups` | Grupos de WhatsApp: ver, seguir, mandarles un mensaje, participantes y canales. | 11 | 9 | 1 |
 | `group_actions` | Cambiar un grupo: crearlo, participantes, admins, nombre, foto, link y solicitudes. | 16 | 4 | 3 |
 | `campaigns` | Campañas de grupos: crear, editar, pausar y borrar; envíos programados a grupos: programar, editar y cancelar; y estadísticas. | 35 | 28 | 2 |
 | `broadcasts` | Difusiones: ver, buscar contactos, costo, estadísticas, cancelar y carpetas. | 16 | 10 | 3 |
@@ -118,7 +118,7 @@ Generado desde la spec del portal v0.7.0-54-g5c9ed62 (sha256 `b98c53bd7dc1…`):
 ### Antes de llamar a la API
 
 - **Los parámetros se revisan contra la spec**: nombres, obligatorios, tipos y valores permitidos. Si sobra o falta algo, la llamada no sale y el error dice qué corregir, con el `help` de la acción. Un filtro mal escrito nunca devuelve la lista entera.
-- **Lo que no se deshace pide `confirm: true`**: borrar contactos, etiquetas o campos, cancelar una difusión o un envío programado, borrar una campaña, desconectar o borrar un número, sacar personas de un grupo… Sin `confirm`, el MCP no llama a la API y le pide al asistente que te pregunte primero. `help` marca esas acciones con «no se deshace».
+- **Lo que no se deshace pide `confirm: true`**: mandar un WhatsApp (un mensaje, una plantilla, una tarjeta de contacto o un formulario, reenviar o escribirle a un grupo), borrar contactos, etiquetas o campos, cancelar una difusión o un envío programado, borrar una campaña, desconectar o borrar un número, sacar personas de un grupo… Sin `confirm`, el MCP no llama a la API y le pide al asistente que te pregunte primero; en un envío, `ask` dice qué se manda y a quién. `help` marca esas acciones con «no se deshace».
 - **`--read-only`** deja solo las lecturas: no crea, no cambia ni borra nada, y tampoco da el QR de un número, porque con él se toma el control del número.
 
 ### Errores

@@ -25,6 +25,56 @@ test('lo que no se deshace no sale sin confirm, y el error pide preguntarle a la
   assert.deepEqual(api.pedidos.map((p) => `${p.method} ${p.path}`), ['POST /api/v1/contacts/delete']);
 });
 
+test('un WhatsApp no sale sin confirm: el error dice qué se manda y a quién, y no llama a la API', async () => {
+  const { llamar, api } = await conectar({ api: apiFalsa(() => ({ status: 200, body: { message: { id: 'msg_x', status: 'queued' } } })) });
+  const dev = 'dev_Ac7Ku7iIZDXJTjdCu0UB1mX';
+  const ctc = 'ctc_AAOzYSKDiqHT4hM8LdPB8Ut';
+  const envios = [
+    ['messages', 'send', { device_id: dev, phone: '5491122334455', text: 'Hola, Ana' }, '¿Mando «Hola, Ana» a 5491122334455?'],
+    ['messages', 'send', { device_id: dev, phone: '5491122334455', text: 'Llamó', note: true }, '¿Mando «Llamó» a 5491122334455 como nota interna?'],
+    ['messages', 'send_template', { device: dev, template: 'tpl_AlgBF7nTNqV0atiwNuKFmT8', phone: '5491122334455' }, '¿Mando la plantilla tpl_AlgBF7nTNqV0atiwNuKFmT8 a 5491122334455?'],
+    ['messages', 'send_contact_card', { contact: ctc, device_id: dev, contact_card_ids: ['ctc_AXpXvekJxkQAxurPveX5pXf'] }, '¿Mando la tarjeta de ctc_AXpXvekJxkQAxurPveX5pXf a ctc_AAOzYSKDiqHT4hM8LdPB8Ut?'],
+    ['messages', 'send_to_contact', { contact: ctc, device_id: dev, contact_id: ctc, text: 'Hola' }, `¿Mando «Hola» a ${ctc}?`],
+    ['messages', 'forward', { contact: ctc, message: 'msg_As2pkZIkjmvC3nnoiFlYfDo', targets: [{ contact_id: 'ctc_AXpXvekJxkQAxurPveX5pXf', device_id: dev }] }, '¿Mando el mensaje msg_As2pkZIkjmvC3nnoiFlYfDo a ctc_AXpXvekJxkQAxurPveX5pXf?'],
+    ['messages', 'send_form', { contact: ctc, form_id: 'frm_Ah1b2c3d4e5f6g7h8i9j0kL', device_id: dev }, `¿Mando el formulario frm_Ah1b2c3d4e5f6g7h8i9j0kL a ${ctc}?`],
+    ['groups', 'send_message', { group: '120363041234567890', device_id: dev, type: 'text', text: 'Mañana a las 19:00' }, '¿Mando «Mañana a las 19:00» al grupo 120363041234567890?'],
+  ];
+  for (const [tool, accion, params, ask] of envios) {
+    const r = await llamar(tool, { action: accion, params });
+    assert.equal(r.datos.error, 'confirmation_required', `${tool}.${accion}: ${r.txt.slice(0, 200)}`);
+    assert.equal(r.datos.ask, ask, `${tool}.${accion}`);
+    assert.match(r.datos.message, /no se puede deshacer\. .+WhatsApp.+pregúntale si quiere seguir/);
+    // Un confirm que no es true tampoco vale.
+    for (const confirm of [false, 'true', 1]) {
+      assert.equal((await llamar(tool, { action: accion, params, confirm })).datos.error, 'confirmation_required', `${tool}.${accion} confirm ${confirm}`);
+    }
+  }
+  // confirm dentro de params no es la confirmación: no es un parámetro del envío.
+  const dentro = await llamar('messages', { action: 'send', params: { device_id: dev, phone: '5491122334455', text: 'Hola', confirm: true } });
+  assert.equal(dentro.datos.error, 'unknown_params');
+  assert.equal(api.pedidos.length, 0, 'ningún envío llegó a la API');
+  const ok = await llamar('messages', { action: 'send', params: { device_id: dev, phone: '5491122334455', text: 'Hola' }, confirm: true });
+  assert.equal(ok.isError, false, ok.txt);
+  assert.deepEqual(api.pedidos.map((p) => `${p.method} ${p.path}`), ['POST /api/v1/message/send-message']);
+  assert.equal('confirm' in api.pedidos[0].body, false, 'confirm no viaja a la API');
+});
+
+test('lo que no envía sigue sin confirm, y un confirm donde nada lo pide no se ignora en silencio', async () => {
+  const { llamar, api } = await conectar({ api: apiFalsa(() => ({ status: 200, body: { data: {} } })) });
+  const get = await llamar('messages', { action: 'get', params: { contact: 'ctc_AAOzYSKDiqHT4hM8LdPB8Ut', message: 'msg_As2pkZIkjmvC3nnoiFlYfDo' } });
+  assert.equal(get.isError, false, get.txt);
+  const grupos = await llamar('groups', { action: 'list', params: {} });
+  assert.equal(grupos.isError, false, grupos.txt);
+  const leido = await llamar('messages', { action: 'mark_read', params: { contact: 'ctc_AAOzYSKDiqHT4hM8LdPB8Ut', message: 'msg_As2pkZIkjmvC3nnoiFlYfDo' } });
+  assert.equal(leido.isError, false, leido.txt);
+  assert.equal(api.pedidos.length, 3);
+  // tickets no tiene nada que pida confirmación: un confirm suelto es un error que lo dice, y no llama.
+  const t = await llamar('tickets', { action: 'list', params: {}, confirm: true });
+  assert.equal(t.datos.error, 'invalid_arguments');
+  assert.match(t.datos.message, /nada de tickets pide confirmación/);
+  assert.equal(api.pedidos.length, 3);
+});
+
 test('cada acción que no se deshace tiene su motivo, y ningún ejemplo trae confirm', () => {
   const destructivas = acciones.filter((x) => x.a.destructive);
   assert.ok(destructivas.length >= 25, `solo ${destructivas.length}`);
@@ -36,6 +86,14 @@ test('cada acción que no se deshace tiene su motivo, y ningún ejemplo trae con
     assert.equal(clave(t, n).destructive, true, `${t}.${n}`);
   }
   assert.equal(clave('messages', 'remove_reaction').destructive, false);
+  // Todo lo que manda un WhatsApp pide confirmación; leer, marcar leído o reaccionar, no.
+  for (const [t, n] of [['messages', 'send'], ['messages', 'send_template'], ['messages', 'send_contact_card'], ['messages', 'send_to_contact'], ['messages', 'forward'], ['messages', 'send_form'], ['groups', 'send_message']]) {
+    assert.equal(clave(t, n).destructive, true, `${t}.${n}`);
+    assert.equal(clave(t, n).sends, true, `${t}.${n}`);
+  }
+  for (const [t, n] of [['messages', 'get'], ['messages', 'mark_read'], ['messages', 'react'], ['groups', 'list'], ['groups', 'import'], ['tickets', 'create']]) {
+    assert.equal(clave(t, n).destructive, false, `${t}.${n}`);
+  }
 });
 
 test('help de una acción que no se deshace lo dice, sin confirm en el ejemplo', async () => {
@@ -65,6 +123,13 @@ test('annotations honestas: readOnlyHint solo en tools de lecturas, destructiveH
     assert.equal('confirm' in d.inputSchema.properties, as.some((a) => a.destructive), d.name);
   }
   assert.equal(defs.find((d) => d.name === 'search_docs').annotations.openWorldHint, false);
+  // Los tools que mandan WhatsApp: el cliente MCP pide aprobación y el schema trae confirm.
+  for (const n of ['messages', 'groups']) {
+    const d = defs.find((x) => x.name === n);
+    assert.equal(d.annotations.destructiveHint, true, n);
+    assert.equal(d.annotations.openWorldHint, undefined, `${n}: sin decirlo vale true`);
+    assert.equal(d.inputSchema.properties.confirm.type, 'boolean', n);
+  }
 });
 
 test('--read-only: solo lecturas en la lista, y una escritura no llega a la API', async () => {
@@ -158,7 +223,7 @@ test('los listados llegan sin links ni meta.links', async () => {
 test('cada pedido lleva la clave y el User-Agent con la versión; un error trae status y el cuerpo de la API', async () => {
   const api = apiFalsa(() => ({ status: 429, body: { error: 'rate_limited', message: 'Espera.' }, headers: { 'Retry-After': '7' } }));
   const { llamar } = await conectar({ api });
-  const r = await llamar('messages', { action: 'send', params: { device_id: 'dev_Ac7Ku7iIZDXJTjdCu0UB1mX', phone: '5491122334455', text: 'Hola' } });
+  const r = await llamar('messages', { action: 'send', params: { device_id: 'dev_Ac7Ku7iIZDXJTjdCu0UB1mX', phone: '5491122334455', text: 'Hola' }, confirm: true });
   assert.deepEqual(r.datos, { status: 429, error: 'rate_limited', message: 'Espera.', retry_after: 7 });
   assert.equal(api.pedidos[0].headers.Authorization, 'Bearer 1|fc_live_prueba');
   assert.equal(api.pedidos[0].headers['User-Agent'], `funnelchat-mcp/${VERSION}`);

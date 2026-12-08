@@ -24,7 +24,7 @@ export function instrucciones({ readOnly = false } = {}) {
     'En cada tool, action=help lista las acciones; con params.action da sus parámetros y un ejemplo. ' +
     (readOnly
       ? 'Este servidor es de solo lectura: no crea, no cambia y no borra nada.'
-      : 'Lo que no se deshace pide confirm: true, y solo va después de que la persona dijo que sí.')
+      : 'Lo que no se deshace, como mandar un WhatsApp, pide confirm: true, y solo va después de que la persona dijo que sí.')
   );
 }
 
@@ -77,6 +77,7 @@ export function definiciones({ readOnly = false } = {}) {
 
 // ---------- resultados ----------
 
+const esObjeto = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const texto = (obj) => (typeof obj === 'string' ? obj : JSON.stringify(obj));
 const ok = (obj) => ({ content: [{ type: 'text', text: texto(obj) }] });
 const error = (obj) => ({ isError: true, content: [{ type: 'text', text: texto(obj) }] });
@@ -84,7 +85,31 @@ const error = (obj) => ({ isError: true, content: [{ type: 'text', text: texto(o
 // ---------- help ----------
 
 const PREGUNTA = 'Antes de llamarla, cuéntale a la persona qué se va a perder y pregúntale si quiere seguir; confirm: true va solo con su sí.';
-const pedirConfirmacion = (a) => `No se puede deshacer. ${a.destructive_reason} ${PREGUNTA}`;
+const PREGUNTA_ENVIO = 'Antes de mandarlo, muéstrale a la persona qué se manda y a quién (ask) y pregúntale si quiere seguir; confirm: true va solo con su sí.';
+const pregunta = (a) => (a.sends ? PREGUNTA_ENVIO : PREGUNTA);
+const pedirConfirmacion = (a) => `No se puede deshacer. ${a.destructive_reason} ${pregunta(a)}`;
+
+// La pregunta corta para la persona. En un envío dice qué se manda y a quién, con lo que trae params.
+const corto = (x, max = 80) => {
+  const t = String(x).replace(/\s+/g, ' ').trim();
+  return t.length > max ? `${t.slice(0, max - 1)}…` : t;
+};
+const enumerar = (x) => [x].flat().map((v) => (esObjeto(v) ? (v.contact_id ?? JSON.stringify(v)) : String(v))).join(', ');
+
+export function preguntaCorta(a, params = {}) {
+  if (!a.sends) return `¿${a.summary}? No se puede deshacer.`;
+  const p = params;
+  let que = 'el mensaje';
+  if (p.text || p.caption) que = `«${corto(p.text || p.caption)}»`;
+  else if (p.template) que = `la plantilla ${p.template}`;
+  else if (p.form_id) que = `el formulario ${p.form_id}`;
+  else if (p.contact_card_ids) que = `la tarjeta de ${enumerar(p.contact_card_ids)}`;
+  else if (p.message) que = `el mensaje ${p.message}`;
+  else if (p.file || p.media_url) que = `el archivo ${p.file_name || p.file || p.media_url}`;
+  const destino = p.targets ?? p.phone ?? p.whatsapp_id ?? p.contact_id ?? p.contact;
+  const para = p.group ? ` al grupo ${p.group}` : destino !== undefined ? ` a ${enumerar(destino)}` : '';
+  return `¿Mando ${que}${para}${p.note === true ? ' como nota interna' : ''}?`;
+}
 
 export function ayuda(tool, cual, { readOnly = false } = {}) {
   const acciones = accionesVisibles(tool, readOnly);
@@ -307,8 +332,6 @@ async function estado(ctx) {
 
 // ---------- servidor ----------
 
-const esObjeto = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
-
 export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = false, http = false, fetch: f = globalThis.fetch } = {}) {
   const ctx = { apiKey, baseUrl, readOnly, http, fetch: f };
   const porNombre = Object.fromEntries(tabla.tools.map((t) => [t.name, t]));
@@ -333,11 +356,17 @@ export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = f
     const acciones = accionesVisibles(tool, readOnly);
     const listaAcciones = ['help', ...Object.keys(acciones)];
 
-    const sobran = Object.keys(args).filter((k) => !['action', 'params', 'confirm'].includes(k));
+    // confirm solo existe en los tools con algo que no se deshace: en otro no se ignora en silencio.
+    const conConfirm = Object.values(tool.actions).some((a) => a.destructive);
+    const sobran = Object.keys(args).filter((k) => !['action', 'params', ...(conConfirm ? ['confirm'] : [])].includes(k));
     if (sobran.length) {
+      const recibe = `${name} recibe solo action, params${Object.values(acciones).some((a) => a.destructive) ? ' y confirm' : ''}`;
+      if (sobran.length === 1 && sobran[0] === 'confirm') {
+        return error({ error: 'invalid_arguments', message: `${recibe}: nada de ${name} pide confirmación, así que confirm no se usa. Llámalo sin confirm.` });
+      }
       return error({
         error: 'invalid_arguments',
-        message: `${name} recibe solo action, params${tool && Object.values(acciones).some((a) => a.destructive) ? ' y confirm' : ''}: ${sobran.join(', ')} va dentro de params.`,
+        message: `${recibe}: ${sobran.join(', ')} va dentro de params.`,
         example: { action: args.action ?? 'help', params: Object.fromEntries(sobran.map((k) => [k, args[k]])) },
       });
     }
@@ -382,7 +411,8 @@ export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = f
     if (a.destructive && args.confirm !== true) {
       return error({
         error: 'confirmation_required',
-        message: `No se llamó a ${name}.${accion} porque no se puede deshacer. ${a.destructive_reason} ${PREGUNTA}`,
+        message: `No se llamó a ${name}.${accion} porque no se puede deshacer. ${a.destructive_reason} ${pregunta(a)}`,
+        ask: preguntaCorta(a, v.valores),
         action: `${name}.${accion}`,
         params,
       });
