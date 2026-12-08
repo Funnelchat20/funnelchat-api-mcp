@@ -105,17 +105,55 @@ export function parecido(nombre, opciones) {
   return min <= Math.max(2, Math.floor(n.length / 3)) ? mejor : null;
 }
 
-// Devuelve { valores } (con lo que viaja como texto ya convertido) o { error } listo para el modelo.
+// Los params van en snake_case (per_page, device_id), pero lo mismo puede llegar con el nombre de la API
+// (perPage, device, deviceId) o en la otra convención (tagIds, date_from): si apunta a un solo parámetro
+// de la acción, vale como ese. Nunca adivina entre dos. El sufijo solo se agrega (device → device_id):
+// phone_id no es phone ni group_id es group_uid.
+const sinId = (s) => s.replace(/(?:_u?id|Uid|Id)$/, '');
+const TAMANO_PAGINA = new Set(['perpage', 'pagesize']);
+
+export function nombreDe(accion, k) {
+  if (propia(accion.params, k)) return k;
+  const lista = Object.entries(accion.params);
+  const unico = (f) => {
+    const c = lista.filter(([n, d]) => f(n, d));
+    return c.length === 1 ? c[0][0] : null;
+  };
+  const nk = normal(k);
+  const base = normal(sinId(k));
+  return (
+    unico((n, d) => d.api === k) ??
+    unico((n, d) => normal(n) === nk || (d.api !== undefined && normal(d.api) === nk)) ??
+    (sinId(k) === k && base.length >= 3 ? unico((n) => sinId(n) !== n && normal(sinId(n)) === base) : null) ??
+    (TAMANO_PAGINA.has(nk) ? unico((n) => TAMANO_PAGINA.has(normal(n))) : null)
+  );
+}
+
+// Devuelve { valores } (con el nombre de la tabla y lo que viaja como texto ya convertido) o { error }
+// listo para el modelo.
 export function validarParams(accion, params) {
   const nombres = Object.keys(accion.params);
   const quitados = accion.unavailable || {};
   const desconocidos = [];
   const errores = [];
 
-  for (const k of Object.keys(params)) {
-    const q = propia(quitados, k);
-    if (q && !q.valores) errores.push(`${k}: no está disponible por ahora. ${q.motivo}`);
-    else if (!propia(accion.params, k)) desconocidos.push(k);
+  // Cada param con su nombre de la tabla. Dos nombres para el mismo parámetro valen si traen lo mismo.
+  const recibidos = Object.create(null);
+  const comoLlego = Object.create(null);
+  for (const [k, v] of Object.entries(params)) {
+    const q = propia(quitados, k) ?? Object.entries(quitados).find(([n]) => normal(n) === normal(k))?.[1];
+    if (q && !q.valores) {
+      errores.push(`${k}: no está disponible por ahora. ${q.motivo}`);
+      continue;
+    }
+    const n = nombreDe(accion, k);
+    if (!n) desconocidos.push(k);
+    else if (!(n in comoLlego)) {
+      comoLlego[n] = k;
+      recibidos[n] = v;
+    } else if (JSON.stringify(recibidos[n]) !== JSON.stringify(v)) {
+      errores.push(`${comoLlego[n]} y ${k}: son el mismo parámetro (${n}) con valores distintos; manda solo ${n}`);
+    }
   }
   if (desconocidos.length) {
     const sugerencias = {};
@@ -135,11 +173,11 @@ export function validarParams(accion, params) {
     };
   }
 
-  const faltan = accion.required.filter((k) => params[k] === undefined || params[k] === null || params[k] === '');
+  const faltan = accion.required.filter((k) => recibidos[k] === undefined || recibidos[k] === null || recibidos[k] === '');
   for (const k of faltan) errores.push(`${k}: falta (es obligatorio)`);
 
   const valores = {};
-  for (const [k, v] of Object.entries(params)) {
+  for (const [k, v] of Object.entries(recibidos)) {
     if (v === undefined || errores.length >= MAX_ERRORES) continue;
     const def = propia(accion.params, k);
     if (!def) continue;

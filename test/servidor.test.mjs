@@ -210,7 +210,7 @@ test('el aviso de un recorte solo nombra parámetros de la acción, y meta conse
   assert.deepEqual(eventos.datos.meta, meta);
 
   const contactos = await llamar('contacts', { action: 'list', params: {} });
-  assert.match(contactos.datos.truncated.hint, /perPage/);
+  assert.match(contactos.datos.truncated.hint, /per_page/);
   assert.deepEqual(contactos.datos.meta, { current_page: 1, total: 200 });
 });
 

@@ -204,15 +204,15 @@ function compactar(b) {
   return { ...resto, meta: pagina };
 }
 
-// El aviso de un recorte solo nombra lo que la acción acepta para pedir menos: perPage no existe en todas.
+// El aviso de un recorte solo nombra lo que la acción acepta para pedir menos: per_page no existe en todas.
 function pista(accion) {
-  if (!accion) return 'Respuesta recortada: pide menos con perPage o con filtros.';
+  if (!accion) return 'Respuesta recortada: pide menos con per_page o con filtros.';
   const params = Object.entries(accion.params || {})
     .filter(([k, d]) => d.in === 'query' && k !== 'page')
     .map(([k]) => k);
   if (!params.length) return 'Respuesta recortada: esta acción no tiene parámetros para pedir menos.';
-  // perPage primero: es lo que siempre achica la respuesta; de los filtros, los primeros.
-  const orden = [...params.filter((k) => k === 'perPage'), ...params.filter((k) => k !== 'perPage')];
+  // per_page primero: es lo que siempre achica la respuesta; de los filtros, los primeros.
+  const orden = [...params.filter((k) => k === 'per_page'), ...params.filter((k) => k !== 'per_page')];
   return `Respuesta recortada: pide menos con ${orden.slice(0, 6).join(', ')}.`;
 }
 
@@ -242,12 +242,17 @@ async function ejecutar(ctx, a, valores) {
   let ruta = a.path;
   const query = [];
   let body = a.body === 'object' ? {} : undefined;
+  // Cada param viaja con el nombre de la API (perPage, {device}); el id de la ruta que la API pide también
+  // en el cuerpo va a los dos lados.
   for (const [k, v] of Object.entries(valores)) {
     const def = a.params[k];
-    if (def.in === 'path') ruta = ruta.replace(`{${k}}`, encodeURIComponent(String(v)));
-    else if (def.in === 'query') query.push(...aQuery(k, v, def));
+    const n = def.api ?? k;
+    if (def.in === 'path') {
+      ruta = ruta.replace(`{${n}}`, encodeURIComponent(String(v)));
+      if (def.copia && a.body === 'object') body[def.copia] = v;
+    } else if (def.in === 'query') query.push(...aQuery(n, v, def));
     else if (a.body === 'array' && k === 'items') body = v;
-    else if (a.body === 'object') body[k] = v;
+    else if (a.body === 'object') body[n] = v;
   }
   const r = await llamarApi(ctx, a.method, ruta, { query, body });
   if (!r.ok) {
@@ -326,7 +331,7 @@ async function estado(ctx) {
   else if (!conectados.length)
     out.next_step = ctx.readOnly
       ? 'Ningún número conectado: conéctalo desde el panel o con este MCP sin --read-only.'
-      : `Ningún número conectado: numbers action=get_qr params.device=${numeros[0].id} y escanéalo.`;
+      : `Ningún número conectado: numbers action=get_qr params.device_id=${numeros[0].id} y escanéalo.`;
   else if (ctx.readOnly) out.next_step = 'Solo lectura: mira mensajes, contactos y conversaciones; para mandar, usa el MCP sin --read-only.';
   else if (wh.ok && !subs.length)
     out.next_step = 'Crea un webhook para saber qué pasa con tus mensajes: webhooks action=create con events message.received y message.status_changed.';
@@ -410,8 +415,9 @@ export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = f
       return error({ error: 'unknown_action', message: `${name} no tiene la acción ${accion}.`, ...(p ? { did_you_mean: p } : {}), actions: listaAcciones });
     }
 
+    // El error es corto: qué parámetro está mal y cómo pedir el help, no el help entero.
     const v = validarParams(a, params);
-    if (v.error) return error({ ...v.error, help: ayuda(tool, accion, { readOnly }) });
+    if (v.error) return error({ ...v.error, hint: `${name} action=help params.action=${accion} da sus parámetros` });
 
     if (a.destructive && args.confirm !== true) {
       return error({

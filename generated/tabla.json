@@ -38,14 +38,15 @@
        },
        "desc": "Solo con esta referencia tuya, exacta"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
         "t": [
          "integer"
         ]
-       }
+       },
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -58,7 +59,7 @@
       }
      },
      "example": {
-      "perPage": 20
+      "per_page": 20
      },
      "example_from": "diseno"
     },
@@ -155,10 +156,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -166,11 +167,12 @@
          "string"
         ]
        },
-       "desc": "Id del número (dev_…)"
+       "desc": "Id del número (dev_…)",
+       "api": "device"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
     },
@@ -185,10 +187,10 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -196,7 +198,8 @@
          "string"
         ]
        },
-       "desc": "Id del número (dev_…)"
+       "desc": "Id del número (dev_…)",
+       "api": "device"
       },
       "alias": {
        "in": "body",
@@ -293,7 +296,7 @@
        },
        "desc": "Código del alta oficial de Funnelchat: conecta el número"
       },
-      "whatsApp_business_app": {
+      "whatsapp_business_app": {
        "in": "body",
        "type": "boolean",
        "schema": {
@@ -301,7 +304,8 @@
          "boolean"
         ]
        },
-       "desc": "Al conectar: true en coexistencia"
+       "desc": "Al conectar: true en coexistencia",
+       "api": "whatsApp_business_app"
       },
       "capi_consent": {
        "in": "body",
@@ -337,7 +341,7 @@
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "alias": "Ventas Bogotá norte",
       "external_reference": "cliente-8841-b"
      },
@@ -354,10 +358,10 @@
      "destructive": true,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -365,11 +369,12 @@
          "string"
         ]
        },
-       "desc": "Id del número (dev_…)"
+       "desc": "Id del número (dev_…)",
+       "api": "device"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado",
      "destructive_reason": "El número se borra de la cuenta y libera su lugar en el plan. Para volver a usar ese teléfono hay que crear un número nuevo y conectarlo otra vez."
@@ -385,10 +390,10 @@
      "destructive": true,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -396,11 +401,12 @@
          "string"
         ]
        },
-       "desc": "Id del número (dev_…)"
+       "desc": "Id del número (dev_…)",
+       "api": "device"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado",
      "destructive_reason": "Borra la información del número conectado en ese lugar (por QR u oficial), igual que «Borrar datos» en el panel, para conectar ahí un número distinto. El lugar en el plan sigue ocupado y se conserva el alias; para conectar el número nuevo hay que pedir un QR o hacer el alta oficial."
@@ -416,10 +422,10 @@
      "destructive": true,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -427,11 +433,12 @@
          "string"
         ]
        },
-       "desc": "Id del número (dev_…)"
+       "desc": "Id del número (dev_…)",
+       "api": "device"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "diseno",
      "destructive_reason": "Cierra la conexión del número, que deja de mandar y recibir hasta que lo vuelvas a conectar: uno por QR, escaneando un código QR nuevo; uno oficial, con el alta oficial. Conserva su lugar en el plan y su historial."
@@ -447,10 +454,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -458,11 +465,12 @@
          "string"
         ]
        },
-       "desc": "Id del número (dev_…)"
+       "desc": "Id del número (dev_…)",
+       "api": "device"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "diseno"
     },
@@ -477,19 +485,20 @@
      "destructive": false,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
         "t": [
          "integer"
         ]
-       }
+       },
+       "api": "perPage"
       },
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -497,7 +506,8 @@
          "string"
         ]
        },
-       "desc": "Id del número (dev_…)"
+       "desc": "Id del número (dev_…)",
+       "api": "device"
       },
       "page": {
        "in": "query",
@@ -510,7 +520,7 @@
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
     },
@@ -525,10 +535,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -536,11 +546,12 @@
          "string"
         ]
        },
-       "desc": "Id del número (dev_…)"
+       "desc": "Id del número (dev_…)",
+       "api": "device"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
     },
@@ -555,10 +566,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -566,11 +577,12 @@
          "string"
         ]
        },
-       "desc": "Id del número (dev_…)"
+       "desc": "Id del número (dev_…)",
+       "api": "device"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
     },
@@ -585,10 +597,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -596,11 +608,12 @@
          "string"
         ]
        },
-       "desc": "Id del número (dev_…)"
+       "desc": "Id del número (dev_…)",
+       "api": "device"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "diseno"
     },
@@ -615,10 +628,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -626,11 +639,12 @@
          "string"
         ]
        },
-       "desc": "Id del número (dev_…)"
+       "desc": "Id del número (dev_…)",
+       "api": "device"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
     },
@@ -645,11 +659,11 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "device",
+      "device_id",
       "username"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -657,7 +671,8 @@
          "string"
         ]
        },
-       "desc": "Id del número (dev_…)"
+       "desc": "Id del número (dev_…)",
+       "api": "device"
       },
       "username": {
        "in": "body",
@@ -671,7 +686,7 @@
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "username": "tienda.lucia"
      },
      "example_from": "spec"
@@ -687,10 +702,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -698,11 +713,12 @@
          "string"
         ]
        },
-       "desc": "Id del número (dev_…)"
+       "desc": "Id del número (dev_…)",
+       "api": "device"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
     },
@@ -717,7 +733,7 @@
      "destructive": false,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
       "page": {
@@ -730,7 +746,7 @@
        },
        "desc": "Se acepta, pero no avanza la cola"
       },
-      "pageSize": {
+      "page_size": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -738,9 +754,10 @@
          "integer"
         ]
        },
-       "desc": "Cuántos mensajes traer; igual que perPage"
+       "desc": "Cuántos mensajes traer; igual que perPage",
+       "api": "pageSize"
       },
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -748,9 +765,10 @@
          "string"
         ]
        },
-       "desc": "Id del número (dev_…)"
+       "desc": "Id del número (dev_…)",
+       "api": "device"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -758,11 +776,12 @@
          "integer"
         ]
        },
-       "desc": "Cuántos mensajes traer; igual que pageSize"
+       "desc": "Cuántos mensajes traer; igual que pageSize",
+       "api": "perPage"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
     },
@@ -777,11 +796,11 @@
      "destructive": true,
      "body": null,
      "required": [
-      "messageUids",
-      "device"
+      "message_uids",
+      "device_id"
      ],
      "params": {
-      "messageUids": {
+      "message_uids": {
        "in": "query",
        "type": "array<string>",
        "schema": {
@@ -795,9 +814,10 @@
         }
        },
        "desc": "ZaapId de los mensajes a quitar; en la query o en el cuerpo",
-       "brackets": true
+       "brackets": true,
+       "api": "messageUids"
       },
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -805,12 +825,13 @@
          "string"
         ]
        },
-       "desc": "Id del número (dev_…)"
+       "desc": "Id del número (dev_…)",
+       "api": "device"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
-      "messageUids": [
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "message_uids": [
        "3EB0C431D5E7F2A9B6C1"
       ]
      },
@@ -828,10 +849,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -839,11 +860,12 @@
          "string"
         ]
        },
-       "desc": "Id del número (dev_…)"
+       "desc": "Id del número (dev_…)",
+       "api": "device"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
     },
@@ -858,10 +880,10 @@
      "destructive": true,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -869,11 +891,12 @@
          "string"
         ]
        },
-       "desc": "Id del número (dev_…)"
+       "desc": "Id del número (dev_…)",
+       "api": "device"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado",
      "destructive_reason": "Descarta todos los mensajes en la cola del número, sin dejar registro de lo descartado."
@@ -889,10 +912,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -900,11 +923,12 @@
          "string"
         ]
        },
-       "desc": "Id del número oficial (dev_…)"
+       "desc": "Id del número oficial (dev_…)",
+       "api": "device"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
     },
@@ -919,10 +943,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -930,11 +954,12 @@
          "string"
         ]
        },
-       "desc": "Id del número oficial (dev_…)"
+       "desc": "Id del número oficial (dev_…)",
+       "api": "device"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
     },
@@ -950,7 +975,7 @@
      "body": null,
      "required": [],
      "params": {
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -958,7 +983,8 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -971,7 +997,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     }
@@ -1031,14 +1057,15 @@
        },
        "desc": "Solo los links con esa referencia tuya (external_reference), exacta"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
         "t": [
          "integer"
         ]
-       }
+       },
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -1051,7 +1078,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -1186,10 +1213,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "link"
+      "link_id"
      ],
      "params": {
-      "link": {
+      "link_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -1197,11 +1224,12 @@
          "string"
         ]
        },
-       "desc": "Id del link de alta (lnk_…)"
+       "desc": "Id del link de alta (lnk_…)",
+       "api": "link"
       }
      },
      "example": {
-      "link": "lnk_A2GK1NzySI7ig9NzsrC1gOu"
+      "link_id": "lnk_A2GK1NzySI7ig9NzsrC1gOu"
      },
      "example_from": "armado"
     },
@@ -1216,10 +1244,10 @@
      "destructive": true,
      "body": null,
      "required": [
-      "link"
+      "link_id"
      ],
      "params": {
-      "link": {
+      "link_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -1227,11 +1255,12 @@
          "string"
         ]
        },
-       "desc": "Id del link de alta (lnk_…)"
+       "desc": "Id del link de alta (lnk_…)",
+       "api": "link"
       }
      },
      "example": {
-      "link": "lnk_A2GK1NzySI7ig9NzsrC1gOu"
+      "link_id": "lnk_A2GK1NzySI7ig9NzsrC1gOu"
      },
      "example_from": "armado",
      "destructive_reason": "El link deja de servir y, si la página ya creó un número sin conectar, ese número se borra. Para ofrecer el alta otra vez, crea un link nuevo."
@@ -1435,11 +1464,11 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "device",
-      "template"
+      "device_id",
+      "template_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -1447,9 +1476,10 @@
          "string"
         ]
        },
-       "desc": "Número por el que sale la plantilla"
+       "desc": "Número por el que sale la plantilla",
+       "api": "device"
       },
-      "template": {
+      "template_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -1457,7 +1487,8 @@
          "string"
         ]
        },
-       "desc": "La plantilla que mandas"
+       "desc": "La plantilla que mandas",
+       "api": "template"
       },
       "phone": {
        "in": "body",
@@ -1524,8 +1555,8 @@
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
-      "template": "tpl_AlgBF7nTNqV0atiwNuKFmT8",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "template_id": "tpl_AlgBF7nTNqV0atiwNuKFmT8",
       "phone": "5491122334455",
       "template_variables": {
        "body": {
@@ -1547,11 +1578,11 @@
      "destructive": false,
      "body": null,
      "required": [
-      "contact",
-      "message"
+      "contact_id",
+      "message_id"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -1559,9 +1590,10 @@
          "string"
         ]
        },
-       "desc": "Id del contacto"
+       "desc": "Id del contacto",
+       "api": "contact"
       },
-      "message": {
+      "message_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -1569,12 +1601,13 @@
          "string"
         ]
        },
-       "desc": "Id del mensaje, de esta conversación"
+       "desc": "Id del mensaje, de esta conversación",
+       "api": "message"
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
-      "message": "msg_As2pkZIkjmvC3nnoiFlYfDo"
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "message_id": "msg_As2pkZIkjmvC3nnoiFlYfDo"
      },
      "example_from": "armado"
     },
@@ -1589,12 +1622,12 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "contact",
+      "contact_id",
       "device_id",
       "contact_card_ids"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -1602,7 +1635,8 @@
          "string"
         ]
        },
-       "desc": "Id del contacto"
+       "desc": "Id del contacto",
+       "api": "contact"
       },
       "device_id": {
        "in": "body",
@@ -1642,7 +1676,7 @@
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
       "device_id": "dev_AAw80QSHUzB7Htsz5Hrdf7e",
       "contact_card_ids": [
        "ctc_ArpMVGyzohyDOs0HV3R6Y6D"
@@ -1662,12 +1696,11 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "contact",
-      "device_id",
-      "contact_id"
+      "contact_id",
+      "device_id"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -1675,7 +1708,9 @@
          "string"
         ]
        },
-       "desc": "Id del contacto"
+       "desc": "Id del contacto",
+       "api": "contact",
+       "copia": "contact_id"
       },
       "phone": {
        "in": "body",
@@ -1716,16 +1751,6 @@
         ]
        },
        "desc": "Texto del mensaje; con options, acompaña a los botones"
-      },
-      "contact_id": {
-       "in": "body",
-       "type": "string",
-       "schema": {
-        "t": [
-         "string"
-        ]
-       },
-       "desc": "El mismo contacto de la ruta (ctc_…)"
       },
       "file": {
        "in": "body",
@@ -1919,7 +1944,6 @@
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
       "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "phone": "5491122334455",
@@ -1939,12 +1963,12 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "contact",
-      "message",
+      "contact_id",
+      "message_id",
       "targets"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -1952,9 +1976,10 @@
          "string"
         ]
        },
-       "desc": "Id del contacto"
+       "desc": "Id del contacto",
+       "api": "contact"
       },
-      "message": {
+      "message_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -1962,7 +1987,8 @@
          "string"
         ]
        },
-       "desc": "Mensaje que reenvías"
+       "desc": "Mensaje que reenvías",
+       "api": "message"
       },
       "targets": {
        "in": "body",
@@ -2008,8 +2034,8 @@
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
-      "message": "msg_As2pkZIkjmvC3nnoiFlYfDo",
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "message_id": "msg_As2pkZIkjmvC3nnoiFlYfDo",
       "targets": [
        {
         "contact_id": "ctc_AXpXvekJxkQAxurPveX5pXf",
@@ -2031,11 +2057,11 @@
      "destructive": false,
      "body": null,
      "required": [
-      "contact",
-      "message"
+      "contact_id",
+      "message_id"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -2043,9 +2069,10 @@
          "string"
         ]
        },
-       "desc": "Id del contacto"
+       "desc": "Id del contacto",
+       "api": "contact"
       },
-      "message": {
+      "message_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -2053,12 +2080,13 @@
          "string"
         ]
        },
-       "desc": "Mensaje entrante que marcas leído"
+       "desc": "Mensaje entrante que marcas leído",
+       "api": "message"
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
-      "message": "msg_As2pkZIkjmvC3nnoiFlYfDo"
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "message_id": "msg_As2pkZIkjmvC3nnoiFlYfDo"
      },
      "example_from": "armado"
     },
@@ -2073,12 +2101,12 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "contact",
-      "message",
+      "contact_id",
+      "message_id",
       "emoji"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -2086,9 +2114,10 @@
          "string"
         ]
        },
-       "desc": "Id del contacto"
+       "desc": "Id del contacto",
+       "api": "contact"
       },
-      "message": {
+      "message_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -2096,7 +2125,8 @@
          "string"
         ]
        },
-       "desc": "Mensaje al que reaccionas"
+       "desc": "Mensaje al que reaccionas",
+       "api": "message"
       },
       "emoji": {
        "in": "body",
@@ -2110,8 +2140,8 @@
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
-      "message": "msg_As2pkZIkjmvC3nnoiFlYfDo",
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "message_id": "msg_As2pkZIkjmvC3nnoiFlYfDo",
       "emoji": "👍"
      },
      "example_from": "spec"
@@ -2127,11 +2157,11 @@
      "destructive": false,
      "body": null,
      "required": [
-      "contact",
-      "message"
+      "contact_id",
+      "message_id"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -2139,9 +2169,10 @@
          "string"
         ]
        },
-       "desc": "Id del contacto"
+       "desc": "Id del contacto",
+       "api": "contact"
       },
-      "message": {
+      "message_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -2149,12 +2180,13 @@
          "string"
         ]
        },
-       "desc": "Mensaje al que reaccionas"
+       "desc": "Mensaje al que reaccionas",
+       "api": "message"
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
-      "message": "msg_As2pkZIkjmvC3nnoiFlYfDo"
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "message_id": "msg_As2pkZIkjmvC3nnoiFlYfDo"
      },
      "example_from": "armado"
     },
@@ -2169,10 +2201,10 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "contact"
+      "contact_id"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -2180,7 +2212,8 @@
          "string"
         ]
        },
-       "desc": "Id del contacto"
+       "desc": "Id del contacto",
+       "api": "contact"
       },
       "device_id": {
        "in": "body",
@@ -2194,7 +2227,7 @@
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "diseno"
@@ -2210,12 +2243,12 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "contact",
+      "contact_id",
       "form_id",
       "device_id"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -2223,7 +2256,8 @@
          "string"
         ]
        },
-       "desc": "Id del contacto"
+       "desc": "Id del contacto",
+       "api": "contact"
       },
       "form_id": {
        "in": "body",
@@ -2278,7 +2312,7 @@
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
       "form_id": "frm_ALdTE2hXe6hmmUl3EmsU0IL",
       "device_id": "dev_AAw80QSHUzB7Htsz5Hrdf7e",
       "text": "Completa tus datos para reservar tu lugar en el taller.",
@@ -2306,7 +2340,7 @@
      "body": null,
      "required": [],
      "params": {
-      "perName": {
+      "per_name": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -2314,9 +2348,10 @@
          "string"
         ]
        },
-       "desc": "Parte del nombre del contacto"
+       "desc": "Parte del nombre del contacto",
+       "api": "perName"
       },
-      "contactId": {
+      "contact_id": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -2324,7 +2359,8 @@
          "string"
         ]
        },
-       "desc": "Solo la conversación de este contacto"
+       "desc": "Solo la conversación de este contacto",
+       "api": "contactId"
       },
       "cursor": {
        "in": "query",
@@ -2356,7 +2392,7 @@
        },
        "desc": "Solo las favoritas; filtra aunque valga false"
       },
-      "ownContacts": {
+      "own_contacts": {
        "in": "query",
        "type": "boolean",
        "schema": {
@@ -2364,9 +2400,10 @@
          "boolean"
         ]
        },
-       "desc": "Solo las tuyas; filtra aunque valga false"
+       "desc": "Solo las tuyas; filtra aunque valga false",
+       "api": "ownContacts"
       },
-      "ownAndUnassigned": {
+      "own_and_unassigned": {
        "in": "query",
        "type": "boolean",
        "schema": {
@@ -2374,9 +2411,10 @@
          "boolean"
         ]
        },
-       "desc": "Solo las tuyas o sin asignar; filtra aunque valga false"
+       "desc": "Solo las tuyas o sin asignar; filtra aunque valga false",
+       "api": "ownAndUnassigned"
       },
-      "deviceId": {
+      "device_id": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -2384,9 +2422,10 @@
          "string"
         ]
        },
-       "desc": "Solo las de este último número (last_device_id)"
+       "desc": "Solo las de este último número (last_device_id)",
+       "api": "deviceId"
       },
-      "advisorId": {
+      "advisor_id": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -2394,9 +2433,10 @@
          "string"
         ]
        },
-       "desc": "Se acepta, pero no filtra"
+       "desc": "Se acepta, pero no filtra",
+       "api": "advisorId"
       },
-      "advisorIds": {
+      "advisor_ids": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -2404,9 +2444,10 @@
          "string"
         ]
        },
-       "desc": "De estos asesores"
+       "desc": "De estos asesores",
+       "api": "advisorIds"
       },
-      "activeConversation": {
+      "active_conversation": {
        "in": "query",
        "type": "boolean",
        "schema": {
@@ -2414,7 +2455,8 @@
          "boolean"
         ]
        },
-       "desc": "true solo abiertas, false solo cerradas"
+       "desc": "true solo abiertas, false solo cerradas",
+       "api": "activeConversation"
       },
       "tags": {
        "in": "query",
@@ -2426,7 +2468,7 @@
        },
        "desc": "Solo contactos con alguna de estas etiquetas"
       },
-      "kanbanSettingId": {
+      "kanban_setting_id": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -2434,9 +2476,10 @@
          "string"
         ]
        },
-       "desc": "Solo contactos de este tablero"
+       "desc": "Solo contactos de este tablero",
+       "api": "kanbanSettingId"
       },
-      "kanbanStageIds": {
+      "kanban_stage_ids": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -2444,9 +2487,10 @@
          "string"
         ]
        },
-       "desc": "Con kanbanSettingId: etapas (stg_…) separadas por comas"
+       "desc": "Con kanbanSettingId: etapas (stg_…) separadas por comas",
+       "api": "kanbanStageIds"
       },
-      "unreadMessages": {
+      "unread_messages": {
        "in": "query",
        "type": "boolean",
        "schema": {
@@ -2454,9 +2498,10 @@
          "boolean"
         ]
        },
-       "desc": "Solo las sin leer"
+       "desc": "Solo las sin leer",
+       "api": "unreadMessages"
       },
-      "awaitingReply": {
+      "awaiting_reply": {
        "in": "query",
        "type": "boolean",
        "schema": {
@@ -2464,9 +2509,10 @@
          "boolean"
         ]
        },
-       "desc": "Solo las que esperan tu respuesta"
+       "desc": "Solo las que esperan tu respuesta",
+       "api": "awaitingReply"
       },
-      "onlyWithMac": {
+      "only_with_mac": {
        "in": "query",
        "type": "boolean",
        "schema": {
@@ -2474,7 +2520,8 @@
          "boolean"
         ]
        },
-       "desc": "Solo contactos activos del ciclo"
+       "desc": "Solo contactos activos del ciclo",
+       "api": "onlyWithMac"
       },
       "paused": {
        "in": "query",
@@ -2498,7 +2545,7 @@
        ],
        "desc": "Solo contactos con los flujos en pausa"
       },
-      "leadScoreCategories": {
+      "lead_score_categories": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -2507,9 +2554,10 @@
          "null"
         ]
        },
-       "desc": "Categorías de lead score, separadas por comas"
+       "desc": "Categorías de lead score, separadas por comas",
+       "api": "leadScoreCategories"
       },
-      "leadScoreMin": {
+      "lead_score_min": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -2518,9 +2566,10 @@
         ]
        },
        "max": 100,
-       "desc": "Puntaje mínimo, de 0 a 100"
+       "desc": "Puntaje mínimo, de 0 a 100",
+       "api": "leadScoreMin"
       },
-      "leadScoreMax": {
+      "lead_score_max": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -2529,9 +2578,10 @@
         ]
        },
        "max": 100,
-       "desc": "Puntaje máximo, de 0 a 100"
+       "desc": "Puntaje máximo, de 0 a 100",
+       "api": "leadScoreMax"
       },
-      "leadScoreDisqualified": {
+      "lead_score_disqualified": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -2551,9 +2601,10 @@
         "exclude",
         "only"
        ],
-       "desc": "include, exclude u only los descalificados"
+       "desc": "include, exclude u only los descalificados",
+       "api": "leadScoreDisqualified"
       },
-      "metaWindowOpen": {
+      "meta_window_open": {
        "in": "query",
        "type": "boolean",
        "schema": {
@@ -2561,9 +2612,10 @@
          "boolean"
         ]
        },
-       "desc": "Solo con la ventana de 24 h abierta"
+       "desc": "Solo con la ventana de 24 h abierta",
+       "api": "metaWindowOpen"
       },
-      "metaWindowDeviceIds": {
+      "meta_window_device_ids": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -2572,9 +2624,10 @@
          "null"
         ]
        },
-       "desc": "Con metaWindowOpen: números (dev_…) separados por comas"
+       "desc": "Con metaWindowOpen: números (dev_…) separados por comas",
+       "api": "metaWindowDeviceIds"
       },
-      "lastMessageDateFrom": {
+      "last_message_date_from": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -2583,9 +2636,10 @@
          "null"
         ]
        },
-       "desc": "Último mensaje desde este día (AAAA-MM-DD, en timezone)"
+       "desc": "Último mensaje desde este día (AAAA-MM-DD, en timezone)",
+       "api": "lastMessageDateFrom"
       },
-      "lastMessageDateTo": {
+      "last_message_date_to": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -2594,7 +2648,8 @@
          "null"
         ]
        },
-       "desc": "Último mensaje hasta este día (AAAA-MM-DD)"
+       "desc": "Último mensaje hasta este día (AAAA-MM-DD)",
+       "api": "lastMessageDateTo"
       },
       "timezone": {
        "in": "query",
@@ -2607,7 +2662,7 @@
        },
        "desc": "Zona horaria IANA de las fechas; por defecto, UTC"
       },
-      "customFieldFilters": {
+      "custom_field_filters": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -2616,9 +2671,10 @@
          "null"
         ]
        },
-       "desc": "Texto JSON con 1 a 5 condiciones de campos personalizados"
+       "desc": "Texto JSON con 1 a 5 condiciones de campos personalizados",
+       "api": "customFieldFilters"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -2627,9 +2683,10 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -2645,11 +2702,12 @@
         "asc",
         "desc"
        ],
-       "desc": "desc (por defecto) o asc, por el último mensaje"
+       "desc": "desc (por defecto) o asc, por el último mensaje",
+       "api": "orderBy"
       }
      },
      "example": {
-      "unreadMessages": true
+      "unread_messages": true
      },
      "example_from": "diseno"
     },
@@ -2665,7 +2723,7 @@
      "body": null,
      "required": [],
      "params": {
-      "advisorIds": {
+      "advisor_ids": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -2673,7 +2731,8 @@
          "string"
         ]
        },
-       "desc": "De estos asesores"
+       "desc": "De estos asesores",
+       "api": "advisorIds"
       },
       "favorites": {
        "in": "query",
@@ -2685,7 +2744,7 @@
        },
        "desc": "Solo las favoritas"
       },
-      "ownAndUnassigned": {
+      "own_and_unassigned": {
        "in": "query",
        "type": "boolean",
        "schema": {
@@ -2693,9 +2752,10 @@
          "boolean"
         ]
        },
-       "desc": "Solo las tuyas o sin asignar"
+       "desc": "Solo las tuyas o sin asignar",
+       "api": "ownAndUnassigned"
       },
-      "withMine": {
+      "with_mine": {
        "in": "query",
        "type": "boolean",
        "schema": {
@@ -2703,7 +2763,8 @@
          "boolean"
         ]
        },
-       "desc": "true agrega mine, tus sin leer; solo sin otros filtros"
+       "desc": "true agrega mine, tus sin leer; solo sin otros filtros",
+       "api": "withMine"
       }
      },
      "example": {},
@@ -2721,7 +2782,7 @@
      "body": null,
      "required": [],
      "params": {
-      "advisorIds": {
+      "advisor_ids": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -2729,7 +2790,8 @@
          "string"
         ]
        },
-       "desc": "De estos asesores"
+       "desc": "De estos asesores",
+       "api": "advisorIds"
       },
       "favorites": {
        "in": "query",
@@ -2741,7 +2803,7 @@
        },
        "desc": "Solo las favoritas"
       },
-      "ownAndUnassigned": {
+      "own_and_unassigned": {
        "in": "query",
        "type": "boolean",
        "schema": {
@@ -2749,7 +2811,8 @@
          "boolean"
         ]
        },
-       "desc": "Solo las tuyas o sin asignar"
+       "desc": "Solo las tuyas o sin asignar",
+       "api": "ownAndUnassigned"
       }
      },
      "example": {},
@@ -2767,7 +2830,7 @@
      "body": null,
      "required": [],
      "params": {
-      "advisorIds": {
+      "advisor_ids": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -2775,7 +2838,8 @@
          "string"
         ]
        },
-       "desc": "De estos asesores"
+       "desc": "De estos asesores",
+       "api": "advisorIds"
       },
       "favorites": {
        "in": "query",
@@ -2787,7 +2851,7 @@
        },
        "desc": "Solo las favoritas"
       },
-      "ownAndUnassigned": {
+      "own_and_unassigned": {
        "in": "query",
        "type": "boolean",
        "schema": {
@@ -2795,7 +2859,8 @@
          "boolean"
         ]
        },
-       "desc": "Solo las tuyas o sin asignar"
+       "desc": "Solo las tuyas o sin asignar",
+       "api": "ownAndUnassigned"
       }
      },
      "example": {},
@@ -2813,7 +2878,7 @@
      "body": null,
      "required": [],
      "params": {
-      "advisorIds": {
+      "advisor_ids": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -2821,7 +2886,8 @@
          "string"
         ]
        },
-       "desc": "De estos asesores"
+       "desc": "De estos asesores",
+       "api": "advisorIds"
       },
       "favorites": {
        "in": "query",
@@ -2833,7 +2899,7 @@
        },
        "desc": "Solo las favoritas"
       },
-      "ownAndUnassigned": {
+      "own_and_unassigned": {
        "in": "query",
        "type": "boolean",
        "schema": {
@@ -2841,7 +2907,8 @@
          "boolean"
         ]
        },
-       "desc": "Solo las tuyas o sin asignar"
+       "desc": "Solo las tuyas o sin asignar",
+       "api": "ownAndUnassigned"
       }
      },
      "example": {},
@@ -2859,7 +2926,7 @@
      "body": "object",
      "required": [],
      "params": {
-      "advisorIds": {
+      "advisor_ids": {
        "in": "body",
        "type": "string",
        "schema": {
@@ -2867,7 +2934,8 @@
          "string"
         ]
        },
-       "desc": "De estos asesores"
+       "desc": "De estos asesores",
+       "api": "advisorIds"
       },
       "favorites": {
        "in": "body",
@@ -2879,7 +2947,7 @@
        },
        "desc": "true: solo las favoritas"
       },
-      "ownAndUnassigned": {
+      "own_and_unassigned": {
        "in": "body",
        "type": "boolean",
        "schema": {
@@ -2887,7 +2955,8 @@
          "boolean"
         ]
        },
-       "desc": "true: solo las tuyas o sin asignar"
+       "desc": "true: solo las tuyas o sin asignar",
+       "api": "ownAndUnassigned"
       }
      },
      "example": {},
@@ -2905,7 +2974,7 @@
      "body": "object",
      "required": [],
      "params": {
-      "advisorIds": {
+      "advisor_ids": {
        "in": "body",
        "type": "string",
        "schema": {
@@ -2913,7 +2982,8 @@
          "string"
         ]
        },
-       "desc": "De estos asesores"
+       "desc": "De estos asesores",
+       "api": "advisorIds"
       },
       "favorites": {
        "in": "body",
@@ -2925,7 +2995,7 @@
        },
        "desc": "true: solo las favoritas"
       },
-      "ownAndUnassigned": {
+      "own_and_unassigned": {
        "in": "body",
        "type": "boolean",
        "schema": {
@@ -2933,7 +3003,8 @@
          "boolean"
         ]
        },
-       "desc": "true: solo las tuyas o sin asignar"
+       "desc": "true: solo las tuyas o sin asignar",
+       "api": "ownAndUnassigned"
       }
      },
      "example": {},
@@ -2950,10 +3021,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "contactId"
+      "contact_id"
      ],
      "params": {
-      "contactId": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -2961,7 +3032,8 @@
          "string"
         ]
        },
-       "desc": "Contacto cuyos mensajes lees (ctc_…)"
+       "desc": "Contacto cuyos mensajes lees (ctc_…)",
+       "api": "contactId"
       },
       "cursor": {
        "in": "query",
@@ -2983,7 +3055,7 @@
        },
        "desc": "Solo los mensajes creados o cambiados (un estado de entrega, una edición, un borrado) desde ese momento…"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -2992,12 +3064,13 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       }
      },
      "example": {
-      "contactId": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
-      "perPage": 20
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "per_page": 20
      },
      "example_from": "diseno"
     },
@@ -3023,7 +3096,7 @@
        },
        "desc": "Parte del nombre o del texto"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -3032,9 +3105,10 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -3050,9 +3124,10 @@
         "created_at",
         "updated_at"
        ],
-       "desc": "Fecha por la que se ordena"
+       "desc": "Fecha por la que se ordena",
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -3068,7 +3143,8 @@
         "asc",
         "desc"
        ],
-       "desc": "Sentido del orden"
+       "desc": "Sentido del orden",
+       "api": "orderByMethod"
       },
       "page": {
        "in": "query",
@@ -3082,7 +3158,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -3272,10 +3348,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "quickReply"
+      "quick_reply_id"
      ],
      "params": {
-      "quickReply": {
+      "quick_reply_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -3283,11 +3359,12 @@
          "string"
         ]
        },
-       "desc": "La respuesta rápida (qrp_…)"
+       "desc": "La respuesta rápida (qrp_…)",
+       "api": "quickReply"
       }
      },
      "example": {
-      "quickReply": "qrp_AOd36kHfwqRcunNLOTbwODh"
+      "quick_reply_id": "qrp_AOd36kHfwqRcunNLOTbwODh"
      },
      "example_from": "armado"
     },
@@ -3302,13 +3379,13 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "quickReply",
+      "quick_reply_id",
       "name",
       "type",
       "visibility"
      ],
      "params": {
-      "quickReply": {
+      "quick_reply_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -3316,7 +3393,8 @@
          "string"
         ]
        },
-       "desc": "La respuesta rápida (qrp_…)"
+       "desc": "La respuesta rápida (qrp_…)",
+       "api": "quickReply"
       },
       "name": {
        "in": "body",
@@ -3470,7 +3548,7 @@
       }
      },
      "example": {
-      "quickReply": "qrp_AOd36kHfwqRcunNLOTbwODh",
+      "quick_reply_id": "qrp_AOd36kHfwqRcunNLOTbwODh",
       "name": "Envío",
       "message": "¡Hola! Tu pedido sale en 24 a 48 horas hábiles.",
       "type": 0,
@@ -3489,10 +3567,10 @@
      "destructive": true,
      "body": null,
      "required": [
-      "quickReply"
+      "quick_reply_id"
      ],
      "params": {
-      "quickReply": {
+      "quick_reply_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -3500,11 +3578,12 @@
          "string"
         ]
        },
-       "desc": "La respuesta rápida (qrp_…)"
+       "desc": "La respuesta rápida (qrp_…)",
+       "api": "quickReply"
       }
      },
      "example": {
-      "quickReply": "qrp_AOd36kHfwqRcunNLOTbwODh"
+      "quick_reply_id": "qrp_AOd36kHfwqRcunNLOTbwODh"
      },
      "example_from": "armado",
      "destructive_reason": "La respuesta rápida se borra."
@@ -3796,7 +3875,7 @@
        },
        "desc": "Solo los que tienen los flujos en pausa"
       },
-      "scopeToAdvisor": {
+      "scope_to_advisor": {
        "in": "query",
        "type": "boolean",
        "schema": {
@@ -3804,7 +3883,8 @@
          "boolean"
         ]
        },
-       "desc": "Solo los que ve la persona de tu clave"
+       "desc": "Solo los que ve la persona de tu clave",
+       "api": "scopeToAdvisor"
       },
       "lead_score_categories": {
        "in": "query",
@@ -4017,7 +4097,7 @@
        },
        "desc": "Bloques de campos personalizados que se suman"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -4026,9 +4106,10 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -4058,9 +4139,10 @@
         "created_at",
         "updated_at"
        ],
-       "desc": "Orden"
+       "desc": "Orden",
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -4076,7 +4158,8 @@
         "asc",
         "desc"
        ],
-       "desc": "desc (por defecto) o asc"
+       "desc": "desc (por defecto) o asc",
+       "api": "orderByMethod"
       },
       "page": {
        "in": "query",
@@ -4159,7 +4242,7 @@
        },
        "desc": "URL de la foto del contacto"
       },
-      "deviceId": {
+      "device_id": {
        "in": "body",
        "type": "string",
        "schema": {
@@ -4168,7 +4251,8 @@
          "null"
         ]
        },
-       "desc": "Id de uno de tus números (GET /devices) (dev_…)"
+       "desc": "Id de uno de tus números (GET /devices) (dev_…)",
+       "api": "deviceId"
       },
       "custom_fields": {
        "in": "body",
@@ -4304,10 +4388,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "contact"
+      "contact_id"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -4315,11 +4399,12 @@
          "string"
         ]
        },
-       "desc": "Id del contacto (GET /contacts)"
+       "desc": "Id del contacto (GET /contacts)",
+       "api": "contact"
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut"
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut"
      },
      "example_from": "armado"
     },
@@ -4334,10 +4419,10 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "contact"
+      "contact_id"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -4345,7 +4430,8 @@
          "string"
         ]
        },
-       "desc": "Id del contacto (GET /contacts)"
+       "desc": "Id del contacto (GET /contacts)",
+       "api": "contact"
       },
       "name": {
        "in": "body",
@@ -4475,7 +4561,7 @@
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
       "name": "Ana Pérez"
      },
      "example_from": "diseno"
@@ -4491,11 +4577,11 @@
      "destructive": false,
      "body": null,
      "required": [
-      "contact",
+      "contact_id",
       "device_id"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -4503,7 +4589,8 @@
          "string"
         ]
        },
-       "desc": "Id del contacto (GET /contacts)"
+       "desc": "Id del contacto (GET /contacts)",
+       "api": "contact"
       },
       "device_id": {
        "in": "query",
@@ -4517,7 +4604,7 @@
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
@@ -4533,10 +4620,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -4544,9 +4631,10 @@
          "string"
         ]
        },
-       "desc": "Id de uno de tus números (GET /devices)"
+       "desc": "Id de uno de tus números (GET /devices)",
+       "api": "device"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -4555,7 +4643,8 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -4569,7 +4658,7 @@
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
     },
@@ -4595,7 +4684,7 @@
        },
        "desc": "true borra todos los que cumplen los filtros; sin filtros, todos"
       },
-      "contactIds": {
+      "contact_ids": {
        "in": "body",
        "type": "array<string>",
        "schema": {
@@ -4608,7 +4697,8 @@
          ]
         }
        },
-       "desc": "Ids de los contactos a borrar, si no mandas all"
+       "desc": "Ids de los contactos a borrar, si no mandas all",
+       "api": "contactIds"
       },
       "created_from": {
        "in": "body",
@@ -4938,7 +5028,7 @@
       }
      },
      "example": {
-      "contactIds": [
+      "contact_ids": [
        "ctc_AAOzYSKDiqHT4hM8LdPB8Ut"
       ]
      },
@@ -4956,10 +5046,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "contact"
+      "contact_id"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -4967,7 +5057,8 @@
          "string"
         ]
        },
-       "desc": "Id del contacto (GET /contacts)"
+       "desc": "Id del contacto (GET /contacts)",
+       "api": "contact"
       },
       "search": {
        "in": "query",
@@ -4980,7 +5071,7 @@
        },
        "desc": "Parte del texto, sin distinguir mayúsculas"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -4989,7 +5080,8 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -5003,7 +5095,7 @@
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut"
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut"
      },
      "example_from": "armado"
     },
@@ -5018,11 +5110,11 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "contact",
+      "contact_id",
       "body"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -5030,7 +5122,8 @@
          "string"
         ]
        },
-       "desc": "Id del contacto (GET /contacts)"
+       "desc": "Id del contacto (GET /contacts)",
+       "api": "contact"
       },
       "body": {
        "in": "body",
@@ -5044,7 +5137,7 @@
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
       "body": "Llamó para pedir la factura de octubre."
      },
      "example_from": "spec"
@@ -5060,11 +5153,11 @@
      "destructive": true,
      "body": null,
      "required": [
-      "contact",
-      "note"
+      "contact_id",
+      "note_id"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -5072,9 +5165,10 @@
          "string"
         ]
        },
-       "desc": "Id del contacto (GET /contacts)"
+       "desc": "Id del contacto (GET /contacts)",
+       "api": "contact"
       },
-      "note": {
+      "note_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -5082,12 +5176,13 @@
          "string"
         ]
        },
-       "desc": "Id de la nota (GET /contacts/{contact}/notes)"
+       "desc": "Id de la nota (GET /contacts/{contact}/notes)",
+       "api": "note"
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
-      "note": "not_AVvQvSdW9VWNGhveya5yq6m"
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "note_id": "not_AVvQvSdW9VWNGhveya5yq6m"
      },
      "example_from": "armado",
      "destructive_reason": "La nota se borra del contacto."
@@ -5103,10 +5198,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "contact"
+      "contact_id"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -5114,7 +5209,8 @@
          "string"
         ]
        },
-       "desc": "El contacto"
+       "desc": "El contacto",
+       "api": "contact"
       },
       "limit": {
        "in": "query",
@@ -5140,7 +5236,7 @@
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut"
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut"
      },
      "example_from": "armado"
     },
@@ -5520,12 +5616,12 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "contact",
+      "contact_id",
       "delta",
       "reason"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -5533,7 +5629,8 @@
          "string"
         ]
        },
-       "desc": "El contacto"
+       "desc": "El contacto",
+       "api": "contact"
       },
       "delta": {
        "in": "body",
@@ -5566,7 +5663,7 @@
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
       "delta": 15,
       "reason": "Confirmó interés por teléfono"
      },
@@ -5746,10 +5843,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "contact"
+      "contact_id"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -5757,9 +5854,10 @@
          "string"
         ]
        },
-       "desc": "Id del contacto (GET /contacts)"
+       "desc": "Id del contacto (GET /contacts)",
+       "api": "contact"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -5768,7 +5866,8 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -5782,7 +5881,7 @@
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut"
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut"
      },
      "example_from": "armado"
     },
@@ -5808,7 +5907,7 @@
        },
        "desc": "Parte del nombre, sin distinguir mayúsculas ni tildes"
       },
-      "withContactCount": {
+      "with_contact_count": {
        "in": "query",
        "type": "boolean",
        "schema": {
@@ -5816,9 +5915,10 @@
          "boolean"
         ]
        },
-       "desc": "true/false: agrega contact_count a cada elemento"
+       "desc": "true/false: agrega contact_count a cada elemento",
+       "api": "withContactCount"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -5827,9 +5927,10 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -5847,9 +5948,10 @@
         "created_at",
         "updated_at"
        ],
-       "desc": "Orden"
+       "desc": "Orden",
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -5865,7 +5967,8 @@
         "asc",
         "desc"
        ],
-       "desc": "Sentido del orden"
+       "desc": "Sentido del orden",
+       "api": "orderByMethod"
       },
       "page": {
        "in": "query",
@@ -5879,7 +5982,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -5947,10 +6050,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "tag"
+      "tag_id"
      ],
      "params": {
-      "tag": {
+      "tag_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -5958,9 +6061,10 @@
          "string"
         ]
        },
-       "desc": "Id de la etiqueta (GET /tags)"
+       "desc": "Id de la etiqueta (GET /tags)",
+       "api": "tag"
       },
-      "withContactCount": {
+      "with_contact_count": {
        "in": "query",
        "type": "boolean",
        "schema": {
@@ -5968,11 +6072,12 @@
          "boolean"
         ]
        },
-       "desc": "false quita contact_count"
+       "desc": "false quita contact_count",
+       "api": "withContactCount"
       }
      },
      "example": {
-      "tag": "tag_AIJEDzSFQ6oDXbab3DubTEG"
+      "tag_id": "tag_AIJEDzSFQ6oDXbab3DubTEG"
      },
      "example_from": "armado"
     },
@@ -5987,11 +6092,11 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "tag",
+      "tag_id",
       "name"
      ],
      "params": {
-      "tag": {
+      "tag_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -5999,7 +6104,8 @@
          "string"
         ]
        },
-       "desc": "Id de la etiqueta (GET /tags)"
+       "desc": "Id de la etiqueta (GET /tags)",
+       "api": "tag"
       },
       "name": {
        "in": "body",
@@ -6035,7 +6141,7 @@
       }
      },
      "example": {
-      "tag": "tag_AIJEDzSFQ6oDXbab3DubTEG",
+      "tag_id": "tag_AIJEDzSFQ6oDXbab3DubTEG",
       "name": "Cliente VIP 2026"
      },
      "example_from": "spec"
@@ -6051,10 +6157,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "tag"
+      "tag_id"
      ],
      "params": {
-      "tag": {
+      "tag_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -6062,9 +6168,10 @@
          "string"
         ]
        },
-       "desc": "Id de la etiqueta (GET /tags)"
+       "desc": "Id de la etiqueta (GET /tags)",
+       "api": "tag"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -6073,9 +6180,10 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -6093,9 +6201,10 @@
         "last_message_time",
         "follow_up_date"
        ],
-       "desc": "Orden"
+       "desc": "Orden",
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -6111,9 +6220,10 @@
         "asc",
         "desc"
        ],
-       "desc": "Sentido del orden"
+       "desc": "Sentido del orden",
+       "api": "orderByMethod"
       },
-      "sortBy": {
+      "sort_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -6129,7 +6239,8 @@
         "asc",
         "desc"
        ],
-       "desc": "Solo sin orderBy"
+       "desc": "Solo sin orderBy",
+       "api": "sortBy"
       },
       "name": {
        "in": "query",
@@ -6171,7 +6282,7 @@
        ],
        "desc": "unread: solo con mensajes sin leer"
       },
-      "dateFrom": {
+      "date_from": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -6179,9 +6290,10 @@
          "string"
         ]
        },
-       "desc": "Desde este día (AAAA-MM-DD)"
+       "desc": "Desde este día (AAAA-MM-DD)",
+       "api": "dateFrom"
       },
-      "dateTo": {
+      "date_to": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -6189,9 +6301,10 @@
          "string"
         ]
        },
-       "desc": "Hasta este día (AAAA-MM-DD)"
+       "desc": "Hasta este día (AAAA-MM-DD)",
+       "api": "dateTo"
       },
-      "dateBasis": {
+      "date_basis": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -6209,9 +6322,10 @@
         "created",
         "last_activity"
        ],
-       "desc": "Fecha que comparan: board_entry, created o last_activity"
+       "desc": "Fecha que comparan: board_entry, created o last_activity",
+       "api": "dateBasis"
       },
-      "adviserId": {
+      "adviser_id": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -6232,9 +6346,10 @@
          }
         ]
        },
-       "desc": "Por la persona asignada"
+       "desc": "Por la persona asignada",
+       "api": "adviserId"
       },
-      "followUp": {
+      "follow_up": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -6254,9 +6369,10 @@
         "upcoming",
         "none"
        ],
-       "desc": "Por la fecha de seguimiento"
+       "desc": "Por la fecha de seguimiento",
+       "api": "followUp"
       },
-      "followUpFrom": {
+      "follow_up_from": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -6264,9 +6380,10 @@
          "string"
         ]
        },
-       "desc": "Seguimiento desde este día (AAAA-MM-DD)"
+       "desc": "Seguimiento desde este día (AAAA-MM-DD)",
+       "api": "followUpFrom"
       },
-      "followUpTo": {
+      "follow_up_to": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -6274,9 +6391,10 @@
          "string"
         ]
        },
-       "desc": "Seguimiento hasta este día (AAAA-MM-DD)"
+       "desc": "Seguimiento hasta este día (AAAA-MM-DD)",
+       "api": "followUpTo"
       },
-      "leadScoreCategories": {
+      "lead_score_categories": {
        "in": "query",
        "type": "array<string>",
        "schema": {
@@ -6296,9 +6414,10 @@
         }
        },
        "desc": "Categorías de puntaje (leadScoreCategories[]=hot)",
-       "brackets": true
+       "brackets": true,
+       "api": "leadScoreCategories"
       },
-      "leadScoreMin": {
+      "lead_score_min": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -6307,9 +6426,10 @@
         ]
        },
        "max": 100,
-       "desc": "Puntaje mínimo, de 0 a 100"
+       "desc": "Puntaje mínimo, de 0 a 100",
+       "api": "leadScoreMin"
       },
-      "leadScoreMax": {
+      "lead_score_max": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -6318,9 +6438,10 @@
         ]
        },
        "max": 100,
-       "desc": "Puntaje máximo, de 0 a 100"
+       "desc": "Puntaje máximo, de 0 a 100",
+       "api": "leadScoreMax"
       },
-      "leadScoreDisqualified": {
+      "lead_score_disqualified": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -6338,9 +6459,10 @@
         "exclude",
         "only"
        ],
-       "desc": "include, exclude u only los descalificados"
+       "desc": "include, exclude u only los descalificados",
+       "api": "leadScoreDisqualified"
       },
-      "valueMin": {
+      "value_min": {
        "in": "query",
        "type": "number",
        "schema": {
@@ -6348,9 +6470,10 @@
          "number"
         ]
        },
-       "desc": "Con kanbanSettingId: «Valor» mínimo"
+       "desc": "Con kanbanSettingId: «Valor» mínimo",
+       "api": "valueMin"
       },
-      "valueMax": {
+      "value_max": {
        "in": "query",
        "type": "number",
        "schema": {
@@ -6358,9 +6481,10 @@
          "number"
         ]
        },
-       "desc": "Con kanbanSettingId: «Valor» máximo"
+       "desc": "Con kanbanSettingId: «Valor» máximo",
+       "api": "valueMax"
       },
-      "kanbanSettingId": {
+      "kanban_setting_id": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -6368,7 +6492,8 @@
          "string"
         ]
        },
-       "desc": "Tablero que usa esta etiqueta como columna"
+       "desc": "Tablero que usa esta etiqueta como columna",
+       "api": "kanbanSettingId"
       },
       "page": {
        "in": "query",
@@ -6382,7 +6507,7 @@
       }
      },
      "example": {
-      "tag": "tag_AIJEDzSFQ6oDXbab3DubTEG"
+      "tag_id": "tag_AIJEDzSFQ6oDXbab3DubTEG"
      },
      "example_from": "armado"
     },
@@ -6397,10 +6522,10 @@
      "destructive": true,
      "body": "object",
      "required": [
-      "tagIds"
+      "tag_ids"
      ],
      "params": {
-      "tagIds": {
+      "tag_ids": {
        "in": "body",
        "type": "array<string>",
        "schema": {
@@ -6413,11 +6538,12 @@
          ]
         }
        },
-       "desc": "Ids de las etiquetas que borras; los ajenos se ignoran"
+       "desc": "Ids de las etiquetas que borras; los ajenos se ignoran",
+       "api": "tagIds"
       }
      },
      "example": {
-      "tagIds": [
+      "tag_ids": [
        "tag_ALq8sV2mN0pXr4TbK7cWy1Z",
        "tag_AHd3QwE9tYk5uMz1RcPa7Ng"
       ]
@@ -6562,10 +6688,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "contact"
+      "contact_id"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -6573,7 +6699,8 @@
          "string"
         ]
        },
-       "desc": "Id del contacto (GET /contacts)"
+       "desc": "Id del contacto (GET /contacts)",
+       "api": "contact"
       },
       "name": {
        "in": "query",
@@ -6585,7 +6712,7 @@
        },
        "desc": "Parte del nombre, sin distinguir mayúsculas ni tildes"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -6594,7 +6721,8 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -6608,7 +6736,7 @@
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut"
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut"
      },
      "example_from": "armado"
     },
@@ -6668,7 +6796,7 @@
        ],
        "desc": "Solo campos de este tipo (0 Texto, 1 Numérico, 2 Fecha (AAAA-MM-DD), 3 URL, 4 Alfanumérico)"
       },
-      "withContactCount": {
+      "with_contact_count": {
        "in": "query",
        "type": "boolean",
        "schema": {
@@ -6676,9 +6804,10 @@
          "boolean"
         ]
        },
-       "desc": "true/false: agrega contact_count a cada elemento"
+       "desc": "true/false: agrega contact_count a cada elemento",
+       "api": "withContactCount"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -6687,9 +6816,10 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -6707,9 +6837,10 @@
         "created_at",
         "updated_at"
        ],
-       "desc": "Orden"
+       "desc": "Orden",
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -6725,7 +6856,8 @@
         "asc",
         "desc"
        ],
-       "desc": "Sentido del orden"
+       "desc": "Sentido del orden",
+       "api": "orderByMethod"
       },
       "page": {
        "in": "query",
@@ -6739,7 +6871,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -6821,10 +6953,10 @@
      "destructive": true,
      "body": "object",
      "required": [
-      "customFieldIds"
+      "custom_field_ids"
      ],
      "params": {
-      "customFieldIds": {
+      "custom_field_ids": {
        "in": "body",
        "type": "array<string>",
        "schema": {
@@ -6837,11 +6969,12 @@
          ]
         }
        },
-       "desc": "Ids de los campos que borras; los ajenos se ignoran"
+       "desc": "Ids de los campos que borras; los ajenos se ignoran",
+       "api": "customFieldIds"
       }
      },
      "example": {
-      "customFieldIds": [
+      "custom_field_ids": [
        "fld_AZx2Cv5Bn8Mq1Wa4Se7Dr0T"
       ]
      },
@@ -6859,10 +6992,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "customField"
+      "custom_field_id"
      ],
      "params": {
-      "customField": {
+      "custom_field_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -6870,11 +7003,12 @@
          "string"
         ]
        },
-       "desc": "Id del campo personalizado"
+       "desc": "Id del campo personalizado",
+       "api": "customField"
       }
      },
      "example": {
-      "customField": "fld_Ar7McDNiFfizqFzTybtrwHL"
+      "custom_field_id": "fld_Ar7McDNiFfizqFzTybtrwHL"
      },
      "example_from": "armado"
     },
@@ -6889,10 +7023,10 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "customField"
+      "custom_field_id"
      ],
      "params": {
-      "customField": {
+      "custom_field_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -6900,7 +7034,8 @@
          "string"
         ]
        },
-       "desc": "Id del campo personalizado"
+       "desc": "Id del campo personalizado",
+       "api": "customField"
       },
       "name": {
        "in": "body",
@@ -6925,7 +7060,7 @@
       }
      },
      "example": {
-      "customField": "fld_Ar7McDNiFfizqFzTybtrwHL",
+      "custom_field_id": "fld_Ar7McDNiFfizqFzTybtrwHL",
       "name": "Plan contratado"
      },
      "example_from": "spec"
@@ -7411,10 +7546,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "template"
+      "template_id"
      ],
      "params": {
-      "template": {
+      "template_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -7422,11 +7557,12 @@
          "string"
         ]
        },
-       "desc": "Id de la plantilla (GET /templates)"
+       "desc": "Id de la plantilla (GET /templates)",
+       "api": "template"
       }
      },
      "example": {
-      "template": "tpl_AlgBF7nTNqV0atiwNuKFmT8"
+      "template_id": "tpl_AlgBF7nTNqV0atiwNuKFmT8"
      },
      "example_from": "armado"
     },
@@ -7441,14 +7577,14 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "template",
+      "template_id",
       "device_id",
       "category",
       "type",
       "body"
      ],
      "params": {
-      "template": {
+      "template_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -7456,7 +7592,8 @@
          "string"
         ]
        },
-       "desc": "Id de la plantilla (GET /templates)"
+       "desc": "Id de la plantilla (GET /templates)",
+       "api": "template"
       },
       "device_id": {
        "in": "body",
@@ -7637,7 +7774,7 @@
       }
      },
      "example": {
-      "template": "tpl_AlgBF7nTNqV0atiwNuKFmT8",
+      "template_id": "tpl_AlgBF7nTNqV0atiwNuKFmT8",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "category": "UTILITY",
       "type": "text",
@@ -7678,11 +7815,11 @@
      "destructive": true,
      "body": null,
      "required": [
-      "device",
-      "template"
+      "device_id",
+      "template_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -7690,9 +7827,10 @@
          "string"
         ]
        },
-       "desc": "Id de uno de tus números (GET /devices)"
+       "desc": "Id de uno de tus números (GET /devices)",
+       "api": "device"
       },
-      "template": {
+      "template_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -7700,12 +7838,13 @@
          "string"
         ]
        },
-       "desc": "Id de la plantilla (GET /templates)"
+       "desc": "Id de la plantilla (GET /templates)",
+       "api": "template"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
-      "template": "tpl_AlgBF7nTNqV0atiwNuKFmT8"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "template_id": "tpl_AlgBF7nTNqV0atiwNuKFmT8"
      },
      "example_from": "armado",
      "destructive_reason": "La plantilla se borra en Meta y en Funnelchat. Para volver a usarla, créala de nuevo y espera a que Meta la apruebe."
@@ -7721,10 +7860,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "template"
+      "template_id"
      ],
      "params": {
-      "template": {
+      "template_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -7732,7 +7871,8 @@
          "string"
         ]
        },
-       "desc": "Id de la plantilla (GET /templates)"
+       "desc": "Id de la plantilla (GET /templates)",
+       "api": "template"
       },
       "from": {
        "in": "query",
@@ -7758,7 +7898,7 @@
       }
      },
      "example": {
-      "template": "tpl_AlgBF7nTNqV0atiwNuKFmT8"
+      "template_id": "tpl_AlgBF7nTNqV0atiwNuKFmT8"
      },
      "example_from": "armado"
     },
@@ -7848,7 +7988,7 @@
        },
        "desc": "Solo las de esta categoría, exacta: MARKETING, UTILITY o AUTHENTICATION"
       },
-      "deviceId": {
+      "device_id": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -7857,7 +7997,8 @@
          "null"
         ]
        },
-       "desc": "Solo las de este número"
+       "desc": "Solo las de este número",
+       "api": "deviceId"
       },
       "type": {
        "in": "query",
@@ -7959,7 +8100,7 @@
        ],
        "desc": "waba con deviceId: toda su cuenta de WhatsApp Business"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -7968,9 +8109,10 @@
         ]
        },
        "max": 100,
-       "desc": "Plantillas por página"
+       "desc": "Plantillas por página",
+       "api": "perPage"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -7988,9 +8130,10 @@
         "created_at",
         "updated_at"
        ],
-       "desc": "Orden"
+       "desc": "Orden",
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -8006,7 +8149,8 @@
         "asc",
         "desc"
        ],
-       "desc": "asc o desc (por defecto)"
+       "desc": "asc o desc (por defecto)",
+       "api": "orderByMethod"
       },
       "page": {
        "in": "query",
@@ -8035,10 +8179,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -8046,11 +8190,12 @@
          "string"
         ]
        },
-       "desc": "Número oficial cuyas plantillas traes"
+       "desc": "Número oficial cuyas plantillas traes",
+       "api": "device"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
     }
@@ -8083,7 +8228,7 @@
        },
        "desc": "Filtra por nombre"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -8103,9 +8248,10 @@
         "name",
         "updated_at"
        ],
-       "desc": "Columna por la que se ordena"
+       "desc": "Columna por la que se ordena",
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -8121,7 +8267,8 @@
         "asc",
         "desc"
        ],
-       "desc": "Dirección del orden"
+       "desc": "Dirección del orden",
+       "api": "orderByMethod"
       },
       "type": {
        "in": "query",
@@ -8145,7 +8292,7 @@
        ],
        "desc": "Tipo: 1 grupo, 2 de anuncios, 3 canal, 4 de la API oficial"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -8153,7 +8300,8 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "perPage"
       },
       "status": {
        "in": "query",
@@ -8187,7 +8335,7 @@
        ],
        "desc": "Estado del grupo (ver status de GroupResource); con 3 se excluyen los grupos cuyo dueño es un número…"
       },
-      "deviceId": {
+      "device_id": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -8195,9 +8343,10 @@
          "string"
         ]
        },
-       "desc": "Número que tiene o administra el grupo"
+       "desc": "Número que tiene o administra el grupo",
+       "api": "deviceId"
       },
-      "noCampaign": {
+      "no_campaign": {
        "in": "query",
        "type": "boolean",
        "schema": {
@@ -8205,9 +8354,10 @@
          "boolean"
         ]
        },
-       "desc": "true: solo grupos fuera de campañas; false: todos"
+       "desc": "true: solo grupos fuera de campañas; false: todos",
+       "api": "noCampaign"
       },
-      "adminConnection": {
+      "admin_connection": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -8225,9 +8375,10 @@
         2,
         3
        ],
-       "desc": "Admins conectados: 1 todos, 2 ninguno (incluye grupos sin admins), 3 algunos"
+       "desc": "Admins conectados: 1 todos, 2 ninguno (incluye grupos sin admins), 3 algunos",
+       "api": "adminConnection"
       },
-      "participantMode": {
+      "participant_mode": {
        "in": "query",
        "type": "boolean",
        "schema": {
@@ -8235,7 +8386,8 @@
          "boolean"
         ]
        },
-       "desc": "true: solo grupos importados sin ser admin (modo participante); false: todos"
+       "desc": "true: solo grupos importados sin ser admin (modo participante); false: todos",
+       "api": "participantMode"
       },
       "page": {
        "in": "query",
@@ -8248,7 +8400,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -8263,10 +8415,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -8274,7 +8426,8 @@
          "string"
         ]
        },
-       "desc": "Número cuyos grupos se leen"
+       "desc": "Número cuyos grupos se leen",
+       "api": "device"
       },
       "page": {
        "in": "query",
@@ -8285,7 +8438,7 @@
         ]
        }
       },
-      "pageSize": {
+      "page_size": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -8293,7 +8446,8 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "pageSize"
       },
       "name": {
        "in": "query",
@@ -8308,7 +8462,7 @@
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
     },
@@ -8323,10 +8477,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -8334,7 +8488,8 @@
          "string"
         ]
        },
-       "desc": "Número cuyos grupos se leen"
+       "desc": "Número cuyos grupos se leen",
+       "api": "device"
       },
       "page": {
        "in": "query",
@@ -8345,7 +8500,7 @@
         ]
        }
       },
-      "pageSize": {
+      "page_size": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -8353,7 +8508,8 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "pageSize"
       },
       "name": {
        "in": "query",
@@ -8368,7 +8524,7 @@
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
     },
@@ -8383,10 +8539,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "device"
+      "device_id"
      ],
      "params": {
-      "device": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -8394,7 +8550,8 @@
          "string"
         ]
        },
-       "desc": "Número cuyos grupos se leen"
+       "desc": "Número cuyos grupos se leen",
+       "api": "device"
       },
       "name": {
        "in": "query",
@@ -8416,7 +8573,7 @@
         ]
        }
       },
-      "pageSize": {
+      "page_size": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -8424,11 +8581,12 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "pageSize"
       }
      },
      "example": {
-      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
     },
@@ -8443,11 +8601,11 @@
      "destructive": false,
      "body": null,
      "required": [
-      "groupUid",
+      "group_uid",
       "device_id"
      ],
      "params": {
-      "groupUid": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -8455,7 +8613,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo o canal, con o sin @g.us"
+       "desc": "uid del grupo o canal, con o sin @g.us",
+       "api": "groupUid"
       },
       "device_id": {
        "in": "query",
@@ -8489,7 +8648,7 @@
       }
      },
      "example": {
-      "groupUid": "120363041234567890",
+      "group_uid": "120363041234567890",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
@@ -8505,11 +8664,11 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "group",
+      "group_uid",
       "device_id"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -8517,7 +8676,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       },
       "device_id": {
        "in": "body",
@@ -8531,7 +8691,7 @@
       }
      },
      "example": {
-      "group": "120363041234567890@g.us",
+      "group_uid": "120363041234567890@g.us",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "diseno"
@@ -8547,10 +8707,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "group"
+      "group_uid"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -8558,11 +8718,12 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       }
      },
      "example": {
-      "group": "120363041234567890"
+      "group_uid": "120363041234567890"
      },
      "example_from": "armado"
     },
@@ -8577,10 +8738,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "group"
+      "group_uid"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -8588,7 +8749,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       },
       "name": {
        "in": "query",
@@ -8600,7 +8762,7 @@
        },
        "desc": "Filtra por nombre"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -8624,9 +8786,10 @@
         "created_at",
         "updated_at"
        ],
-       "desc": "Columna de orden; sin ella, sin orden fijo"
+       "desc": "Columna de orden; sin ella, sin orden fijo",
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -8642,9 +8805,10 @@
         "asc",
         "desc"
        ],
-       "desc": "Dirección; solo con orderBy"
+       "desc": "Dirección; solo con orderBy",
+       "api": "orderByMethod"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -8652,7 +8816,8 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -8665,7 +8830,7 @@
       }
      },
      "example": {
-      "group": "120363041234567890"
+      "group_uid": "120363041234567890"
      },
      "example_from": "armado"
     },
@@ -8680,12 +8845,12 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "group",
+      "group_uid",
       "device_id",
       "type"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -8693,7 +8858,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       },
       "device_id": {
        "in": "body",
@@ -8773,7 +8939,7 @@
       }
      },
      "example": {
-      "group": "120363041234567890",
+      "group_uid": "120363041234567890",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "type": "text",
       "text": "¡Hola a todos! Mañana a las 19:00 empieza la clase 3.\nEl link llega por aquí."
@@ -8791,10 +8957,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "groupUid"
+      "group_uid"
      ],
      "params": {
-      "groupUid": {
+      "group_uid": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -8802,7 +8968,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "groupUid"
       },
       "phone": {
        "in": "query",
@@ -8814,7 +8981,7 @@
        },
        "desc": "Filtra por teléfono (por ejemplo 549)"
       },
-      "isAdmin": {
+      "is_admin": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -8834,9 +9001,10 @@
         "1",
         "0"
        ],
-       "desc": "true: solo administradores"
+       "desc": "true: solo administradores",
+       "api": "isAdmin"
       },
-      "eligibleForAdmin": {
+      "eligible_for_admin": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -8856,9 +9024,10 @@
         "1",
         "0"
        ],
-       "desc": "true: candidatos a administrador, una fila por teléfono"
+       "desc": "true: candidatos a administrador, una fila por teléfono",
+       "api": "eligibleForAdmin"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -8876,9 +9045,10 @@
         "id",
         "updated_at"
        ],
-       "desc": "Columna por la que se ordena"
+       "desc": "Columna por la que se ordena",
+       "api": "orderBy"
       },
-      "orderDirection": {
+      "order_direction": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -8894,9 +9064,10 @@
         "asc",
         "desc"
        ],
-       "desc": "Dirección del orden"
+       "desc": "Dirección del orden",
+       "api": "orderDirection"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -8904,7 +9075,8 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -8917,7 +9089,7 @@
       }
      },
      "example": {
-      "groupUid": "120363000000000000@g.us"
+      "group_uid": "120363000000000000@g.us"
      },
      "example_from": "armado"
     },
@@ -8932,10 +9104,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "group"
+      "group_uid"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -8943,7 +9115,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       },
       "search": {
        "in": "query",
@@ -8987,7 +9160,7 @@
         ]
        }
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -8995,7 +9168,8 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "perPage"
       },
       "start_date": {
        "in": "query",
@@ -9110,7 +9284,7 @@
       }
      },
      "example": {
-      "group": "120363041234567890"
+      "group_uid": "120363041234567890"
      },
      "example_from": "armado"
     }
@@ -9215,10 +9389,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "group"
+      "group_uid"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -9226,9 +9400,10 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -9247,9 +9422,10 @@
         "created_at",
         "updated_at",
         "completed_at"
-       ]
+       ],
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -9264,7 +9440,8 @@
        "enum": [
         "asc",
         "desc"
-       ]
+       ],
+       "api": "orderByMethod"
       },
       "page": {
        "in": "query",
@@ -9275,7 +9452,7 @@
         ]
        }
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -9283,11 +9460,12 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "perPage"
       }
      },
      "example": {
-      "group": "120363025246125888"
+      "group_uid": "120363025246125888"
      },
      "example_from": "armado"
     },
@@ -9302,10 +9480,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "action"
+      "action_id"
      ],
      "params": {
-      "action": {
+      "action_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -9313,11 +9491,12 @@
          "string"
         ]
        },
-       "desc": "action_id del 202 (UUID)"
+       "desc": "action_id del 202 (UUID)",
+       "api": "action"
       }
      },
      "example": {
-      "action": "9b2f4c1e-7d3a-4e8b-a6f5-2c1d0e9b8a7f"
+      "action_id": "9b2f4c1e-7d3a-4e8b-a6f5-2c1d0e9b8a7f"
      },
      "example_from": "armado"
     },
@@ -9332,12 +9511,12 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "group",
+      "group_uid",
       "device_id",
       "phones"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -9345,7 +9524,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       },
       "device_id": {
        "in": "body",
@@ -9374,7 +9554,7 @@
       }
      },
      "example": {
-      "group": "120363025246125888",
+      "group_uid": "120363025246125888",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "phones": [
        "5491155550001",
@@ -9394,12 +9574,12 @@
      "destructive": true,
      "body": "object",
      "required": [
-      "group",
+      "group_uid",
       "device_id",
       "phones"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -9407,7 +9587,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       },
       "device_id": {
        "in": "body",
@@ -9436,7 +9617,7 @@
       }
      },
      "example": {
-      "group": "120363025246125888",
+      "group_uid": "120363025246125888",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "phones": [
        "5491155550002"
@@ -9456,12 +9637,12 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "group",
+      "group_uid",
       "device_id",
       "phones"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -9469,7 +9650,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       },
       "device_id": {
        "in": "body",
@@ -9498,7 +9680,7 @@
       }
      },
      "example": {
-      "group": "120363025246125888",
+      "group_uid": "120363025246125888",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "phones": [
        "5491155550001"
@@ -9517,12 +9699,12 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "group",
+      "group_uid",
       "device_id",
       "phones"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -9530,7 +9712,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       },
       "device_id": {
        "in": "body",
@@ -9559,7 +9742,7 @@
       }
      },
      "example": {
-      "group": "120363025246125888",
+      "group_uid": "120363025246125888",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "phones": [
        "5491155550001"
@@ -9578,12 +9761,12 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "group",
+      "group_uid",
       "device_id",
       "name"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -9591,7 +9774,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       },
       "device_id": {
        "in": "body",
@@ -9615,7 +9799,7 @@
       }
      },
      "example": {
-      "group": "120363025246125888",
+      "group_uid": "120363025246125888",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "name": "Clientes Noviembre 2"
      },
@@ -9632,12 +9816,12 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "group",
+      "group_uid",
       "device_id",
       "description"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -9645,7 +9829,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       },
       "device_id": {
        "in": "body",
@@ -9670,7 +9855,7 @@
       }
      },
      "example": {
-      "group": "120363025246125888",
+      "group_uid": "120363025246125888",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "description": "Avisos y novedades para clientes. Escríbenos por privado para soporte."
      },
@@ -9687,12 +9872,12 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "group",
+      "group_uid",
       "device_id",
       "photo_url"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -9700,7 +9885,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       },
       "device_id": {
        "in": "body",
@@ -9724,7 +9910,7 @@
       }
      },
      "example": {
-      "group": "120363025246125888",
+      "group_uid": "120363025246125888",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "photo_url": "https://cdn.example.com/grupos/clientes-noviembre.jpg"
      },
@@ -9741,12 +9927,12 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "group",
+      "group_uid",
       "device_id",
       "members_can_send_messages"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -9754,7 +9940,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       },
       "device_id": {
        "in": "body",
@@ -9778,7 +9965,7 @@
       }
      },
      "example": {
-      "group": "120363025246125888",
+      "group_uid": "120363025246125888",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "members_can_send_messages": false
      },
@@ -9795,11 +9982,11 @@
      "destructive": true,
      "body": "object",
      "required": [
-      "group",
+      "group_uid",
       "device_id"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -9807,7 +9994,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       },
       "device_id": {
        "in": "body",
@@ -9821,7 +10009,7 @@
       }
      },
      "example": {
-      "group": "120363025246125888",
+      "group_uid": "120363025246125888",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "spec",
@@ -9838,11 +10026,11 @@
      "destructive": false,
      "body": null,
      "required": [
-      "group",
+      "group_uid",
       "device_id"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -9850,7 +10038,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       },
       "device_id": {
        "in": "query",
@@ -9864,7 +10053,7 @@
       }
      },
      "example": {
-      "group": "120363025246125888",
+      "group_uid": "120363025246125888",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
@@ -9880,11 +10069,11 @@
      "destructive": false,
      "body": null,
      "required": [
-      "group",
+      "group_uid",
       "device_id"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -9892,7 +10081,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       },
       "device_id": {
        "in": "query",
@@ -9906,7 +10096,7 @@
       }
      },
      "example": {
-      "group": "120363025246125888",
+      "group_uid": "120363025246125888",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
@@ -9922,12 +10112,12 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "group",
+      "group_uid",
       "device_id",
       "phones"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -9935,7 +10125,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       },
       "device_id": {
        "in": "body",
@@ -9964,7 +10155,7 @@
       }
      },
      "example": {
-      "group": "120363025246125888",
+      "group_uid": "120363025246125888",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "phones": [
        "5491155550001",
@@ -9984,12 +10175,12 @@
      "destructive": true,
      "body": "object",
      "required": [
-      "group",
+      "group_uid",
       "device_id",
       "phones"
      ],
      "params": {
-      "group": {
+      "group_uid": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -9997,7 +10188,8 @@
          "string"
         ]
        },
-       "desc": "uid del grupo"
+       "desc": "uid del grupo",
+       "api": "group"
       },
       "device_id": {
        "in": "body",
@@ -10026,7 +10218,7 @@
       }
      },
      "example": {
-      "group": "120363025246125888",
+      "group_uid": "120363025246125888",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "phones": [
        "5491155550002"
@@ -10064,7 +10256,7 @@
        },
        "desc": "Filtra por nombre"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -10084,9 +10276,10 @@
         "name",
         "updated_at"
        ],
-       "desc": "Columna de orden; sortBy gana"
+       "desc": "Columna de orden; sortBy gana",
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -10102,9 +10295,10 @@
         "asc",
         "desc"
        ],
-       "desc": "Dirección de orderBy"
+       "desc": "Dirección de orderBy",
+       "api": "orderByMethod"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -10112,9 +10306,10 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "perPage"
       },
-      "sortBy": {
+      "sort_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -10132,9 +10327,10 @@
         "clicks",
         "conversion"
        ],
-       "desc": "Ordena por joins, clicks o conversion; gana sobre orderBy"
+       "desc": "Ordena por joins, clicks o conversion; gana sobre orderBy",
+       "api": "sortBy"
       },
-      "sortDir": {
+      "sort_dir": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -10150,7 +10346,8 @@
         "asc",
         "desc"
        ],
-       "desc": "Dirección de sortBy"
+       "desc": "Dirección de sortBy",
+       "api": "sortDir"
       },
       "page": {
        "in": "query",
@@ -10163,7 +10360,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -10681,10 +10878,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "campaign"
+      "campaign_id"
      ],
      "params": {
-      "campaign": {
+      "campaign_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -10692,11 +10889,12 @@
          "string"
         ]
        },
-       "desc": "Id de la campaña"
+       "desc": "Id de la campaña",
+       "api": "campaign"
       }
      },
      "example": {
-      "campaign": "cmp_A6RMvAOjr0mHuLr08RpcwWu"
+      "campaign_id": "cmp_A6RMvAOjr0mHuLr08RpcwWu"
      },
      "example_from": "armado"
     },
@@ -10711,18 +10909,19 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "campaign",
+      "campaign_id",
       "administrators"
      ],
      "params": {
-      "campaign": {
+      "campaign_id": {
        "in": "path",
        "type": "string",
        "schema": {
         "t": [
          "string"
         ]
-       }
+       },
+       "api": "campaign"
       },
       "name": {
        "in": "body",
@@ -11240,7 +11439,7 @@
       }
      },
      "example": {
-      "campaign": "cmp_A6RMvAOjr0mHuLr08RpcwWu",
+      "campaign_id": "cmp_A6RMvAOjr0mHuLr08RpcwWu",
       "name": "Clase en vivo de enero",
       "administrators": [
        {
@@ -11275,21 +11474,22 @@
      "destructive": true,
      "body": null,
      "required": [
-      "campaign"
+      "campaign_id"
      ],
      "params": {
-      "campaign": {
+      "campaign_id": {
        "in": "path",
        "type": "string",
        "schema": {
         "t": [
          "string"
         ]
-       }
+       },
+       "api": "campaign"
       }
      },
      "example": {
-      "campaign": "cmp_A6RMvAOjr0mHuLr08RpcwWu"
+      "campaign_id": "cmp_A6RMvAOjr0mHuLr08RpcwWu"
      },
      "example_from": "armado",
      "destructive_reason": "La campaña se borra con sus grupos en Funnelchat y sus estadísticas, y los envíos programados que solo apuntaban a ella quedan borrados. Los grupos siguen en WhatsApp."
@@ -11305,10 +11505,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "campaign"
+      "campaign_id"
      ],
      "params": {
-      "campaign": {
+      "campaign_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -11316,11 +11516,12 @@
          "string"
         ]
        },
-       "desc": "Id de la campaña"
+       "desc": "Id de la campaña",
+       "api": "campaign"
       }
      },
      "example": {
-      "campaign": "cmp_A6RMvAOjr0mHuLr08RpcwWu"
+      "campaign_id": "cmp_A6RMvAOjr0mHuLr08RpcwWu"
      },
      "example_from": "armado"
     },
@@ -11335,18 +11536,19 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "campaign",
+      "campaign_id",
       "active"
      ],
      "params": {
-      "campaign": {
+      "campaign_id": {
        "in": "path",
        "type": "string",
        "schema": {
         "t": [
          "string"
         ]
-       }
+       },
+       "api": "campaign"
       },
       "active": {
        "in": "body",
@@ -11369,7 +11571,7 @@
       }
      },
      "example": {
-      "campaign": "cmp_A6RMvAOjr0mHuLr08RpcwWu",
+      "campaign_id": "cmp_A6RMvAOjr0mHuLr08RpcwWu",
       "active": false
      },
      "example_from": "diseno"
@@ -11385,12 +11587,12 @@
      "destructive": false,
      "body": null,
      "required": [
-      "campaign",
+      "campaign_id",
       "device_id",
       "type"
      ],
      "params": {
-      "campaign": {
+      "campaign_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -11398,7 +11600,8 @@
          "string"
         ]
        },
-       "desc": "Id de la campaña"
+       "desc": "Id de la campaña",
+       "api": "campaign"
       },
       "device_id": {
        "in": "query",
@@ -11439,7 +11642,7 @@
         ]
        }
       },
-      "pageSize": {
+      "page_size": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -11447,7 +11650,8 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "pageSize"
       },
       "name": {
        "in": "query",
@@ -11462,7 +11666,7 @@
       }
      },
      "example": {
-      "campaign": "cmp_A6RMvAOjr0mHuLr08RpcwWu",
+      "campaign_id": "cmp_A6RMvAOjr0mHuLr08RpcwWu",
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "type": "groups"
      },
@@ -11479,10 +11683,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "campaign"
+      "campaign_id"
      ],
      "params": {
-      "campaign": {
+      "campaign_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -11490,7 +11694,8 @@
          "string"
         ]
        },
-       "desc": "Id de la campaña"
+       "desc": "Id de la campaña",
+       "api": "campaign"
       },
       "name": {
        "in": "query",
@@ -11502,7 +11707,7 @@
        },
        "desc": "Filtra por nombre"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -11521,9 +11726,10 @@
         "name",
         "created_at",
         "updated_at"
-       ]
+       ],
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -11538,9 +11744,10 @@
        "enum": [
         "asc",
         "desc"
-       ]
+       ],
+       "api": "orderByMethod"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -11548,9 +11755,10 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "perPage"
       },
-      "deviceId": {
+      "device_id": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -11558,7 +11766,8 @@
          "string"
         ]
        },
-       "desc": "Filtra por número"
+       "desc": "Filtra por número",
+       "api": "deviceId"
       },
       "status": {
        "in": "query",
@@ -11588,7 +11797,7 @@
        ],
        "desc": "0 creados por la campaña, 1 importados"
       },
-      "adminConnection": {
+      "admin_connection": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -11606,9 +11815,10 @@
         2,
         3
        ],
-       "desc": "Administradores conectados: 1 todos, 2 ninguno, 3 algunos"
+       "desc": "Administradores conectados: 1 todos, 2 ninguno, 3 algunos",
+       "api": "adminConnection"
       },
-      "adminPhone": {
+      "admin_phone": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -11616,9 +11826,10 @@
          "string"
         ]
        },
-       "desc": "Filtra por teléfono de administrador, sin +"
+       "desc": "Filtra por teléfono de administrador, sin +",
+       "api": "adminPhone"
       },
-      "fillState": {
+      "fill_state": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -11640,7 +11851,8 @@
         "full",
         "suspended"
        ],
-       "desc": "Estado de llenado: receiving, waiting, full o suspended"
+       "desc": "Estado de llenado: receiving, waiting, full o suspended",
+       "api": "fillState"
       },
       "page": {
        "in": "query",
@@ -11653,7 +11865,7 @@
       }
      },
      "example": {
-      "campaign": "cmp_A6RMvAOjr0mHuLr08RpcwWu"
+      "campaign_id": "cmp_A6RMvAOjr0mHuLr08RpcwWu"
      },
      "example_from": "armado"
     },
@@ -11668,10 +11880,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "campaign"
+      "campaign_id"
      ],
      "params": {
-      "campaign": {
+      "campaign_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -11679,7 +11891,8 @@
          "string"
         ]
        },
-       "desc": "Id de la campaña"
+       "desc": "Id de la campaña",
+       "api": "campaign"
       },
       "page": {
        "in": "query",
@@ -11762,7 +11975,7 @@
        ],
        "desc": "Tipo de la primera acción (valores de field)"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -11783,9 +11996,10 @@
         "group_index",
         "created_at",
         "updated_at"
-       ]
+       ],
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -11800,11 +12014,12 @@
        "enum": [
         "asc",
         "desc"
-       ]
+       ],
+       "api": "orderByMethod"
       }
      },
      "example": {
-      "campaign": "cmp_A6RMvAOjr0mHuLr08RpcwWu"
+      "campaign_id": "cmp_A6RMvAOjr0mHuLr08RpcwWu"
      },
      "example_from": "armado"
     },
@@ -11819,11 +12034,11 @@
      "destructive": false,
      "body": null,
      "required": [
-      "campaign",
-      "pipeline"
+      "campaign_id",
+      "pipeline_id"
      ],
      "params": {
-      "campaign": {
+      "campaign_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -11831,9 +12046,10 @@
          "string"
         ]
        },
-       "desc": "Id de la campaña"
+       "desc": "Id de la campaña",
+       "api": "campaign"
       },
-      "pipeline": {
+      "pipeline_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -11841,12 +12057,13 @@
          "string"
         ]
        },
-       "desc": "Id del pipeline (no su pipeline_id)"
+       "desc": "Id del pipeline (no su pipeline_id)",
+       "api": "pipeline"
       }
      },
      "example": {
-      "campaign": "cmp_A6RMvAOjr0mHuLr08RpcwWu",
-      "pipeline": "pip_AZvqAW2QLyWa0UzGEx8obE8"
+      "campaign_id": "cmp_A6RMvAOjr0mHuLr08RpcwWu",
+      "pipeline_id": "pip_AZvqAW2QLyWa0UzGEx8obE8"
      },
      "example_from": "armado"
     },
@@ -11861,10 +12078,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "campaign"
+      "campaign_id"
      ],
      "params": {
-      "campaign": {
+      "campaign_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -11872,11 +12089,12 @@
          "string"
         ]
        },
-       "desc": "Id de la campaña"
+       "desc": "Id de la campaña",
+       "api": "campaign"
       }
      },
      "example": {
-      "campaign": "cmp_A6RMvAOjr0mHuLr08RpcwWu"
+      "campaign_id": "cmp_A6RMvAOjr0mHuLr08RpcwWu"
      },
      "example_from": "armado"
     },
@@ -11891,10 +12109,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "campaign"
+      "campaign_id"
      ],
      "params": {
-      "campaign": {
+      "campaign_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -11902,7 +12120,8 @@
          "string"
         ]
        },
-       "desc": "Id de la campaña"
+       "desc": "Id de la campaña",
+       "api": "campaign"
       },
       "page": {
        "in": "query",
@@ -11925,7 +12144,7 @@
       }
      },
      "example": {
-      "campaign": "cmp_A6RMvAOjr0mHuLr08RpcwWu"
+      "campaign_id": "cmp_A6RMvAOjr0mHuLr08RpcwWu"
      },
      "example_from": "armado"
     },
@@ -11940,11 +12159,11 @@
      "destructive": false,
      "body": null,
      "required": [
-      "campaign",
-      "plan"
+      "campaign_id",
+      "plan_id"
      ],
      "params": {
-      "campaign": {
+      "campaign_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -11952,9 +12171,10 @@
          "string"
         ]
        },
-       "desc": "Id de la campaña"
+       "desc": "Id de la campaña",
+       "api": "campaign"
       },
-      "plan": {
+      "plan_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -11962,12 +12182,13 @@
          "string"
         ]
        },
-       "desc": "Id del plan de operación"
+       "desc": "Id del plan de operación",
+       "api": "plan"
       }
      },
      "example": {
-      "campaign": "cmp_A6RMvAOjr0mHuLr08RpcwWu",
-      "plan": "opl_ABtUsIfSlZNfmXErn5M8lqQ"
+      "campaign_id": "cmp_A6RMvAOjr0mHuLr08RpcwWu",
+      "plan_id": "opl_ABtUsIfSlZNfmXErn5M8lqQ"
      },
      "example_from": "armado"
     },
@@ -11982,10 +12203,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "campaign"
+      "campaign_id"
      ],
      "params": {
-      "campaign": {
+      "campaign_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -11993,7 +12214,8 @@
          "string"
         ]
        },
-       "desc": "Id de la campaña"
+       "desc": "Id de la campaña",
+       "api": "campaign"
       },
       "page": {
        "in": "query",
@@ -12007,7 +12229,7 @@
       }
      },
      "example": {
-      "campaign": "cmp_A6RMvAOjr0mHuLr08RpcwWu"
+      "campaign_id": "cmp_A6RMvAOjr0mHuLr08RpcwWu"
      },
      "example_from": "armado"
     },
@@ -12022,11 +12244,11 @@
      "destructive": false,
      "body": null,
      "required": [
-      "campaign",
-      "action"
+      "campaign_id",
+      "action_id"
      ],
      "params": {
-      "campaign": {
+      "campaign_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -12034,9 +12256,10 @@
          "string"
         ]
        },
-       "desc": "Id de la campaña"
+       "desc": "Id de la campaña",
+       "api": "campaign"
       },
-      "action": {
+      "action_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -12044,7 +12267,8 @@
          "string"
         ]
        },
-       "desc": "Id de la acción"
+       "desc": "Id de la acción",
+       "api": "action"
       },
       "name": {
        "in": "query",
@@ -12056,7 +12280,7 @@
        },
        "desc": "Filtra por nombre"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -12075,9 +12299,10 @@
         "status",
         "created_at",
         "updated_at"
-       ]
+       ],
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -12092,7 +12317,8 @@
        "enum": [
         "asc",
         "desc"
-       ]
+       ],
+       "api": "orderByMethod"
       },
       "page": {
        "in": "query",
@@ -12103,7 +12329,7 @@
         ]
        }
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -12111,12 +12337,13 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "perPage"
       }
      },
      "example": {
-      "campaign": "cmp_A6RMvAOjr0mHuLr08RpcwWu",
-      "action": "act_AIDiFgpC21ihP6Bxi8PQnWD"
+      "campaign_id": "cmp_A6RMvAOjr0mHuLr08RpcwWu",
+      "action_id": "act_AIDiFgpC21ihP6Bxi8PQnWD"
      },
      "example_from": "armado"
     },
@@ -12131,10 +12358,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "campaign"
+      "campaign_id"
      ],
      "params": {
-      "campaign": {
+      "campaign_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -12142,7 +12369,8 @@
          "string"
         ]
        },
-       "desc": "Id de la campaña"
+       "desc": "Id de la campaña",
+       "api": "campaign"
       },
       "search": {
        "in": "query",
@@ -12186,7 +12414,7 @@
         ]
        }
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -12194,7 +12422,8 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "perPage"
       },
       "start_date": {
        "in": "query",
@@ -12309,7 +12538,7 @@
       }
      },
      "example": {
-      "campaign": "cmp_A6RMvAOjr0mHuLr08RpcwWu"
+      "campaign_id": "cmp_A6RMvAOjr0mHuLr08RpcwWu"
      },
      "example_from": "armado"
     },
@@ -12335,7 +12564,7 @@
        },
        "desc": "Filtra por nombre"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -12354,9 +12583,10 @@
         "id",
         "name",
         "updated_at"
-       ]
+       ],
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -12371,7 +12601,8 @@
        "enum": [
         "asc",
         "desc"
-       ]
+       ],
+       "api": "orderByMethod"
       },
       "page": {
        "in": "query",
@@ -12382,7 +12613,7 @@
         ]
        }
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -12390,7 +12621,8 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "perPage"
       },
       "status": {
        "in": "query",
@@ -12481,7 +12713,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -12848,10 +13080,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "scheduledMessage"
+      "scheduled_message_id"
      ],
      "params": {
-      "scheduledMessage": {
+      "scheduled_message_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -12859,11 +13091,12 @@
          "string"
         ]
        },
-       "desc": "Id del envío (no el uuid)"
+       "desc": "Id del envío (no el uuid)",
+       "api": "scheduledMessage"
       }
      },
      "example": {
-      "scheduledMessage": "smg_Ap5avHiKWWEBpqsQuJLOBCt"
+      "scheduled_message_id": "smg_Ap5avHiKWWEBpqsQuJLOBCt"
      },
      "example_from": "armado"
     },
@@ -12878,13 +13111,13 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "scheduledMessage",
+      "scheduled_message_id",
       "name",
       "send_at",
       "messages"
      ],
      "params": {
-      "scheduledMessage": {
+      "scheduled_message_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -12892,7 +13125,8 @@
          "string"
         ]
        },
-       "desc": "Id del envío (no el uuid)"
+       "desc": "Id del envío (no el uuid)",
+       "api": "scheduledMessage"
       },
       "name": {
        "in": "body",
@@ -13213,7 +13447,7 @@
       }
      },
      "example": {
-      "scheduledMessage": "smg_Ap5avHiKWWEBpqsQuJLOBCt",
+      "scheduled_message_id": "smg_Ap5avHiKWWEBpqsQuJLOBCt",
       "name": "Recordatorio de clase en vivo",
       "send_at": "2026-12-07 14:00:00",
       "group_ids": [
@@ -13242,10 +13476,10 @@
      "destructive": true,
      "body": null,
      "required": [
-      "scheduledMessage"
+      "scheduled_message_id"
      ],
      "params": {
-      "scheduledMessage": {
+      "scheduled_message_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -13253,7 +13487,8 @@
          "string"
         ]
        },
-       "desc": "Id del envío (no el uuid)"
+       "desc": "Id del envío (no el uuid)",
+       "api": "scheduledMessage"
       },
       "recurrence_scope": {
        "in": "query",
@@ -13283,7 +13518,7 @@
       }
      },
      "example": {
-      "scheduledMessage": "smg_Ap5avHiKWWEBpqsQuJLOBCt"
+      "scheduled_message_id": "smg_Ap5avHiKWWEBpqsQuJLOBCt"
      },
      "example_from": "armado",
      "destructive_reason": "Lo que faltaba enviar ya no sale y la recurrencia se corta. Lo ya entregado queda en los grupos."
@@ -13299,10 +13534,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "scheduledMessage"
+      "scheduled_message_id"
      ],
      "params": {
-      "scheduledMessage": {
+      "scheduled_message_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -13310,7 +13545,8 @@
          "string"
         ]
        },
-       "desc": "Id del envío (no el uuid)"
+       "desc": "Id del envío (no el uuid)",
+       "api": "scheduledMessage"
       },
       "name": {
        "in": "query",
@@ -13322,7 +13558,7 @@
        },
        "desc": "Filtra por nombre"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -13339,9 +13575,10 @@
         "created_at",
         "id",
         "name"
-       ]
+       ],
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -13356,7 +13593,8 @@
        "enum": [
         "asc",
         "desc"
-       ]
+       ],
+       "api": "orderByMethod"
       },
       "page": {
        "in": "query",
@@ -13367,7 +13605,7 @@
         ]
        }
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -13375,7 +13613,8 @@
          "integer"
         ]
        },
-       "desc": "No cambia nada: siempre 3 por página"
+       "desc": "No cambia nada: siempre 3 por página",
+       "api": "perPage"
       },
       "status": {
        "in": "query",
@@ -13389,7 +13628,7 @@
       }
      },
      "example": {
-      "scheduledMessage": "smg_Ap5avHiKWWEBpqsQuJLOBCt"
+      "scheduled_message_id": "smg_Ap5avHiKWWEBpqsQuJLOBCt"
      },
      "example_from": "armado"
     },
@@ -13404,10 +13643,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "scheduledMessage"
+      "scheduled_message_id"
      ],
      "params": {
-      "scheduledMessage": {
+      "scheduled_message_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -13415,7 +13654,8 @@
          "string"
         ]
        },
-       "desc": "Id del envío (no el uuid)"
+       "desc": "Id del envío (no el uuid)",
+       "api": "scheduledMessage"
       },
       "name": {
        "in": "query",
@@ -13427,7 +13667,7 @@
        },
        "desc": "Filtra por nombre"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -13447,9 +13687,10 @@
         "groups.name",
         "group_message_template.created_at"
        ],
-       "desc": "Columna de orden: group_message_template.id (armado), group_message_template.status (estado), groups.name…"
+       "desc": "Columna de orden: group_message_template.id (armado), group_message_template.status (estado), groups.name…",
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -13464,9 +13705,10 @@
        "enum": [
         "asc",
         "desc"
-       ]
+       ],
+       "api": "orderByMethod"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -13474,7 +13716,8 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "perPage"
       },
       "status": {
        "in": "query",
@@ -13565,7 +13808,7 @@
       }
      },
      "example": {
-      "scheduledMessage": "smg_Ap5avHiKWWEBpqsQuJLOBCt"
+      "scheduled_message_id": "smg_Ap5avHiKWWEBpqsQuJLOBCt"
      },
      "example_from": "armado"
     },
@@ -13580,10 +13823,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "scheduledMessage"
+      "scheduled_message_id"
      ],
      "params": {
-      "scheduledMessage": {
+      "scheduled_message_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -13591,7 +13834,8 @@
          "string"
         ]
        },
-       "desc": "Id del envío (no el uuid)"
+       "desc": "Id del envío (no el uuid)",
+       "api": "scheduledMessage"
       },
       "run": {
        "in": "query",
@@ -13605,7 +13849,7 @@
       }
      },
      "example": {
-      "scheduledMessage": "smg_Ap5avHiKWWEBpqsQuJLOBCt"
+      "scheduled_message_id": "smg_Ap5avHiKWWEBpqsQuJLOBCt"
      },
      "example_from": "armado"
     },
@@ -13620,10 +13864,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "scheduledMessage"
+      "scheduled_message_id"
      ],
      "params": {
-      "scheduledMessage": {
+      "scheduled_message_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -13631,9 +13875,10 @@
          "string"
         ]
        },
-       "desc": "Id del envío (no el uuid)"
+       "desc": "Id del envío (no el uuid)",
+       "api": "scheduledMessage"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -13641,7 +13886,8 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -13654,7 +13900,7 @@
       }
      },
      "example": {
-      "scheduledMessage": "smg_Ap5avHiKWWEBpqsQuJLOBCt"
+      "scheduled_message_id": "smg_Ap5avHiKWWEBpqsQuJLOBCt"
      },
      "example_from": "armado"
     },
@@ -13684,10 +13930,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "scheduledMessage"
+      "scheduled_message_id"
      ],
      "params": {
-      "scheduledMessage": {
+      "scheduled_message_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -13695,7 +13941,8 @@
          "string"
         ]
        },
-       "desc": "Id del envío (no el uuid)"
+       "desc": "Id del envío (no el uuid)",
+       "api": "scheduledMessage"
       },
       "page": {
        "in": "query",
@@ -13707,7 +13954,7 @@
        },
        "max": 100000
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -13715,7 +13962,8 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "perPage"
       },
       "type": {
        "in": "query",
@@ -13737,7 +13985,7 @@
       }
      },
      "example": {
-      "scheduledMessage": "smg_Ap5avHiKWWEBpqsQuJLOBCt"
+      "scheduled_message_id": "smg_Ap5avHiKWWEBpqsQuJLOBCt"
      },
      "example_from": "armado"
     },
@@ -13752,10 +14000,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "scheduledMessage"
+      "scheduled_message_id"
      ],
      "params": {
-      "scheduledMessage": {
+      "scheduled_message_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -13763,11 +14011,12 @@
          "string"
         ]
        },
-       "desc": "Id del envío (no el uuid)"
+       "desc": "Id del envío (no el uuid)",
+       "api": "scheduledMessage"
       }
      },
      "example": {
-      "scheduledMessage": "smg_Ap5avHiKWWEBpqsQuJLOBCt"
+      "scheduled_message_id": "smg_Ap5avHiKWWEBpqsQuJLOBCt"
      },
      "example_from": "armado"
     },
@@ -14625,7 +14874,7 @@
        ],
        "desc": "Solo afecta a las difusiones en estado 7"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -14634,9 +14883,10 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -14654,9 +14904,10 @@
         "created_at",
         "updated_at"
        ],
-       "desc": "Por qué campo ordenar"
+       "desc": "Por qué campo ordenar",
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -14672,7 +14923,8 @@
         "asc",
         "desc"
        ],
-       "desc": "Sentido del orden"
+       "desc": "Sentido del orden",
+       "api": "orderByMethod"
       },
       "page": {
        "in": "query",
@@ -14686,7 +14938,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -14702,7 +14954,7 @@
      "body": "object",
      "required": [],
      "params": {
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -14711,7 +14963,8 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página Alias en el cuerpo: per_page"
+       "desc": "Elementos por página Alias en el cuerpo: per_page",
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -15054,18 +15307,6 @@
         }
        },
        "desc": "Bloques de campos personalizados; se cumplen todos"
-      },
-      "per_page": {
-       "in": "body",
-       "type": "integer",
-       "schema": {
-        "t": [
-         "integer",
-         "null"
-        ]
-       },
-       "max": 100,
-       "desc": "Alias de perPage"
       }
      },
      "example": {
@@ -15513,10 +15754,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "broadcast"
+      "broadcast_id"
      ],
      "params": {
-      "broadcast": {
+      "broadcast_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -15524,11 +15765,12 @@
          "string"
         ]
        },
-       "desc": "Id de la difusión (GET /broadcasts)"
+       "desc": "Id de la difusión (GET /broadcasts)",
+       "api": "broadcast"
       }
      },
      "example": {
-      "broadcast": "bcs_A5b6U3qLB7DSV2TZUayo5Qr"
+      "broadcast_id": "bcs_A5b6U3qLB7DSV2TZUayo5Qr"
      },
      "example_from": "armado"
     },
@@ -15543,10 +15785,10 @@
      "destructive": true,
      "body": null,
      "required": [
-      "broadcast"
+      "broadcast_id"
      ],
      "params": {
-      "broadcast": {
+      "broadcast_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -15554,11 +15796,12 @@
          "string"
         ]
        },
-       "desc": "Id de la difusión (GET /broadcasts)"
+       "desc": "Id de la difusión (GET /broadcasts)",
+       "api": "broadcast"
       }
      },
      "example": {
-      "broadcast": "bcs_A5b6U3qLB7DSV2TZUayo5Qr"
+      "broadcast_id": "bcs_A5b6U3qLB7DSV2TZUayo5Qr"
      },
      "example_from": "armado",
      "destructive_reason": "La difusión se borra."
@@ -15574,10 +15817,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "broadcast"
+      "broadcast_id"
      ],
      "params": {
-      "broadcast": {
+      "broadcast_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -15585,11 +15828,12 @@
          "string"
         ]
        },
-       "desc": "Id de la difusión (GET /broadcasts)"
+       "desc": "Id de la difusión (GET /broadcasts)",
+       "api": "broadcast"
       }
      },
      "example": {
-      "broadcast": "bcs_A5b6U3qLB7DSV2TZUayo5Qr"
+      "broadcast_id": "bcs_A5b6U3qLB7DSV2TZUayo5Qr"
      },
      "example_from": "armado"
     },
@@ -15604,10 +15848,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "broadcast"
+      "broadcast_id"
      ],
      "params": {
-      "broadcast": {
+      "broadcast_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -15615,11 +15859,12 @@
          "string"
         ]
        },
-       "desc": "Id de la difusión (GET /broadcasts)"
+       "desc": "Id de la difusión (GET /broadcasts)",
+       "api": "broadcast"
       }
      },
      "example": {
-      "broadcast": "bcs_A5b6U3qLB7DSV2TZUayo5Qr"
+      "broadcast_id": "bcs_A5b6U3qLB7DSV2TZUayo5Qr"
      },
      "example_from": "armado"
     },
@@ -15634,10 +15879,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "broadcast"
+      "broadcast_id"
      ],
      "params": {
-      "broadcast": {
+      "broadcast_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -15645,9 +15890,10 @@
          "string"
         ]
        },
-       "desc": "Id de la difusión (GET /broadcasts)"
+       "desc": "Id de la difusión (GET /broadcasts)",
+       "api": "broadcast"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -15656,9 +15902,10 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -15674,7 +15921,8 @@
         "asc",
         "desc"
        ],
-       "desc": "Orden por nombre del contacto"
+       "desc": "Orden por nombre del contacto",
+       "api": "orderByMethod"
       },
       "page": {
        "in": "query",
@@ -15688,7 +15936,7 @@
       }
      },
      "example": {
-      "broadcast": "bcs_A5b6U3qLB7DSV2TZUayo5Qr"
+      "broadcast_id": "bcs_A5b6U3qLB7DSV2TZUayo5Qr"
      },
      "example_from": "armado"
     },
@@ -15703,10 +15951,10 @@
      "destructive": true,
      "body": null,
      "required": [
-      "broadcast"
+      "broadcast_id"
      ],
      "params": {
-      "broadcast": {
+      "broadcast_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -15714,11 +15962,12 @@
          "string"
         ]
        },
-       "desc": "Id de la difusión (GET /broadcasts)"
+       "desc": "Id de la difusión (GET /broadcasts)",
+       "api": "broadcast"
       }
      },
      "example": {
-      "broadcast": "bcs_A5b6U3qLB7DSV2TZUayo5Qr"
+      "broadcast_id": "bcs_A5b6U3qLB7DSV2TZUayo5Qr"
      },
      "example_from": "armado",
      "destructive_reason": "La difusión se detiene y no se puede reanudar: lo que no salió ya no sale. Para mandarlo, crea otra difusión."
@@ -15734,10 +15983,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "broadcast"
+      "broadcast_id"
      ],
      "params": {
-      "broadcast": {
+      "broadcast_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -15745,7 +15994,8 @@
          "string"
         ]
        },
-       "desc": "Id de la difusión (GET /broadcasts)"
+       "desc": "Id de la difusión (GET /broadcasts)",
+       "api": "broadcast"
       },
       "status": {
        "in": "query",
@@ -15802,7 +16052,7 @@
        ],
        "desc": "Qué destinatarios trae"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -15811,9 +16061,10 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -15829,7 +16080,8 @@
         "asc",
         "desc"
        ],
-       "desc": "Orden por nombre del contacto"
+       "desc": "Orden por nombre del contacto",
+       "api": "orderByMethod"
       },
       "page": {
        "in": "query",
@@ -15843,7 +16095,7 @@
       }
      },
      "example": {
-      "broadcast": "bcs_A5b6U3qLB7DSV2TZUayo5Qr"
+      "broadcast_id": "bcs_A5b6U3qLB7DSV2TZUayo5Qr"
      },
      "example_from": "armado"
     },
@@ -15859,7 +16111,7 @@
      "body": null,
      "required": [],
      "params": {
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -15868,7 +16120,8 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -15882,7 +16135,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -15927,11 +16180,11 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "broadcastFolder",
+      "broadcast_folder_id",
       "name"
      ],
      "params": {
-      "broadcastFolder": {
+      "broadcast_folder_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -15939,7 +16192,8 @@
          "string"
         ]
        },
-       "desc": "Id de la carpeta (GET /broadcasts/folders)"
+       "desc": "Id de la carpeta (GET /broadcasts/folders)",
+       "api": "broadcastFolder"
       },
       "name": {
        "in": "body",
@@ -15953,7 +16207,7 @@
       }
      },
      "example": {
-      "broadcastFolder": "fdr_AcPR1j7N9cs1PrbzZmC0ZiK",
+      "broadcast_folder_id": "fdr_AcPR1j7N9cs1PrbzZmC0ZiK",
       "name": "Campañas de fin de año"
      },
      "example_from": "spec"
@@ -15969,10 +16223,10 @@
      "destructive": true,
      "body": null,
      "required": [
-      "broadcastFolder"
+      "broadcast_folder_id"
      ],
      "params": {
-      "broadcastFolder": {
+      "broadcast_folder_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -15980,11 +16234,12 @@
          "string"
         ]
        },
-       "desc": "Id de la carpeta (GET /broadcasts/folders); sus difusiones quedan sin carpeta"
+       "desc": "Id de la carpeta (GET /broadcasts/folders); sus difusiones quedan sin carpeta",
+       "api": "broadcastFolder"
       }
      },
      "example": {
-      "broadcastFolder": "fdr_AcPR1j7N9cs1PrbzZmC0ZiK"
+      "broadcast_folder_id": "fdr_AcPR1j7N9cs1PrbzZmC0ZiK"
      },
      "example_from": "armado",
      "destructive_reason": "La carpeta se borra. Sus difusiones no se borran: quedan sin carpeta."
@@ -16007,10 +16262,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "contact"
+      "contact_id"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -16018,11 +16273,12 @@
          "string"
         ]
        },
-       "desc": "El contacto cuyas automatizaciones pausas"
+       "desc": "El contacto cuyas automatizaciones pausas",
+       "api": "contact"
       }
      },
      "example": {
-      "contact": "ctc_AGwNSgD0EWHa0InQjG4FQYO"
+      "contact_id": "ctc_AGwNSgD0EWHa0InQjG4FQYO"
      },
      "example_from": "armado"
     },
@@ -16037,10 +16293,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "contact"
+      "contact_id"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -16048,9 +16304,10 @@
          "string"
         ]
        },
-       "desc": "Id del contacto (GET /contacts)"
+       "desc": "Id del contacto (GET /contacts)",
+       "api": "contact"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -16059,7 +16316,8 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
       "search": {
        "in": "query",
@@ -16083,7 +16341,7 @@
       }
      },
      "example": {
-      "contact": "ctc_AGwNSgD0EWHa0InQjG4FQYO"
+      "contact_id": "ctc_AGwNSgD0EWHa0InQjG4FQYO"
      },
      "example_from": "armado"
     },
@@ -16098,10 +16356,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "contactId"
+      "contact_id"
      ],
      "params": {
-      "contactId": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -16109,7 +16367,8 @@
          "string"
         ]
        },
-       "desc": "Id del contacto (GET /contacts)"
+       "desc": "Id del contacto (GET /contacts)",
+       "api": "contactId"
       },
       "search": {
        "in": "query",
@@ -16163,7 +16422,7 @@
        },
        "desc": "Arrancadas hasta este día (AAAA-MM-DD, UTC)"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -16172,7 +16431,8 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -16186,7 +16446,7 @@
       }
      },
      "example": {
-      "contactId": "ctc_AGwNSgD0EWHa0InQjG4FQYO"
+      "contact_id": "ctc_AGwNSgD0EWHa0InQjG4FQYO"
      },
      "example_from": "armado"
     },
@@ -16201,10 +16461,10 @@
      "destructive": true,
      "body": null,
      "required": [
-      "contactFlowId"
+      "contact_flow_id"
      ],
      "params": {
-      "contactFlowId": {
+      "contact_flow_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -16212,11 +16472,12 @@
          "string"
         ]
        },
-       "desc": "La ejecución que cancelas"
+       "desc": "La ejecución que cancelas",
+       "api": "contactFlowId"
       }
      },
      "example": {
-      "contactFlowId": "run_AQWAIJwpEhvi2JdVKBl47GY"
+      "contact_flow_id": "run_AQWAIJwpEhvi2JdVKBl47GY"
      },
      "example_from": "armado",
      "destructive_reason": "La ejecución del flujo para ese contacto termina y no se puede retomar. Para que vuelva a pasar por el flujo, inícialo otra vez."
@@ -16375,7 +16636,7 @@
        "desc": "Solo los que escuchan en alguno de estos números (1 a 50)",
        "brackets": true
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -16384,9 +16645,10 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -16404,9 +16666,10 @@
         "created_at",
         "updated_at"
        ],
-       "desc": "Por qué campo se ordena"
+       "desc": "Por qué campo se ordena",
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -16422,7 +16685,8 @@
         "asc",
         "desc"
        ],
-       "desc": "Sentido del orden: asc o desc (si no lo mandas)"
+       "desc": "Sentido del orden: asc o desc (si no lo mandas)",
+       "api": "orderByMethod"
       },
       "page": {
        "in": "query",
@@ -16436,7 +16700,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -16451,10 +16715,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "flow"
+      "flow_id"
      ],
      "params": {
-      "flow": {
+      "flow_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -16462,11 +16726,12 @@
          "string"
         ]
        },
-       "desc": "Id del flujo (GET /flows)"
+       "desc": "Id del flujo (GET /flows)",
+       "api": "flow"
       }
      },
      "example": {
-      "flow": "flw_A81fWCdCVpXI6WtDnDTa0pU"
+      "flow_id": "flw_A81fWCdCVpXI6WtDnDTa0pU"
      },
      "example_from": "armado"
     },
@@ -16481,10 +16746,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "flow"
+      "flow_id"
      ],
      "params": {
-      "flow": {
+      "flow_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -16492,9 +16757,10 @@
          "string"
         ]
        },
-       "desc": "El flujo cuyos pasos quieres ver"
+       "desc": "El flujo cuyos pasos quieres ver",
+       "api": "flow"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -16503,7 +16769,8 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -16517,7 +16784,7 @@
       }
      },
      "example": {
-      "flow": "flw_A81fWCdCVpXI6WtDnDTa0pU"
+      "flow_id": "flw_A81fWCdCVpXI6WtDnDTa0pU"
      },
      "example_from": "armado"
     },
@@ -16532,10 +16799,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "flow"
+      "flow_id"
      ],
      "params": {
-      "flow": {
+      "flow_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -16543,7 +16810,8 @@
          "string"
         ]
        },
-       "desc": "El flujo"
+       "desc": "El flujo",
+       "api": "flow"
       },
       "payment_event_type": {
        "in": "query",
@@ -16575,7 +16843,7 @@
       }
      },
      "example": {
-      "flow": "flw_A81fWCdCVpXI6WtDnDTa0pU"
+      "flow_id": "flw_A81fWCdCVpXI6WtDnDTa0pU"
      },
      "example_from": "armado"
     },
@@ -16590,10 +16858,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "flow"
+      "flow_id"
      ],
      "params": {
-      "flow": {
+      "flow_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -16601,11 +16869,12 @@
          "string"
         ]
        },
-       "desc": "El flujo"
+       "desc": "El flujo",
+       "api": "flow"
       }
      },
      "example": {
-      "flow": "flw_A81fWCdCVpXI6WtDnDTa0pU"
+      "flow_id": "flw_A81fWCdCVpXI6WtDnDTa0pU"
      },
      "example_from": "armado"
     },
@@ -16620,10 +16889,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "flow"
+      "flow_id"
      ],
      "params": {
-      "flow": {
+      "flow_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -16631,7 +16900,8 @@
          "string"
         ]
        },
-       "desc": "El flujo"
+       "desc": "El flujo",
+       "api": "flow"
       },
       "search": {
        "in": "query",
@@ -16643,7 +16913,7 @@
        },
        "desc": "Parte del nombre, teléfono o id de WhatsApp"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -16652,7 +16922,8 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -16666,7 +16937,7 @@
       }
      },
      "example": {
-      "flow": "flw_A81fWCdCVpXI6WtDnDTa0pU"
+      "flow_id": "flw_A81fWCdCVpXI6WtDnDTa0pU"
      },
      "example_from": "armado"
     },
@@ -16681,10 +16952,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "flow"
+      "flow_id"
      ],
      "params": {
-      "flow": {
+      "flow_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -16692,7 +16963,8 @@
          "string"
         ]
        },
-       "desc": "El flujo cuyas ejecuciones quieres ver"
+       "desc": "El flujo cuyas ejecuciones quieres ver",
+       "api": "flow"
       },
       "search": {
        "in": "query",
@@ -16746,7 +17018,7 @@
        },
        "desc": "Arrancadas hasta este día (AAAA-MM-DD, UTC)"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -16755,7 +17027,8 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -16769,7 +17042,7 @@
       }
      },
      "example": {
-      "flow": "flw_A81fWCdCVpXI6WtDnDTa0pU"
+      "flow_id": "flw_A81fWCdCVpXI6WtDnDTa0pU"
      },
      "example_from": "armado"
     },
@@ -16796,7 +17069,7 @@
        },
        "desc": "Parte del nombre de la carpeta"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -16805,7 +17078,8 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -16819,7 +17093,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -16875,10 +17149,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "folder"
+      "folder_id"
      ],
      "params": {
-      "folder": {
+      "folder_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -16886,11 +17160,12 @@
          "string"
         ]
        },
-       "desc": "Id de la carpeta (GET /folders)"
+       "desc": "Id de la carpeta (GET /folders)",
+       "api": "folder"
       }
      },
      "example": {
-      "folder": "fdr_AduDXc22S3vA6cCoutuvEHY"
+      "folder_id": "fdr_AduDXc22S3vA6cCoutuvEHY"
      },
      "example_from": "armado"
     },
@@ -16905,10 +17180,10 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "folder"
+      "folder_id"
      ],
      "params": {
-      "folder": {
+      "folder_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -16916,7 +17191,8 @@
          "string"
         ]
        },
-       "desc": "La carpeta que cambias"
+       "desc": "La carpeta que cambias",
+       "api": "folder"
       },
       "name": {
        "in": "body",
@@ -16941,7 +17217,7 @@
       }
      },
      "example": {
-      "folder": "fdr_AduDXc22S3vA6cCoutuvEHY",
+      "folder_id": "fdr_AduDXc22S3vA6cCoutuvEHY",
       "name": "Ventas 2026"
      },
      "example_from": "spec"
@@ -16957,10 +17233,10 @@
      "destructive": true,
      "body": null,
      "required": [
-      "folder"
+      "folder_id"
      ],
      "params": {
-      "folder": {
+      "folder_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -16968,11 +17244,12 @@
          "string"
         ]
        },
-       "desc": "La carpeta que borras"
+       "desc": "La carpeta que borras",
+       "api": "folder"
       }
      },
      "example": {
-      "folder": "fdr_AduDXc22S3vA6cCoutuvEHY"
+      "folder_id": "fdr_AduDXc22S3vA6cCoutuvEHY"
      },
      "example_from": "armado",
      "destructive_reason": "La carpeta se borra. Sus flujos no se borran: quedan sin carpeta."
@@ -17067,10 +17344,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "familyId"
+      "family_id"
      ],
      "params": {
-      "familyId": {
+      "family_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -17078,7 +17355,8 @@
          "string"
         ]
        },
-       "desc": "family_id del formulario"
+       "desc": "family_id del formulario",
+       "api": "familyId"
       },
       "from": {
        "in": "query",
@@ -17192,7 +17470,7 @@
       }
      },
      "example": {
-      "familyId": "frm_AyJUGabeXUAk9dbBuWegw4B"
+      "family_id": "frm_AyJUGabeXUAk9dbBuWegw4B"
      },
      "example_from": "armado"
     },
@@ -17207,10 +17485,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "familyId"
+      "family_id"
      ],
      "params": {
-      "familyId": {
+      "family_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -17218,7 +17496,8 @@
          "string"
         ]
        },
-       "desc": "family_id del formulario"
+       "desc": "family_id del formulario",
+       "api": "familyId"
       },
       "from": {
        "in": "query",
@@ -17332,7 +17611,7 @@
        },
        "desc": "La página, desde 1"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -17341,11 +17620,12 @@
         ]
        },
        "max": 100,
-       "desc": "Cuántas respuestas por página"
+       "desc": "Cuántas respuestas por página",
+       "api": "perPage"
       }
      },
      "example": {
-      "familyId": "frm_AyJUGabeXUAk9dbBuWegw4B"
+      "family_id": "frm_AyJUGabeXUAk9dbBuWegw4B"
      },
      "example_from": "armado"
     },
@@ -17360,11 +17640,11 @@
      "destructive": false,
      "body": null,
      "required": [
-      "familyId",
-      "runId"
+      "family_id",
+      "run_id"
      ],
      "params": {
-      "familyId": {
+      "family_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -17372,9 +17652,10 @@
          "string"
         ]
        },
-       "desc": "family_id del formulario"
+       "desc": "family_id del formulario",
+       "api": "familyId"
       },
-      "runId": {
+      "run_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -17382,12 +17663,13 @@
          "string"
         ]
        },
-       "desc": "Id de la respuesta"
+       "desc": "Id de la respuesta",
+       "api": "runId"
       }
      },
      "example": {
-      "familyId": "frm_AyJUGabeXUAk9dbBuWegw4B",
-      "runId": "frs_AnDmFEzqEmkKMjG1tTqkO2C"
+      "family_id": "frm_AyJUGabeXUAk9dbBuWegw4B",
+      "run_id": "frs_AnDmFEzqEmkKMjG1tTqkO2C"
      },
      "example_from": "armado"
     },
@@ -17402,10 +17684,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "familyId"
+      "family_id"
      ],
      "params": {
-      "familyId": {
+      "family_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -17413,9 +17695,10 @@
          "string"
         ]
        },
-       "desc": "family_id del formulario"
+       "desc": "family_id del formulario",
+       "api": "familyId"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -17424,11 +17707,12 @@
         ]
        },
        "max": 100,
-       "desc": "Versiones por página"
+       "desc": "Versiones por página",
+       "api": "perPage"
       }
      },
      "example": {
-      "familyId": "frm_AyJUGabeXUAk9dbBuWegw4B"
+      "family_id": "frm_AyJUGabeXUAk9dbBuWegw4B"
      },
      "example_from": "armado"
     },
@@ -17443,10 +17727,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "familyId"
+      "family_id"
      ],
      "params": {
-      "familyId": {
+      "family_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -17454,11 +17738,12 @@
          "string"
         ]
        },
-       "desc": "family_id del formulario"
+       "desc": "family_id del formulario",
+       "api": "familyId"
       }
      },
      "example": {
-      "familyId": "frm_AyJUGabeXUAk9dbBuWegw4B"
+      "family_id": "frm_AyJUGabeXUAk9dbBuWegw4B"
      },
      "example_from": "armado"
     },
@@ -18148,7 +18433,7 @@
      "body": null,
      "required": [
       "id",
-      "deviceId"
+      "device_id"
      ],
      "params": {
       "id": {
@@ -18161,7 +18446,7 @@
        },
        "desc": "Id de la versión (no el family_id)"
       },
-      "deviceId": {
+      "device_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -18169,12 +18454,13 @@
          "string"
         ]
        },
-       "desc": "Id del número que quitas"
+       "desc": "Id del número que quitas",
+       "api": "deviceId"
       }
      },
      "example": {
       "id": "frv_Ath9bJ3RpAYPhnX0EfcLtHJ",
-      "deviceId": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
     },
@@ -18275,7 +18561,7 @@
        },
        "desc": "El número de página, desde 1"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -18284,11 +18570,12 @@
         ]
        },
        "max": 100,
-       "desc": "Formularios por página"
+       "desc": "Formularios por página",
+       "api": "perPage"
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     }
@@ -18311,7 +18598,7 @@
      "body": null,
      "required": [],
      "params": {
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -18320,7 +18607,8 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -18334,7 +18622,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -18585,10 +18873,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "kanbanSetting"
+      "kanban_setting_id"
      ],
      "params": {
-      "kanbanSetting": {
+      "kanban_setting_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -18596,11 +18884,12 @@
          "string"
         ]
        },
-       "desc": "Id del tablero (GET /kanban-settings)"
+       "desc": "Id del tablero (GET /kanban-settings)",
+       "api": "kanbanSetting"
       }
      },
      "example": {
-      "kanbanSetting": "knb_AD77AjVHX9JMsZN827QxGh9"
+      "kanban_setting_id": "knb_AD77AjVHX9JMsZN827QxGh9"
      },
      "example_from": "armado"
     },
@@ -18615,10 +18904,10 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "kanbanSetting"
+      "kanban_setting_id"
      ],
      "params": {
-      "kanbanSetting": {
+      "kanban_setting_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -18626,7 +18915,8 @@
          "string"
         ]
        },
-       "desc": "Id del tablero (GET /kanban-settings)"
+       "desc": "Id del tablero (GET /kanban-settings)",
+       "api": "kanbanSetting"
       },
       "name": {
        "in": "body",
@@ -18784,7 +19074,7 @@
       }
      },
      "example": {
-      "kanbanSetting": "knb_AD77AjVHX9JMsZN827QxGh9",
+      "kanban_setting_id": "knb_AD77AjVHX9JMsZN827QxGh9",
       "name": "Embudo de ventas 2027",
       "stagnant_days": 10
      },
@@ -18801,10 +19091,10 @@
      "destructive": true,
      "body": null,
      "required": [
-      "kanbanSetting"
+      "kanban_setting_id"
      ],
      "params": {
-      "kanbanSetting": {
+      "kanban_setting_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -18812,11 +19102,12 @@
          "string"
         ]
        },
-       "desc": "Id del tablero a borrar; no se puede deshacer"
+       "desc": "Id del tablero a borrar; no se puede deshacer",
+       "api": "kanbanSetting"
       }
      },
      "example": {
-      "kanbanSetting": "knb_AD77AjVHX9JMsZN827QxGh9"
+      "kanban_setting_id": "knb_AD77AjVHX9JMsZN827QxGh9"
      },
      "example_from": "armado",
      "destructive_reason": "El tablero se borra con sus etapas y el lugar de cada contacto en él. Los contactos no se borran."
@@ -18832,11 +19123,11 @@
      "destructive": false,
      "body": null,
      "required": [
-      "kanbanSetting",
+      "kanban_setting_id",
       "contact_ids"
      ],
      "params": {
-      "kanbanSetting": {
+      "kanban_setting_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -18844,7 +19135,8 @@
          "string"
         ]
        },
-       "desc": "Id del tablero (GET /kanban-settings)"
+       "desc": "Id del tablero (GET /kanban-settings)",
+       "api": "kanbanSetting"
       },
       "contact_ids": {
        "in": "query",
@@ -18864,7 +19156,7 @@
       }
      },
      "example": {
-      "kanbanSetting": "knb_AD77AjVHX9JMsZN827QxGh9",
+      "kanban_setting_id": "knb_AD77AjVHX9JMsZN827QxGh9",
       "contact_ids": [
        "ctc_A0000000000000000000000"
       ]
@@ -18882,10 +19174,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "contact"
+      "contact_id"
      ],
      "params": {
-      "contact": {
+      "contact_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -18893,9 +19185,10 @@
          "string"
         ]
        },
-       "desc": "Id del contacto (GET /contacts)"
+       "desc": "Id del contacto (GET /contacts)",
+       "api": "contact"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -18904,7 +19197,8 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -18918,7 +19212,7 @@
       }
      },
      "example": {
-      "contact": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut"
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut"
      },
      "example_from": "armado"
     },
@@ -18933,12 +19227,12 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "kanbanSetting",
+      "kanban_setting_id",
       "contact_id",
       "stage_id"
      ],
      "params": {
-      "kanbanSetting": {
+      "kanban_setting_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -18946,7 +19240,8 @@
          "string"
         ]
        },
-       "desc": "Id del tablero (GET /kanban-settings)"
+       "desc": "Id del tablero (GET /kanban-settings)",
+       "api": "kanbanSetting"
       },
       "contact_id": {
        "in": "body",
@@ -18970,7 +19265,7 @@
       }
      },
      "example": {
-      "kanbanSetting": "knb_AD77AjVHX9JMsZN827QxGh9",
+      "kanban_setting_id": "knb_AD77AjVHX9JMsZN827QxGh9",
       "contact_id": "ctc_AZHFzcSfMF7DZZeH6ESKEe8",
       "stage_id": "stg_AJHj2aLjkpg6UMufi1BnnGz"
      },
@@ -18987,12 +19282,12 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "kanbanSetting",
+      "kanban_setting_id",
       "contact_ids",
       "stage_id"
      ],
      "params": {
-      "kanbanSetting": {
+      "kanban_setting_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -19000,7 +19295,8 @@
          "string"
         ]
        },
-       "desc": "Id del tablero (GET /kanban-settings)"
+       "desc": "Id del tablero (GET /kanban-settings)",
+       "api": "kanbanSetting"
       },
       "contact_ids": {
        "in": "body",
@@ -19029,7 +19325,7 @@
       }
      },
      "example": {
-      "kanbanSetting": "knb_AD77AjVHX9JMsZN827QxGh9",
+      "kanban_setting_id": "knb_AD77AjVHX9JMsZN827QxGh9",
       "contact_ids": [
        "ctc_AZHFzcSfMF7DZZeH6ESKEe8",
        "ctc_A0EGpITi5lO2MHzLPtEu1EQ",
@@ -19050,11 +19346,11 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "kanbanSetting",
+      "kanban_setting_id",
       "contact_id"
      ],
      "params": {
-      "kanbanSetting": {
+      "kanban_setting_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -19062,7 +19358,8 @@
          "string"
         ]
        },
-       "desc": "Id del tablero (GET /kanban-settings)"
+       "desc": "Id del tablero (GET /kanban-settings)",
+       "api": "kanbanSetting"
       },
       "contact_id": {
        "in": "body",
@@ -19076,7 +19373,7 @@
       }
      },
      "example": {
-      "kanbanSetting": "knb_AD77AjVHX9JMsZN827QxGh9",
+      "kanban_setting_id": "knb_AD77AjVHX9JMsZN827QxGh9",
       "contact_id": "ctc_AZHFzcSfMF7DZZeH6ESKEe8"
      },
      "example_from": "spec"
@@ -19092,11 +19389,11 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "kanbanSetting",
+      "kanban_setting_id",
       "contact_ids"
      ],
      "params": {
-      "kanbanSetting": {
+      "kanban_setting_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -19104,7 +19401,8 @@
          "string"
         ]
        },
-       "desc": "Id del tablero (GET /kanban-settings)"
+       "desc": "Id del tablero (GET /kanban-settings)",
+       "api": "kanbanSetting"
       },
       "contact_ids": {
        "in": "body",
@@ -19123,7 +19421,7 @@
       }
      },
      "example": {
-      "kanbanSetting": "knb_AD77AjVHX9JMsZN827QxGh9",
+      "kanban_setting_id": "knb_AD77AjVHX9JMsZN827QxGh9",
       "contact_ids": [
        "ctc_AZHFzcSfMF7DZZeH6ESKEe8",
        "ctc_A0EGpITi5lO2MHzLPtEu1EQ"
@@ -19142,11 +19440,11 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "kanbanSetting",
+      "kanban_setting_id",
       "name"
      ],
      "params": {
-      "kanbanSetting": {
+      "kanban_setting_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -19154,7 +19452,8 @@
          "string"
         ]
        },
-       "desc": "Id del tablero (GET /kanban-settings)"
+       "desc": "Id del tablero (GET /kanban-settings)",
+       "api": "kanbanSetting"
       },
       "name": {
        "in": "body",
@@ -19179,7 +19478,7 @@
       }
      },
      "example": {
-      "kanbanSetting": "knb_AD77AjVHX9JMsZN827QxGh9",
+      "kanban_setting_id": "knb_AD77AjVHX9JMsZN827QxGh9",
       "name": "Perdido"
      },
      "example_from": "spec"
@@ -19195,11 +19494,11 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "kanbanSetting",
+      "kanban_setting_id",
       "stage_ids"
      ],
      "params": {
-      "kanbanSetting": {
+      "kanban_setting_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -19207,7 +19506,8 @@
          "string"
         ]
        },
-       "desc": "Id del tablero (GET /kanban-settings)"
+       "desc": "Id del tablero (GET /kanban-settings)",
+       "api": "kanbanSetting"
       },
       "stage_ids": {
        "in": "body",
@@ -19226,7 +19526,7 @@
       }
      },
      "example": {
-      "kanbanSetting": "knb_AD77AjVHX9JMsZN827QxGh9",
+      "kanban_setting_id": "knb_AD77AjVHX9JMsZN827QxGh9",
       "stage_ids": [
        "stg_AgqJVrBUm31D6EQOqegKoeO",
        "stg_AJHj2aLjkpg6UMufi1BnnGz",
@@ -19247,12 +19547,12 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "kanbanSetting",
-      "stage",
+      "kanban_setting_id",
+      "stage_id",
       "name"
      ],
      "params": {
-      "kanbanSetting": {
+      "kanban_setting_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -19260,9 +19560,10 @@
          "string"
         ]
        },
-       "desc": "Id del tablero (GET /kanban-settings)"
+       "desc": "Id del tablero (GET /kanban-settings)",
+       "api": "kanbanSetting"
       },
-      "stage": {
+      "stage_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -19270,7 +19571,8 @@
          "string"
         ]
        },
-       "desc": "Etapa del tablero de la ruta"
+       "desc": "Etapa del tablero de la ruta",
+       "api": "stage"
       },
       "name": {
        "in": "body",
@@ -19284,8 +19586,8 @@
       }
      },
      "example": {
-      "kanbanSetting": "knb_AD77AjVHX9JMsZN827QxGh9",
-      "stage": "stg_AcNbpmjqDBZxtXTACjQVhH4",
+      "kanban_setting_id": "knb_AD77AjVHX9JMsZN827QxGh9",
+      "stage_id": "stg_AcNbpmjqDBZxtXTACjQVhH4",
       "name": "Propuesta aceptada"
      },
      "example_from": "spec"
@@ -19301,11 +19603,11 @@
      "destructive": true,
      "body": null,
      "required": [
-      "kanbanSetting",
-      "stage"
+      "kanban_setting_id",
+      "stage_id"
      ],
      "params": {
-      "kanbanSetting": {
+      "kanban_setting_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -19313,9 +19615,10 @@
          "string"
         ]
        },
-       "desc": "Id del tablero (GET /kanban-settings)"
+       "desc": "Id del tablero (GET /kanban-settings)",
+       "api": "kanbanSetting"
       },
-      "stage": {
+      "stage_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -19323,7 +19626,8 @@
          "string"
         ]
        },
-       "desc": "Etapa del tablero de la ruta"
+       "desc": "Etapa del tablero de la ruta",
+       "api": "stage"
       },
       "reassign_to_stage_id": {
        "in": "query",
@@ -19338,8 +19642,8 @@
       }
      },
      "example": {
-      "kanbanSetting": "knb_AD77AjVHX9JMsZN827QxGh9",
-      "stage": "stg_AcNbpmjqDBZxtXTACjQVhH4"
+      "kanban_setting_id": "knb_AD77AjVHX9JMsZN827QxGh9",
+      "stage_id": "stg_AcNbpmjqDBZxtXTACjQVhH4"
      },
      "example_from": "armado",
      "destructive_reason": "La etapa se borra. Si tenía contactos, pasan a la etapa que indicas en reassign_to_stage_id."
@@ -19355,11 +19659,11 @@
      "destructive": false,
      "body": null,
      "required": [
-      "kanbanSetting",
-      "stage"
+      "kanban_setting_id",
+      "stage_id"
      ],
      "params": {
-      "kanbanSetting": {
+      "kanban_setting_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -19367,9 +19671,10 @@
          "string"
         ]
        },
-       "desc": "Id del tablero (GET /kanban-settings)"
+       "desc": "Id del tablero (GET /kanban-settings)",
+       "api": "kanbanSetting"
       },
-      "stage": {
+      "stage_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -19377,7 +19682,8 @@
          "string"
         ]
        },
-       "desc": "Etapa del tablero de la ruta"
+       "desc": "Etapa del tablero de la ruta",
+       "api": "stage"
       },
       "name": {
        "in": "query",
@@ -19419,7 +19725,7 @@
        ],
        "desc": "unread: solo con mensajes sin leer"
       },
-      "dateFrom": {
+      "date_from": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -19427,9 +19733,10 @@
          "string"
         ]
        },
-       "desc": "Desde este día (AAAA-MM-DD)"
+       "desc": "Desde este día (AAAA-MM-DD)",
+       "api": "dateFrom"
       },
-      "dateTo": {
+      "date_to": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -19437,9 +19744,10 @@
          "string"
         ]
        },
-       "desc": "Hasta este día (AAAA-MM-DD)"
+       "desc": "Hasta este día (AAAA-MM-DD)",
+       "api": "dateTo"
       },
-      "dateBasis": {
+      "date_basis": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -19457,9 +19765,10 @@
         "created",
         "last_activity"
        ],
-       "desc": "Fecha que comparan: board_entry, created o last_activity"
+       "desc": "Fecha que comparan: board_entry, created o last_activity",
+       "api": "dateBasis"
       },
-      "adviserId": {
+      "adviser_id": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -19480,9 +19789,10 @@
          }
         ]
        },
-       "desc": "Agente (GET /agents), unassigned o all"
+       "desc": "Agente (GET /agents), unassigned o all",
+       "api": "adviserId"
       },
-      "valueMin": {
+      "value_min": {
        "in": "query",
        "type": "number",
        "schema": {
@@ -19490,9 +19800,10 @@
          "number"
         ]
        },
-       "desc": "«Valor» mínimo"
+       "desc": "«Valor» mínimo",
+       "api": "valueMin"
       },
-      "valueMax": {
+      "value_max": {
        "in": "query",
        "type": "number",
        "schema": {
@@ -19500,7 +19811,8 @@
          "number"
         ]
        },
-       "desc": "«Valor» máximo"
+       "desc": "«Valor» máximo",
+       "api": "valueMax"
       },
       "stagnant": {
        "in": "query",
@@ -19512,7 +19824,7 @@
        },
        "desc": "true solo los estancados; false no filtra"
       },
-      "tagIds": {
+      "tag_ids": {
        "in": "query",
        "type": "array<string>",
        "schema": {
@@ -19526,9 +19838,10 @@
         }
        },
        "desc": "Con alguna de estas etiquetas",
-       "brackets": true
+       "brackets": true,
+       "api": "tagIds"
       },
-      "leadScoreCategories": {
+      "lead_score_categories": {
        "in": "query",
        "type": "array<string>",
        "schema": {
@@ -19548,9 +19861,10 @@
         }
        },
        "desc": "Categorías de puntaje",
-       "brackets": true
+       "brackets": true,
+       "api": "leadScoreCategories"
       },
-      "leadScoreMin": {
+      "lead_score_min": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -19559,9 +19873,10 @@
         ]
        },
        "max": 100,
-       "desc": "Puntaje mínimo, de 0 a 100"
+       "desc": "Puntaje mínimo, de 0 a 100",
+       "api": "leadScoreMin"
       },
-      "leadScoreMax": {
+      "lead_score_max": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -19570,9 +19885,10 @@
         ]
        },
        "max": 100,
-       "desc": "Puntaje máximo, de 0 a 100"
+       "desc": "Puntaje máximo, de 0 a 100",
+       "api": "leadScoreMax"
       },
-      "leadScoreDisqualified": {
+      "lead_score_disqualified": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -19592,9 +19908,10 @@
         "exclude",
         "only"
        ],
-       "desc": "Descalificados por el puntaje"
+       "desc": "Descalificados por el puntaje",
+       "api": "leadScoreDisqualified"
       },
-      "followUp": {
+      "follow_up": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -19614,9 +19931,10 @@
         "upcoming",
         "none"
        ],
-       "desc": "Por fecha de seguimiento"
+       "desc": "Por fecha de seguimiento",
+       "api": "followUp"
       },
-      "followUpFrom": {
+      "follow_up_from": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -19624,9 +19942,10 @@
          "string"
         ]
        },
-       "desc": "Seguimiento desde este día (AAAA-MM-DD)"
+       "desc": "Seguimiento desde este día (AAAA-MM-DD)",
+       "api": "followUpFrom"
       },
-      "followUpTo": {
+      "follow_up_to": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -19634,7 +19953,8 @@
          "string"
         ]
        },
-       "desc": "Seguimiento hasta este día (AAAA-MM-DD)"
+       "desc": "Seguimiento hasta este día (AAAA-MM-DD)",
+       "api": "followUpTo"
       },
       "page": {
        "in": "query",
@@ -19646,7 +19966,7 @@
        },
        "desc": "Número de página"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -19655,9 +19975,10 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -19677,9 +19998,10 @@
         "stage_since",
         "follow_up_date"
        ],
-       "desc": "Orden"
+       "desc": "Orden",
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -19695,12 +20017,13 @@
         "asc",
         "desc"
        ],
-       "desc": "asc o desc"
+       "desc": "asc o desc",
+       "api": "orderByMethod"
       }
      },
      "example": {
-      "kanbanSetting": "knb_AD77AjVHX9JMsZN827QxGh9",
-      "stage": "stg_AcNbpmjqDBZxtXTACjQVhH4"
+      "kanban_setting_id": "knb_AD77AjVHX9JMsZN827QxGh9",
+      "stage_id": "stg_AcNbpmjqDBZxtXTACjQVhH4"
      },
      "example_from": "armado"
     }
@@ -19743,7 +20066,7 @@
        ],
        "desc": "1 abiertos, 2 cerrados, 0 (o sin el parámetro) contactos sin ticket"
       },
-      "userId": {
+      "user_id": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -19751,9 +20074,10 @@
          "string"
         ]
        },
-       "desc": "Con status 1 o 2"
+       "desc": "Con status 1 o 2",
+       "api": "userId"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -19762,7 +20086,8 @@
         ]
        },
        "max": 100,
-       "desc": "Elementos por página"
+       "desc": "Elementos por página",
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -19776,7 +20101,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -19791,13 +20116,13 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "userId",
-      "contactId",
+      "user_id",
+      "contact_id",
       "title",
       "description"
      ],
      "params": {
-      "userId": {
+      "user_id": {
        "in": "body",
        "type": "string",
        "schema": {
@@ -19805,9 +20130,10 @@
          "string"
         ]
        },
-       "desc": "Persona responsable (usr_…)"
+       "desc": "Persona responsable (usr_…)",
+       "api": "userId"
       },
-      "contactId": {
+      "contact_id": {
        "in": "body",
        "type": "string",
        "schema": {
@@ -19815,7 +20141,8 @@
          "string"
         ]
        },
-       "desc": "Contacto del ticket (ctc_…)"
+       "desc": "Contacto del ticket (ctc_…)",
+       "api": "contactId"
       },
       "title": {
        "in": "body",
@@ -19839,8 +20166,8 @@
       }
      },
      "example": {
-      "userId": "usr_B7kPq2xLmN4rT8vW1yZ3aC5",
-      "contactId": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "user_id": "usr_B7kPq2xLmN4rT8vW1yZ3aC5",
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
       "title": "Pedido 8841 sin entregar",
       "description": "La clienta dice que el pedido no llegó; revisar con la paquetería."
      },
@@ -19941,11 +20268,11 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "ticketId",
-      "userId"
+      "ticket_id",
+      "user_id"
      ],
      "params": {
-      "ticketId": {
+      "ticket_id": {
        "in": "body",
        "type": "string",
        "schema": {
@@ -19953,9 +20280,10 @@
          "string"
         ]
        },
-       "desc": "Ticket que reasignas (tkt_…)"
+       "desc": "Ticket que reasignas (tkt_…)",
+       "api": "ticketId"
       },
-      "userId": {
+      "user_id": {
        "in": "body",
        "type": "string",
        "schema": {
@@ -19963,12 +20291,13 @@
          "string"
         ]
        },
-       "desc": "Nuevo responsable (usr_…)"
+       "desc": "Nuevo responsable (usr_…)",
+       "api": "userId"
       }
      },
      "example": {
-      "ticketId": "tkt_AF55AkRPf2n0s11MKuItMb0",
-      "userId": "usr_AdaVCroxOubVJxQ0exvtano"
+      "ticket_id": "tkt_AF55AkRPf2n0s11MKuItMb0",
+      "user_id": "usr_AdaVCroxOubVJxQ0exvtano"
      },
      "example_from": "spec"
     },
@@ -20066,7 +20395,7 @@
      "body": null,
      "required": [],
      "params": {
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -20074,7 +20403,8 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -20087,7 +20417,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -20511,16 +20841,6 @@
        },
        "desc": "Solo este evento (evt_…)"
       },
-      "perPage": {
-       "in": "query",
-       "type": "integer",
-       "schema": {
-        "t": [
-         "integer"
-        ]
-       },
-       "max": 100
-      },
       "per_page": {
        "in": "query",
        "type": "integer",
@@ -20530,7 +20850,7 @@
         ]
        },
        "max": 100,
-       "desc": "Nombre anterior de perPage"
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -20611,7 +20931,7 @@
      "body": null,
      "required": [],
      "params": {
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -20620,7 +20940,8 @@
         ]
        },
        "max": 100,
-       "desc": "Contactos por página, de 1 a 100"
+       "desc": "Contactos por página, de 1 a 100",
+       "api": "perPage"
       },
       "search": {
        "in": "query",
@@ -20674,7 +20995,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -20690,7 +21011,7 @@
      "body": null,
      "required": [],
      "params": {
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -20699,7 +21020,8 @@
         ]
        },
        "max": 100,
-       "desc": "Contactos por página, de 1 a 100"
+       "desc": "Contactos por página, de 1 a 100",
+       "api": "perPage"
       },
       "search": {
        "in": "query",
@@ -20753,7 +21075,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -20768,10 +21090,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "user"
+      "user_id"
      ],
      "params": {
-      "user": {
+      "user_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -20779,11 +21101,12 @@
          "string"
         ]
        },
-       "desc": "Id de la persona (GET /agents)"
+       "desc": "Id de la persona (GET /agents)",
+       "api": "user"
       }
      },
      "example": {
-      "user": "usr_AdaVCroxOubVJxQ0exvtano"
+      "user_id": "usr_AdaVCroxOubVJxQ0exvtano"
      },
      "example_from": "armado"
     },
@@ -20809,7 +21132,7 @@
        },
        "desc": "Solo las personas cuyo nombre contenga este texto"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -20818,9 +21141,10 @@
         ]
        },
        "max": 100,
-       "desc": "Personas por página, de 1 a 100"
+       "desc": "Personas por página, de 1 a 100",
+       "api": "perPage"
       },
-      "orderBy": {
+      "order_by": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -20836,9 +21160,10 @@
         "name",
         "created_at"
        ],
-       "desc": "created_at (por defecto) o name"
+       "desc": "created_at (por defecto) o name",
+       "api": "orderBy"
       },
-      "orderByMethod": {
+      "order_by_method": {
        "in": "query",
        "type": "string",
        "schema": {
@@ -20854,7 +21179,8 @@
         "asc",
         "desc"
        ],
-       "desc": "desc (por defecto) o asc"
+       "desc": "desc (por defecto) o asc",
+       "api": "orderByMethod"
       },
       "page": {
        "in": "query",
@@ -20868,7 +21194,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -20899,7 +21225,7 @@
      "body": null,
      "required": [],
      "params": {
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -20907,7 +21233,8 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -20920,7 +21247,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -20935,10 +21262,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "wabaId"
+      "waba_id"
      ],
      "params": {
-      "wabaId": {
+      "waba_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -20946,11 +21273,12 @@
          "string"
         ]
        },
-       "desc": "Id de la WABA en Meta, solo dígitos"
+       "desc": "Id de la WABA en Meta, solo dígitos",
+       "api": "wabaId"
       }
      },
      "example": {
-      "wabaId": "102938475610293"
+      "waba_id": "102938475610293"
      },
      "example_from": "armado"
     },
@@ -21016,7 +21344,7 @@
        ],
        "desc": "La plataforma de pagos"
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -21025,7 +21353,8 @@
         ]
        },
        "max": 100,
-       "desc": "Productos por página, de 1 a 100"
+       "desc": "Productos por página, de 1 a 100",
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -21218,7 +21547,7 @@
        "desc": "Por event_type",
        "brackets": true
       },
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -21227,11 +21556,12 @@
         ]
        },
        "max": 100,
-       "desc": "Ventas por página, de 1 a 100"
+       "desc": "Ventas por página, de 1 a 100",
+       "api": "perPage"
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -21247,7 +21577,7 @@
      "body": null,
      "required": [],
      "params": {
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -21255,7 +21585,8 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -21268,7 +21599,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -21313,10 +21644,10 @@
      "destructive": false,
      "body": null,
      "required": [
-      "customDomain"
+      "custom_domain_id"
      ],
      "params": {
-      "customDomain": {
+      "custom_domain_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -21324,11 +21655,12 @@
          "string"
         ]
        },
-       "desc": "Id del dominio"
+       "desc": "Id del dominio",
+       "api": "customDomain"
       }
      },
      "example": {
-      "customDomain": "dom_Av1pnwIr4tBmDHX5FCLBVpq"
+      "custom_domain_id": "dom_Av1pnwIr4tBmDHX5FCLBVpq"
      },
      "example_from": "armado"
     },
@@ -21343,11 +21675,11 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "customDomain",
+      "custom_domain_id",
       "method"
      ],
      "params": {
-      "customDomain": {
+      "custom_domain_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -21355,7 +21687,8 @@
          "string"
         ]
        },
-       "desc": "Id del dominio"
+       "desc": "Id del dominio",
+       "api": "customDomain"
       },
       "method": {
        "in": "body",
@@ -21377,7 +21710,7 @@
       }
      },
      "example": {
-      "customDomain": "dom_Av1pnwIr4tBmDHX5FCLBVpq",
+      "custom_domain_id": "dom_Av1pnwIr4tBmDHX5FCLBVpq",
       "method": "TXT"
      },
      "example_from": "spec"
@@ -21393,10 +21726,10 @@
      "destructive": true,
      "body": null,
      "required": [
-      "customDomain"
+      "custom_domain_id"
      ],
      "params": {
-      "customDomain": {
+      "custom_domain_id": {
        "in": "path",
        "type": "string",
        "schema": {
@@ -21404,11 +21737,12 @@
          "string"
         ]
        },
-       "desc": "Id del dominio"
+       "desc": "Id del dominio",
+       "api": "customDomain"
       }
      },
      "example": {
-      "customDomain": "dom_Av1pnwIr4tBmDHX5FCLBVpq"
+      "custom_domain_id": "dom_Av1pnwIr4tBmDHX5FCLBVpq"
      },
      "example_from": "armado",
      "destructive_reason": "El dominio propio se borra y deja de usarse de inmediato."
@@ -21440,12 +21774,11 @@
        "type": "integer",
        "schema": {
         "t": [
-         "integer",
-         "null"
+         "integer"
         ]
        },
        "max": 100,
-       "desc": "Nombre anterior de perPage"
+       "api": "perPage"
       },
       "search": {
        "in": "query",
@@ -21457,20 +21790,10 @@
         ]
        },
        "desc": "Solo nombres que contienen este texto"
-      },
-      "perPage": {
-       "in": "query",
-       "type": "integer",
-       "schema": {
-        "t": [
-         "integer"
-        ]
-       },
-       "max": 100
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },
@@ -21586,7 +21909,7 @@
      "body": null,
      "required": [],
      "params": {
-      "perPage": {
+      "per_page": {
        "in": "query",
        "type": "integer",
        "schema": {
@@ -21594,7 +21917,8 @@
          "integer"
         ]
        },
-       "max": 100
+       "max": 100,
+       "api": "perPage"
       },
       "page": {
        "in": "query",
@@ -21607,7 +21931,7 @@
       }
      },
      "example": {
-      "perPage": 25
+      "per_page": 25
      },
      "example_from": "armado"
     },

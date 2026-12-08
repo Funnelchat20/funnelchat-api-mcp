@@ -381,6 +381,56 @@ function nombreAccion(metodo, ruta, quitar, op) {
   return `${base}_${suf}`;
 }
 
+// ---------- nombre del parámetro ----------
+
+// Una convención para todos los params de primer nivel: snake_case, y el id de la ruta con _id, o con
+// _uid si es un uid (perPage → per_page, deviceId → device_id, {device} → device_id, {group} → group_uid).
+// El nombre de la API queda en `api` y sigue valiendo como alias. Lo de adentro de un objeto o de una
+// lista viaja tal cual.
+export function nombreCanonico(nombre, def) {
+  let c = nombre.includes('_') ? nombre.toLowerCase() : nombre.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase();
+  if (def.in === 'path' && !def.enum && !/(^|_)u?id$/.test(c)) c += /^uid\b/i.test(def.desc || '') ? '_uid' : '_id';
+  return c;
+}
+
+// Cuando la API acepta dos nombres para lo mismo (perPage y su alias per_page), queda uno: el que la
+// spec no describe como alias o nombre anterior. Si el id de la ruta también va en el cuerpo y la spec
+// dice que es el mismo («el mismo contacto de la ruta»), es uno solo y viaja a los dos lados (`copia`);
+// si no lo dice, la generación falla.
+const esAlias = (d) => /^(alias|nombre anterior)\b/i.test(d.desc || '');
+
+function canonizar(clave, params, obligatorios, quitados, ej) {
+  const porCanonico = new Map();
+  for (const [n, d] of Object.entries(params)) {
+    const c = nombreCanonico(n, d);
+    porCanonico.set(c, [...(porCanonico.get(c) || []), n]);
+  }
+  const renombre = {};
+  const out = {};
+  for (const [c, ns] of porCanonico) {
+    let elegido = ns[0];
+    let copia = null;
+    if (ns.length > 1) {
+      const ruta = ns.filter((n) => params[n].in === 'path');
+      const cuerpo = ns.filter((n) => params[n].in === 'body');
+      const quedan = ns.filter((n) => !esAlias(params[n]));
+      if (ns.length === 2 && ruta.length === 1 && cuerpo.length === 1 && /de la ruta/i.test(params[cuerpo[0]].desc || '')) [elegido, copia] = [ruta[0], cuerpo[0]];
+      else if (quedan.length === 1) elegido = quedan[0];
+      else throw new Error(`${clave}: ${ns.join(' y ')} quedan los dos como «${c}»`);
+    }
+    for (const n of ns) renombre[n] = c;
+    out[c] = elegido === c ? params[elegido] : { ...params[elegido], api: elegido };
+    if (copia) out[c].copia = copia;
+  }
+  const nombre = (n) => renombre[n] ?? n;
+  return {
+    params: out,
+    obligatorios: [...new Set(obligatorios.map(nombre))],
+    quitados: Object.fromEntries(Object.entries(quitados).map(([k, q]) => [renombre[k] ?? nombreCanonico(k, { in: 'body' }), q])),
+    ejemplo: Object.fromEntries(Object.entries(ej).map(([k, v]) => [nombre(k), v])),
+  };
+}
+
 // ---------- armado ----------
 
 const sinComentarios = (o) => Object.fromEntries(Object.entries(o || {}).filter(([k]) => !k.startsWith('_')));
@@ -596,6 +646,7 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
         for (const [k, v] of Object.entries(ej)) if (v === null && obligatorios.includes(k)) delete ej[k];
       }
 
+      const canon = canonizar(clave, params, obligatorios, quitados, ej);
       const accion = {
         summary: op.summary,
         method: metodo,
@@ -606,13 +657,13 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
         read_only: lectura,
         destructive: destructiva,
         body: cuerpo,
-        required: obligatorios,
-        params,
-        example: ej,
+        required: canon.obligatorios,
+        params: canon.params,
+        example: canon.ejemplo,
         example_from: origenEj,
       };
       if (destructiva) accion.destructive_reason = motivo;
-      if (Object.keys(quitados).length) accion.unavailable = quitados;
+      if (Object.keys(canon.quitados).length) accion.unavailable = canon.quitados;
       acciones[nombre] = accion;
     }
     tools.push({ name: t.name, title: t.title, description: t.description, actions: acciones });
