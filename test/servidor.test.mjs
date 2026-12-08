@@ -51,12 +51,12 @@ test('un WhatsApp no sale sin confirm: el error dice qué se manda y a quién, y
   }
   // La pregunta nombra lo que se manda aunque venga con texto: el formulario, el archivo; y no se alarga.
   const a = (tool, n) => tabla.tools.find((x) => x.name === tool).actions[n];
-  assert.equal(preguntaCorta(a('messages', 'send_form'), { contact: ctc, form_id: 'frm_1', text: 'Completa esto' }), `¿Mando el formulario frm_1 con «Completa esto» a ${ctc}?`);
+  assert.equal(preguntaCorta(a('messages', 'send_form'), { contact_id: ctc, form_id: 'frm_1', text: 'Completa esto' }), `¿Mando el formulario frm_1 con «Completa esto» a ${ctc}?`);
   assert.equal(preguntaCorta(a('messages', 'send'), { phone: '1', text: 'Mira', file: 'https://x.com/f.pdf' }), '¿Mando «Mira» y el archivo https://x.com/f.pdf a 1?');
   assert.equal(preguntaCorta(a('messages', 'send'), { phone: '1', text: '   ' }), '¿Mando el mensaje a 1?');
-  assert.equal(preguntaCorta(a('messages', 'forward'), { message: 'msg_1', targets: [] }), '¿Mando el mensaje msg_1?');
+  assert.equal(preguntaCorta(a('messages', 'forward'), { message_id: 'msg_1', targets: [] }), '¿Mando el mensaje msg_1?');
   const muchos = Array.from({ length: 30 }, (_, i) => ({ contact_id: `ctc_${i}`, device_id: dev }));
-  assert.equal(preguntaCorta(a('messages', 'forward'), { message: 'msg_1', targets: muchos }), '¿Mando el mensaje msg_1 a ctc_0, ctc_1, ctc_2 y 27 más?');
+  assert.equal(preguntaCorta(a('messages', 'forward'), { message_id: 'msg_1', targets: muchos }), '¿Mando el mensaje msg_1 a ctc_0, ctc_1, ctc_2 y 27 más?');
   const largo = preguntaCorta(a('messages', 'send'), { phone: '1', text: '😀'.repeat(200) });
   assert.ok(Array.from(largo).length < 100 && !/[\ud800-\udbff](?![\udc00-\udfff])/.test(largo), largo);
   assert.equal(preguntaCorta(a('contacts', 'delete'), {}), '¿Borrar contactos? No se puede deshacer.');
@@ -284,8 +284,8 @@ test('status: con un oficial primero y un QR, el texto libre va por el QR', asyn
   ]);
   const r = await (await conectar({ api })).llamar('status');
   assert.match(r.datos.next_step, new RegExp(`por ${QR} \\(connection qr\\): messages action=send params\\.device_id=${QR},`));
-  assert.doesNotMatch(r.datos.next_step, new RegExp(`device_id=${OFICIAL}`));
-  assert.match(r.datos.next_step, new RegExp(`oficial ${OFICIAL}.*plantilla.*send_template params\\.device=${OFICIAL}`));
+  assert.doesNotMatch(r.datos.next_step, new RegExp(`action=send params\\.device_id=${OFICIAL}`));
+  assert.match(r.datos.next_step, new RegExp(`oficial ${OFICIAL}.*plantilla.*send_template params\\.device_id=${OFICIAL}`));
 });
 
 test('status: con solo números oficiales sugiere la plantilla, no texto libre', async () => {
@@ -297,7 +297,7 @@ test('status: con solo números oficiales sugiere la plantilla, no texto libre',
   ]) {
     const r = await (await conectar({ api: conNumeros([d, { id: QR, connected: 0, connection: 'qr' }]) })).llamar('status');
     const paso = r.datos.next_step;
-    assert.match(paso, new RegExp(`messages action=send_template params\\.device=${OFICIAL}`), d.connection);
+    assert.match(paso, new RegExp(`messages action=send_template params\\.device_id=${OFICIAL}`), d.connection);
     assert.match(paso, /plantilla aprobada/);
     assert.match(paso, /24 h/);
     assert.match(paso, /templates action=list params\.status=APPROVED/);
@@ -342,7 +342,7 @@ test('el aviso de un recorte solo nombra parámetros de la acción, y meta conse
   assert.deepEqual(eventos.datos.meta, meta);
 
   const contactos = await llamar('contacts', { action: 'list', params: {} });
-  assert.match(contactos.datos.truncated.hint, /perPage/);
+  assert.match(contactos.datos.truncated.hint, /per_page/);
   assert.deepEqual(contactos.datos.meta, { current_page: 1, total: 200 });
 });
 

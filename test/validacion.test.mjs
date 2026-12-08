@@ -10,7 +10,8 @@ test('contacts delete con un filtro que delete no tiene no borra nada', async ()
   assert.equal(r.isError, true);
   assert.equal(r.datos.error, 'unknown_params');
   assert.deepEqual(r.datos.unknown, ['name']);
-  assert.ok(r.datos.help?.required, 'trae el help de la acción');
+  assert.equal(r.datos.help, undefined, 'sin el help entero');
+  assert.match(r.datos.hint, /contacts action=help params\.action=delete/);
   assert.equal(api.pedidos.length, 0, 'no se llamó a la API');
 });
 

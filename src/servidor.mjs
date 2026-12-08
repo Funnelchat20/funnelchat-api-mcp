@@ -103,7 +103,8 @@ const pregunta = (a) => (a.sends ? PREGUNTA_ENVIO : PREGUNTA);
 const pedirConfirmacion = (a) => `No se puede deshacer. ${a.destructive_reason} ${pregunta(a)}`;
 const NOTA = 'Con note: true queda como nota interna del chat y no le llega al contacto, pero pide confirm igual.';
 
-// La pregunta corta para la persona. En un envío dice qué se manda y a quién, con lo que trae params.
+// La pregunta corta para la persona. En un envío dice qué se manda y a quién, con lo que trae params
+// (ya con el nombre de la tabla: template_id, group_uid).
 const corto = (x, max = 80) => {
   const t = Array.from(String(x).replace(/\s+/g, ' ').trim());
   return t.length > max ? `${t.slice(0, max - 1).join('')}…` : t.join('');
@@ -118,16 +119,16 @@ export function preguntaCorta(a, params = {}) {
   if (!a.sends) return `¿${a.summary}? No se puede deshacer.`;
   const p = params;
   let que = '';
-  if (dado(p.template)) que = `la plantilla ${corto(p.template, 40)}`;
+  if (dado(p.template_id)) que = `la plantilla ${corto(p.template_id, 40)}`;
   else if (dado(p.form_id)) que = `el formulario ${corto(p.form_id, 40)}`;
   else if (dado(p.contact_card_ids)) que = `la tarjeta de ${enumerar(p.contact_card_ids)}`;
-  else if (dado(p.message)) que = `el mensaje ${corto(p.message, 40)}`;
+  else if (dado(p.message_id)) que = `el mensaje ${corto(p.message_id, 40)}`;
   const texto = [p.text, p.caption].find(dado);
   if (texto !== undefined) que = que ? `${que} con «${corto(texto)}»` : `«${corto(texto)}»`;
   const archivo = [p.file_name, p.file, p.media_url].find(dado);
   if (archivo !== undefined) que = `${que ? `${que} y ` : ''}el archivo ${corto(archivo, 60)}`;
-  const destino = [p.targets, p.phone, p.whatsapp_id, p.contact_id, p.contact].find(dado);
-  const para = dado(p.group) ? ` al grupo ${corto(p.group, 40)}` : destino !== undefined ? ` a ${enumerar(destino)}` : '';
+  const destino = [p.targets, p.phone, p.whatsapp_id, p.contact_id].find(dado);
+  const para = dado(p.group_uid) ? ` al grupo ${corto(p.group_uid, 40)}` : destino !== undefined ? ` a ${enumerar(destino)}` : '';
   return p.note === true ? `¿Guardo ${que || 'la nota'} como nota interna${para ? ` del chat con ${para.slice(3)}` : ''}?` : `¿Mando ${que || 'el mensaje'}${para}?`;
 }
 
@@ -236,15 +237,15 @@ function compactar(b) {
   return { ...resto, meta: pagina };
 }
 
-// El aviso de un recorte solo nombra lo que la acción acepta para pedir menos: perPage no existe en todas.
+// El aviso de un recorte solo nombra lo que la acción acepta para pedir menos: per_page no existe en todas.
 function pista(accion) {
-  if (!accion) return 'Respuesta recortada: pide menos con perPage o con filtros.';
+  if (!accion) return 'Respuesta recortada: pide menos con per_page o con filtros.';
   const params = Object.entries(accion.params || {})
     .filter(([k, d]) => d.in === 'query' && k !== 'page')
     .map(([k]) => k);
   if (!params.length) return 'Respuesta recortada: esta acción no tiene parámetros para pedir menos.';
-  // perPage primero: es lo que siempre achica la respuesta; de los filtros, los primeros.
-  const orden = [...params.filter((k) => k === 'perPage'), ...params.filter((k) => k !== 'perPage')];
+  // per_page primero: es lo que siempre achica la respuesta; de los filtros, los primeros.
+  const orden = [...params.filter((k) => k === 'per_page'), ...params.filter((k) => k !== 'per_page')];
   return `Respuesta recortada: pide menos con ${orden.slice(0, 6).join(', ')}.`;
 }
 
@@ -274,12 +275,17 @@ async function ejecutar(ctx, a, valores) {
   let ruta = a.path;
   const query = [];
   let body = a.body === 'object' ? {} : undefined;
+  // Cada param viaja con el nombre de la API (perPage, {device}); el id de la ruta que la API pide también
+  // en el cuerpo va a los dos lados.
   for (const [k, v] of Object.entries(valores)) {
     const def = a.params[k];
-    if (def.in === 'path') ruta = ruta.replace(`{${k}}`, encodeURIComponent(String(v)));
-    else if (def.in === 'query') query.push(...aQuery(k, v, def));
+    const n = def.api ?? k;
+    if (def.in === 'path') {
+      ruta = ruta.replace(`{${n}}`, encodeURIComponent(String(v)));
+      if (def.copia && a.body === 'object') body[def.copia] = v;
+    } else if (def.in === 'query') query.push(...aQuery(n, v, def));
     else if (a.body === 'array' && k === 'items') body = v;
-    else if (a.body === 'object') body[k] = v;
+    else if (a.body === 'object') body[n] = v;
   }
   const r = await llamarApi(ctx, a.method, ruta, { query, body });
   if (!r.ok) {
@@ -358,7 +364,7 @@ async function estado(ctx) {
   else if (!conectados.length)
     out.next_step = ctx.readOnly
       ? 'Ningún número conectado: conéctalo desde el panel o con este MCP sin --read-only.'
-      : `Ningún número conectado: numbers action=get_qr params.device=${numeros[0].id} y escanéalo.`;
+      : `Ningún número conectado: numbers action=get_qr params.device_id=${numeros[0].id} y escanéalo.`;
   else if (ctx.readOnly) out.next_step = 'Solo lectura: mira mensajes, contactos y conversaciones; para mandar, usa el MCP sin --read-only.';
   else if (wh.ok && !subs.length)
     out.next_step = 'Crea un webhook para saber qué pasa con tus mensajes: webhooks action=create con events message.received y message.status_changed.';
@@ -376,12 +382,12 @@ function pasoParaMandar(conectados) {
   const oficial = conectados.find(esOficial);
   const tipo = (d) => (d.connection ? ` (connection ${d.connection})` : '');
   if (qr) {
-    const aviso = oficial ? ` Por el oficial ${oficial.id}, a un teléfono nuevo va una plantilla aprobada: messages action=send_template params.device=${oficial.id}.` : '';
+    const aviso = oficial ? ` Por el oficial ${oficial.id}, a un teléfono nuevo va una plantilla aprobada: messages action=send_template params.device_id=${oficial.id}.` : '';
     return `Listo para mandar por ${qr.id}${tipo(qr)}: messages action=send params.device_id=${qr.id}, phone y text.${aviso}`;
   }
   return (
     `Listo para mandar por el número oficial ${oficial.id}${tipo(oficial)}: a un teléfono nuevo, o que no te escribió en las últimas 24 h, ` +
-    `solo sale una plantilla aprobada: messages action=send_template params.device=${oficial.id}, template (templates action=list params.status=APPROVED params.deviceId=${oficial.id}) y phone. ` +
+    `solo sale una plantilla aprobada: messages action=send_template params.device_id=${oficial.id}, template_id (templates action=list params.status=APPROVED params.device_id=${oficial.id}) y phone. ` +
     'El texto libre (messages action=send) solo va dentro de esas 24 h.'
   );
 }
@@ -466,8 +472,9 @@ export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = f
       return error({ error: 'unknown_action', message: `${name} no tiene la acción ${accion}.`, ...(p ? { did_you_mean: p } : {}), actions: listaAcciones });
     }
 
+    // El error es corto: qué parámetro está mal y cómo pedir el help, no el help entero.
     const v = validarParams(a, params);
-    if (v.error) return error({ ...v.error, help: ayuda(tool, accion, { readOnly }) });
+    if (v.error) return error({ ...v.error, hint: `${name} action=help params.action=${accion} da sus parámetros` });
 
     if (a.destructive && args.confirm !== true) {
       return error({
