@@ -1,5 +1,5 @@
 {
-  "_comment": "Escrito a mano: lo único que no sale de la spec. Qué grupos del portal (tags[0] de cada operación) van a cada tool, el título y la descripción de una línea de cada tool, qué sustantivos de la ruta se quitan del nombre de la acción, los nombres de acción que el algoritmo no saca bien, qué acciones no se deshacen, qué POST solo leen, los parches a la spec y los ejemplos de las acciones principales. scripts/generar.mjs arma con esto y la spec generated/tabla.json, y falla si algo de aquí no corresponde a ninguna llamada.",
+  "_comment": "Escrito a mano: lo único que no sale de la spec. Qué grupos del portal (tags[0] de cada operación) van a cada tool, el título y la descripción de una línea de cada tool, qué sustantivos de la ruta se quitan del nombre de la acción, los nombres de acción que el algoritmo no saca bien, qué acciones no se deshacen, qué POST solo leen y qué GET guardan algo, los parches a la spec y los ejemplos de las acciones principales. scripts/generar.mjs arma con esto y la spec generated/tabla.json, y falla si algo de aquí no corresponde a ninguna llamada.",
   "tools": [
     {
       "name": "numbers",
@@ -280,8 +280,11 @@
   "lecturas_por_post": {
     "_comment": "POST que solo leen: van en el modo --read-only.",
     "POST /api/v1/broadcasts/contacts": "Solo busca contactos.",
-    "POST /api/v1/broadcasts/contacts-count": "Solo cuenta contactos.",
-    "POST /api/v1/devices/{device}/health/refresh": "Le pide a Meta la salud del número; no cambia nada en la cuenta."
+    "POST /api/v1/broadcasts/contacts-count": "Solo cuenta contactos."
+  },
+  "escrituras_por_get": {
+    "_comment": "GET que guardan algo: quedan fuera del modo --read-only. Si la spec lo marca con x-fc-access write, el generador avisa que sobra.",
+    "GET /api/v1/devices/{device}/capi/test": "Le pregunta a Meta y guarda en la cuenta lo que respondió: crea o actualiza la conexión del número con la Conversions API."
   },
   "parches": {
     "_comment": "Correcciones a la spec publicada mientras no las traiga (el generador avisa cuando una sobra), y lo que se deja de ofrecer por decisión.",

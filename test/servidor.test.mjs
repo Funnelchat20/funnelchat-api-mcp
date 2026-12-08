@@ -102,6 +102,53 @@ test('--read-only: solo lecturas en la lista, y una escritura no llega a la API'
   assert.equal(api.pedidos.some((p) => p.path.endsWith('/qr')), false);
 });
 
+test('--read-only: lo que le pregunta a Meta y guarda la respuesta no es una lectura', async () => {
+  const numeros = tabla.tools.find((t) => t.name === 'numbers').actions;
+  const enumSoloLectura = definiciones({ readOnly: true }).find((d) => d.name === 'numbers').inputSchema.properties.action.enum;
+  const { llamar, api } = await conectar({ readOnly: true });
+  for (const n of ['refresh_health', 'test_capi']) {
+    assert.equal(numeros[n].read_only, false, n);
+    assert.equal(enumSoloLectura.includes(n), false, n);
+    const r = await llamar('numbers', { action: n, params: { device: 'dev_Ac7Ku7iIZDXJTjdCu0UB1mX' } });
+    assert.equal(r.datos.error, 'read_only', n);
+  }
+  assert.ok(enumSoloLectura.includes('get_health'), 'ver la salud sigue');
+  assert.equal(api.pedidos.length, 0);
+});
+
+test('--read-only: help de una escritura dice read_only, no que la acción no existe', async () => {
+  const { llamar, api } = await conectar({ readOnly: true });
+  const h = await llamar('messages', { action: 'help', params: { action: 'send' } });
+  assert.equal(h.isError, true);
+  assert.equal(h.datos.error, 'read_only');
+  assert.match(h.datos.message, /messages\.send cambia datos y este servidor es de solo lectura/);
+  assert.equal(h.datos.did_you_mean, undefined);
+  // Lo mismo que responde la llamada.
+  const r = await llamar('messages', { action: 'send', params: { device_id: 'dev_Ac7Ku7iIZDXJTjdCu0UB1mX', phone: '5491122334455', text: 'Hola' } });
+  assert.deepEqual(h.datos, r.datos);
+  for (const action of ['refresh_health', 'test_capi']) {
+    const q = await llamar('numbers', { action: 'help', params: { action } });
+    assert.equal(q.datos.error, 'read_only', action);
+  }
+  // params.action que no es un texto no se convierte en el nombre de una acción.
+  const lista = await llamar('messages', { action: 'help', params: { action: ['send'] } });
+  assert.equal(lista.datos.error, 'invalid_params');
+  // Lo que no existe sigue sin existir, y el help de una lectura sigue.
+  const no = await llamar('messages', { action: 'help', params: { action: 'sned' } });
+  assert.equal(no.datos.error, 'unknown_action');
+  const constructor = await llamar('messages', { action: 'help', params: { action: 'constructor' } });
+  assert.equal(constructor.datos.error, 'unknown_action');
+  const lect = await llamar('numbers', { action: 'help', params: { action: 'get_health' } });
+  assert.equal(lect.isError, false, lect.txt);
+  assert.equal(lect.datos.action, 'get_health');
+  assert.equal(api.pedidos.length, 0);
+  // Sin --read-only, el help de la escritura da sus parámetros.
+  const { llamar: llamarTodo } = await conectar();
+  const todo = await llamarTodo('messages', { action: 'help', params: { action: 'send' } });
+  assert.equal(todo.isError, false, todo.txt);
+  assert.equal(todo.datos.action, 'send');
+});
+
 test('cada GET que la spec marca con x-fc-access write queda fuera de --read-only', () => {
   const spec = JSON.parse(readFileSync(new URL('../spec/funnelchat.json', import.meta.url), 'utf8'));
   const escritura = new Set(
@@ -149,6 +196,58 @@ test('status con números conectados y sin webhooks sugiere crear uno', async ()
   assert.match(r.datos.next_step, /webhooks action=create/);
 });
 
+// #2349: un número oficial (coexistence o dedicated) responde 422 window_closed al texto libre a un
+// teléfono nuevo; status no lo sugiere por ahí.
+const OFICIAL = 'dev_Am0fic1a1Num3ro0000000x';
+const QR = 'dev_AqrNum3ro0000000000000x';
+const conNumeros = (data) =>
+  apiFalsa((p) =>
+    p.path === '/api/v1/devices'
+      ? { body: { data } }
+      : p.path === '/api/v1/webhooks'
+        ? { body: { data: [{ id: 'wh_1', status: 'active', events: ['message.received'] }] } }
+        : { body: { data: {} } },
+  );
+
+test('status: con un oficial primero y un QR, el texto libre va por el QR', async () => {
+  const api = conNumeros([
+    { id: OFICIAL, connected: 1, connection: 'dedicated', provider: 2 },
+    { id: QR, connected: 1, connection: 'qr', provider: 1 },
+  ]);
+  const r = await (await conectar({ api })).llamar('status');
+  assert.match(r.datos.next_step, new RegExp(`por ${QR} \\(connection qr\\): messages action=send params\\.device_id=${QR},`));
+  assert.doesNotMatch(r.datos.next_step, new RegExp(`device_id=${OFICIAL}`));
+  assert.match(r.datos.next_step, new RegExp(`oficial ${OFICIAL}.*plantilla.*send_template params\\.device=${OFICIAL}`));
+});
+
+test('status: con solo números oficiales sugiere la plantilla, no texto libre', async () => {
+  for (const d of [
+    { id: OFICIAL, connected: 1, connection: 'dedicated', provider: 2 },
+    { id: OFICIAL, connected: true, connection: 'coexistence', provider: 2 },
+    // Un número antiguo sin connection: provider 2 es Meta.
+    { id: OFICIAL, connected: 1, connection: null, provider: 2 },
+  ]) {
+    const r = await (await conectar({ api: conNumeros([d, { id: QR, connected: 0, connection: 'qr' }]) })).llamar('status');
+    const paso = r.datos.next_step;
+    assert.match(paso, new RegExp(`messages action=send_template params\\.device=${OFICIAL}`), d.connection);
+    assert.match(paso, /plantilla aprobada/);
+    assert.match(paso, /24 h/);
+    assert.match(paso, /templates action=list params\.status=APPROVED/);
+    assert.doesNotMatch(paso, /action=send params/);
+    assert.doesNotMatch(paso, new RegExp(QR));
+    if (d.connection) assert.match(paso, new RegExp(`connection ${d.connection}`));
+    else assert.doesNotMatch(paso, /connection/);
+  }
+});
+
+test('status: con solo un QR sigue sugiriendo el texto libre', async () => {
+  for (const d of [{ id: QR, connected: 1, connection: 'qr', provider: 1 }, { id: QR, connected: 1 }]) {
+    const r = await (await conectar({ api: conNumeros([d]) })).llamar('status');
+    assert.match(r.datos.next_step, new RegExp(`^Listo para mandar por ${QR}.*: messages action=send params\\.device_id=${QR},`));
+    assert.doesNotMatch(r.datos.next_step, /send_template|oficial/);
+  }
+});
+
 test('una respuesta larga se recorta sin romper el JSON', () => {
   const grande = { data: Array.from({ length: 500 }, (_, i) => ({ id: `evt_${i}`, texto: 'x'.repeat(200) })), meta: { total: 500 } };
   const t = recortar(grande, 30000);
@@ -158,6 +257,25 @@ test('una respuesta larga se recorta sin romper el JSON', () => {
   assert.equal(j.truncated.of, 500);
   const obj = JSON.parse(recortar({ texto: 'y'.repeat(50000) }, 30000));
   assert.equal(obj.truncated.characters > 30000, true);
+});
+
+// #2340 de Funnelchat: list_events no tiene perPage y el aviso lo sugería; meta perdía la firma de las entregas.
+test('el aviso de un recorte solo nombra parámetros de la acción, y meta conserva lo propio de la ruta', async () => {
+  const meta = { total: 61, active: 56, envelope_version: 'v1', signature_header: 'X-Funnelchat-Signature', signature_format: 't=<unix>,v1=<hex>' };
+  const catalogo = { data: Array.from({ length: 61 }, (_, i) => ({ type: `evento.${i}`, description: 'x'.repeat(700) })), meta };
+  const api = apiFalsa((p) => (p.path === '/api/v1/webhooks/events' ? { body: catalogo } : { body: { data: Array.from({ length: 200 }, (_, i) => ({ id: i, nota: 'y'.repeat(300) })), meta: { current_page: 1, total: 200, path: 'http://x', from: 1, to: 200, links: [] } } }));
+  const { llamar } = await conectar({ api });
+
+  const eventos = await llamar('webhooks', { action: 'list_events', params: {} });
+  assert.ok(eventos.datos.truncated.shown < 61);
+  const propios = Object.entries(tabla.tools.find((t) => t.name === 'webhooks').actions.list_events.params).filter(([, d]) => d.in === 'query').map(([k]) => k);
+  for (const k of ['perPage', 'per_page']) if (!propios.includes(k)) assert.doesNotMatch(eventos.datos.truncated.hint, new RegExp(k));
+  for (const k of propios) assert.match(eventos.datos.truncated.hint, new RegExp(k));
+  assert.deepEqual(eventos.datos.meta, meta);
+
+  const contactos = await llamar('contacts', { action: 'list', params: {} });
+  assert.match(contactos.datos.truncated.hint, /perPage/);
+  assert.deepEqual(contactos.datos.meta, { current_page: 1, total: 200 });
 });
 
 test('los listados llegan sin links ni meta.links', async () => {

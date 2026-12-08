@@ -1,5 +1,15 @@
 # Cambios
 
+## 0.2.1 (08-12-2026)
+
+- fix: --read-only deja fuera numbers.refresh_health y numbers.test_capi, y el help de una escritura responde read_only (#8)
+- fix: el aviso de recorte solo nombra parámetros de la acción y meta conserva la firma (Funnelchat#2340) (#6)
+
+## Sin publicar
+
+- **El aviso de una respuesta recortada solo nombra parámetros que la acción tiene** (`perPage` primero, si está). `webhooks list_events` sugería `perPage`, que esa acción no acepta (Funnelchat#2340).
+- **`meta` conserva lo propio de cada ruta:** se quitan solo los campos de paginación que el modelo no usa (`links`, `path`, `from`, `to`, `prev_cursor`). `list_events` vuelve a traer `active` y la firma de las entregas (`envelope_version`, `signature_header`, `signature_format`).
+
 ## 0.2.0 (27-11-2026)
 
 Generado desde la spec del portal v0.7.0-54-g5c9ed62 (27-11): 260 llamadas (253 antes). Las campañas y los envíos programados a grupos ya se escriben con una API key.
