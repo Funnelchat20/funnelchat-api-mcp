@@ -92,11 +92,12 @@ const PRIMERO = [
   'contacts.create', 'tags.create', 'custom_fields.create', 'forms.create', 'forms.update', 'forms.publish',
   'connect_links.create', 'webhooks.create', 'groups.import', 'groups.send_message', 'messages.send', 'messages.send_form',
 ];
-// Después, lo demás que crea; luego lo que lee y lo que cambia, y al final lo que no se deshace.
+// Después, lo demás que crea; luego lo que lee y lo que cambia, y al final lo que no se deshace. Los
+// envíos, que también piden confirm, van con lo que crea: antes de que se borren el número o el contacto.
 function orden({ clave, a }) {
   const i = PRIMERO.indexOf(clave);
   if (i > -1) return i - PRIMERO.length;
-  if (a.destructive) return 3;
+  if (a.destructive && !a.sends) return 3;
   if (a.method === 'POST' && !a.read_only) return 0;
   if (a.read_only) return 1;
   return 2;
