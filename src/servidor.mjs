@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { BASE_POR_DEFECTO } from './base.mjs';
-import { buscar } from './docs.mjs';
+import { buscar, MAX_LIMITE } from './docs.mjs';
 import { parecido, propia, validarParams } from './validar.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -79,7 +79,7 @@ export function definiciones({ readOnly = false } = {}) {
       description: 'Busca en la documentación de la API (los textos para IA del portal).',
       inputSchema: {
         type: 'object',
-        properties: { query: { type: 'string' }, limit: { type: 'integer', minimum: 1, maximum: 10 } },
+        properties: { query: { type: 'string' }, limit: { type: 'integer', minimum: 1, maximum: MAX_LIMITE } },
         required: ['query'],
       },
       annotations: { title: 'Buscar en la doc', readOnlyHint: true, openWorldHint: false },
@@ -418,7 +418,7 @@ export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = f
     if (name === 'status') return estado(ctx);
     if (name === 'search_docs') {
       if (typeof args.query !== 'string' || !args.query.trim()) return error({ error: 'invalid_params', message: 'Falta query (un texto).' });
-      return ok(buscar(args.query, Math.min(Math.max(Number(args.limit) || 5, 1), 10)));
+      return ok(buscar(args.query, args.limit));
     }
     const tool = porNombre[name];
     const acciones = accionesVisibles(tool, readOnly);
