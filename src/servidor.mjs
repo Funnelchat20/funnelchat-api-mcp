@@ -167,6 +167,31 @@ export function ayuda(tool, cual, { readOnly = false } = {}) {
 
 // ---------- llamada a la API ----------
 
+// Lo que la API dice de una llamada fuera del cuerpo, corto para no gastar tokens: el código HTTP y el
+// X-Request-Id siempre (es lo que soporte pide para rastrearla); los límites solo cuando queda el 20 %
+// o menos, o es un 429; simulated si el sandbox solo imitó la forma de la respuesta; y duration_ms si
+// tardó más de un segundo.
+const LENTA_MS = 1000;
+const POCO_LIMITE = 0.2;
+const numero = (x) => (x === null || x.trim() === '' || !Number.isFinite(Number(x)) ? undefined : Number(x));
+
+export function metaDe(res, ms) {
+  const h = res.headers;
+  const meta = { http_status: res.status };
+  const id = h.get('x-request-id');
+  if (id) meta.request_id = id;
+  const limite = { limit: numero(h.get('x-ratelimit-limit')), remaining: numero(h.get('x-ratelimit-remaining')), reset: numero(h.get('x-ratelimit-reset')) };
+  const poco = limite.limit > 0 && limite.remaining !== undefined && limite.remaining <= limite.limit * POCO_LIMITE;
+  if (poco || res.status === 429) {
+    const rl = Object.fromEntries(Object.entries(limite).filter(([, v]) => v !== undefined));
+    if (Object.keys(rl).length) meta.rate_limit = rl;
+  }
+  const simulada = h.get('x-sandbox-simulated');
+  if (simulada) meta.simulated = simulada;
+  if (Math.round(ms) > LENTA_MS) meta.duration_ms = Math.round(ms);
+  return meta;
+}
+
 export async function llamarApi(ctx, metodo, ruta, { query, body } = {}) {
   if (!ctx.apiKey) {
     return {
@@ -183,6 +208,8 @@ export async function llamarApi(ctx, metodo, ruta, { query, body } = {}) {
   for (const [k, v] of query || []) url.searchParams.append(k, v);
   const headers = { Authorization: `Bearer ${ctx.apiKey}`, Accept: 'application/json', 'User-Agent': `funnelchat-mcp/${VERSION}` };
   if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const ahora = ctx.ahora ?? (() => performance.now());
+  const inicio = ahora();
   let res;
   try {
     res = await ctx.fetch(url, {
@@ -210,7 +237,7 @@ export async function llamarApi(ctx, metodo, ruta, { query, body } = {}) {
   } catch {
     datos = crudo;
   }
-  const out = { status: res.status, ok: res.ok, body: datos, retryAfter: res.headers.get('retry-after') };
+  const out = { status: res.status, ok: res.ok, body: datos, retryAfter: res.headers.get('retry-after'), meta: metaDe(res, ahora() - inicio) };
   const dep = res.headers.get('deprecation');
   const sunset = res.headers.get('sunset');
   if (dep || sunset) out.deprecation = { deprecation: dep, sunset, link: res.headers.get('link') };
@@ -251,7 +278,12 @@ function pista(accion) {
 }
 
 // Una respuesta que no entra se recorta sin romper el JSON: de una lista quedan los primeros elementos.
+// _meta no se recorta: va entero al final y su largo se descuenta del tope.
 export function recortar(cuerpo, max = MAX_RESPUESTA, accion = undefined) {
+  if (esObjeto(cuerpo) && esObjeto(cuerpo._meta)) {
+    const { _meta, ...resto } = cuerpo;
+    return texto({ ...JSON.parse(recortar(resto, max - texto({ _meta }).length, accion)), _meta });
+  }
   const t = texto(cuerpo);
   if (t.length <= max) return t;
   const hint = pista(accion);
@@ -294,12 +326,16 @@ async function ejecutar(ctx, a, valores) {
     const out = { status: r.status, ...det };
     if (r.retryAfter) out.retry_after = Number(r.retryAfter);
     if (r.deprecation) out.deprecation = r.deprecation;
+    if (r.meta) out._meta = r.meta;
     return error(out);
   }
   // Sin cuerpo, o con {} (así responden algunos borrados), el resultado dice igual qué pasó.
   const vacio = r.body === null || r.body === '' || (esObjeto(r.body) && !Object.keys(r.body).length);
   let cuerpo = vacio ? { status: r.status, ok: true } : compactar(r.body);
-  if (r.deprecation) cuerpo = { ...(typeof cuerpo === 'object' && !Array.isArray(cuerpo) ? cuerpo : { data: cuerpo }), deprecation: r.deprecation };
+  // Una lista o un texto va en data para poder sumarle deprecation y _meta.
+  if (r.deprecation || r.meta) cuerpo = esObjeto(cuerpo) ? { ...cuerpo } : { data: cuerpo };
+  if (r.deprecation) cuerpo.deprecation = r.deprecation;
+  if (r.meta) cuerpo._meta = r.meta;
   return ok(recortar(cuerpo, MAX_RESPUESTA, a));
 }
 
@@ -308,28 +344,43 @@ async function ejecutar(ctx, a, valores) {
 const lista = (b) => (Array.isArray(b) ? b : Array.isArray(b?.data) ? b.data : []);
 const cuerpoError = (r) => (r.body && typeof r.body === 'object' ? r.body : { message: r.body });
 
+// Fuera de la API de producción (el sandbox, un puerto local) status lo dice: ahí un éxito puede ser simulado.
+const esSandbox = (base) => {
+  try {
+    return new URL(base).host !== new URL(BASE_POR_DEFECTO).host;
+  } catch {
+    return true;
+  }
+};
+
 async function estado(ctx) {
   const servidor = { version: VERSION, spec: tabla.generado.spec_version, base_url: ctx.baseUrl, read_only: ctx.readOnly };
+  if (esSandbox(ctx.baseUrl)) servidor.sandbox = true;
   const [me, dev, wh] = await Promise.all([
     llamarApi(ctx, 'GET', '/api/v1/me'),
     llamarApi(ctx, 'GET', '/api/v1/devices', { query: [['perPage', '100']] }),
     llamarApi(ctx, 'GET', '/api/v1/webhooks'),
   ]);
   const todas = [me, dev, wh];
+  // El _meta de cada una de las tres llamadas, también cuando status sale con error.
+  const meta = Object.fromEntries(Object.entries({ me, devices: dev, webhooks: wh }).filter(([, r]) => r.meta).map(([k, r]) => [k, r.meta]));
+  const conMeta = (o) => (Object.keys(meta).length ? { ...o, _meta: meta } : o);
   const sinApi = todas.find((r) => r.status === 0);
-  if (sinApi) return error({ server: servidor, status: 0, ...cuerpoError(sinApi) });
+  if (sinApi) return error(conMeta({ server: servidor, status: 0, ...cuerpoError(sinApi) }));
   // Un 404 de ruta no es la clave: la URL base no apunta a la API.
   if (todas.every((r) => r.status === 404)) {
-    return error({
-      server: servidor,
-      status: 404,
-      ...cuerpoError(dev),
-      next_step: `${ctx.baseUrl} no sirve la API (404 en /api/v1/devices). La URL base es solo el host, por ejemplo ${BASE_POR_DEFECTO} o http://127.0.0.1:4010 para el sandbox: revisa FUNNELCHAT_BASE_URL.`,
-    });
+    return error(
+      conMeta({
+        server: servidor,
+        status: 404,
+        ...cuerpoError(dev),
+        next_step: `${ctx.baseUrl} no sirve la API (404 en /api/v1/devices). La URL base es solo el host, por ejemplo ${BASE_POR_DEFECTO} o http://127.0.0.1:4010 para el sandbox: revisa FUNNELCHAT_BASE_URL.`,
+      }),
+    );
   }
   const no401 = todas.find((r) => r.status === 401);
   if (no401) {
-    return error({ server: servidor, status: 401, ...cuerpoError(no401), next_step: 'La clave no es válida o se revocó: crea otra en el panel (Desarrolladores).' });
+    return error(conMeta({ server: servidor, status: 401, ...cuerpoError(no401), next_step: 'La clave no es válida o se revocó: crea otra en el panel (Desarrolladores).' }));
   }
 
   const out = { server: servidor };
@@ -372,7 +423,7 @@ async function estado(ctx) {
   else if (wh.ok && !subs.length)
     out.next_step = 'Crea un webhook para saber qué pasa con tus mensajes: webhooks action=create con events message.received y message.status_changed.';
   else out.next_step = pasoParaMandar(conectados);
-  return ok(out);
+  return ok(conMeta(out));
 }
 
 // Un número oficial (Cloud API de Meta: connection coexistence o dedicated) manda texto libre solo
@@ -400,8 +451,9 @@ function pasoParaMandar(conectados) {
 // «a», «a y b», «a, b y c».
 const unir = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}`);
 
-export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = false, http = false, fetch: f = globalThis.fetch } = {}) {
-  const ctx = { apiKey, baseUrl, readOnly, http, fetch: f };
+// ahora: el reloj en ms con el que se mide cada llamada (las pruebas pasan uno falso).
+export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = false, http = false, fetch: f = globalThis.fetch, ahora } = {}) {
+  const ctx = { apiKey, baseUrl, readOnly, http, fetch: f, ahora };
   const porNombre = Object.fromEntries(tabla.tools.map((t) => [t.name, t]));
   const defs = definiciones({ readOnly });
   const visibles = new Set(defs.map((d) => d.name));

@@ -363,7 +363,7 @@ test('los listados llegan sin links ni meta.links', async () => {
   const api = apiFalsa(() => ({ body: { data: [{ id: 1 }], links: { next: 'http://x?page=2' }, meta: { current_page: 1, last_page: 3, total: 41, links: [1, 2] } } }));
   const { llamar } = await conectar({ api });
   const r = await llamar('contacts', { action: 'list', params: {} });
-  assert.deepEqual(r.datos, { data: [{ id: 1 }], meta: { current_page: 1, last_page: 3, total: 41, next: true } });
+  assert.deepEqual(r.datos, { data: [{ id: 1 }], meta: { current_page: 1, last_page: 3, total: 41, next: true }, _meta: { http_status: 200 } });
 });
 
 test('un éxito sin cuerpo o con {} dice status y ok: true; si trae datos, llegan tal cual', async () => {
@@ -372,22 +372,22 @@ test('un éxito sin cuerpo o con {} dice status y ok: true; si trae datos, llega
     const { llamar } = await conectar({ api });
     const r = await llamar('contacts', { action: 'delete', params: { contactIds: ['ctc_AAOzYSKDiqHT4hM8LdPB8Ut'] }, confirm: true });
     assert.equal(r.isError, false, r.txt);
-    assert.deepEqual(r.datos, { status, ok: true }, `${status} ${JSON.stringify(body)}`);
+    assert.deepEqual(r.datos, { status, ok: true, _meta: { http_status: status } }, `${status} ${JSON.stringify(body)}`);
   }
   const api = apiFalsa(() => ({ body: { deleted: 0 } }));
   const { llamar } = await conectar({ api });
   const r = await llamar('tags', { action: 'delete', params: { tagIds: ['tag_AAOzYSKDiqHT4hM8LdPB8Ut'] }, confirm: true });
-  assert.deepEqual(r.datos, { deleted: 0 });
-  // Una lista vacía es una respuesta: no se cambia por ok.
+  assert.deepEqual(r.datos, { deleted: 0, _meta: { http_status: 200 } });
+  // Una lista vacía es una respuesta: no se cambia por ok; va en data para sumarle _meta.
   const vacia = await conectar({ api: apiFalsa(() => ({ body: [] })) });
-  assert.deepEqual((await vacia.llamar('tags', { action: 'list', params: {} })).datos, []);
+  assert.deepEqual((await vacia.llamar('tags', { action: 'list', params: {} })).datos, { data: [], _meta: { http_status: 200 } });
 });
 
 test('cada pedido lleva la clave y el User-Agent con la versión; un error trae status y el cuerpo de la API', async () => {
   const api = apiFalsa(() => ({ status: 429, body: { error: 'rate_limited', message: 'Espera.' }, headers: { 'Retry-After': '7' } }));
   const { llamar } = await conectar({ api });
   const r = await llamar('messages', { action: 'send', params: { device_id: 'dev_Ac7Ku7iIZDXJTjdCu0UB1mX', phone: '5491122334455', text: 'Hola' }, confirm: true });
-  assert.deepEqual(r.datos, { status: 429, error: 'rate_limited', message: 'Espera.', retry_after: 7 });
+  assert.deepEqual(r.datos, { status: 429, error: 'rate_limited', message: 'Espera.', retry_after: 7, _meta: { http_status: 429 } });
   assert.equal(api.pedidos[0].headers.Authorization, 'Bearer 1|fc_live_prueba');
   assert.equal(api.pedidos[0].headers['User-Agent'], `funnelchat-mcp/${VERSION}`);
 });
@@ -411,4 +411,117 @@ test('la URL base se normaliza al host', () => {
   assert.equal(baseDelEntorno({ FUNNELCHAT_API_URL: 'http://127.0.0.1:4010/api/v1' }), 'http://127.0.0.1:4010');
   assert.equal(baseDelEntorno({ FUNNELCHAT_BASE_URL: 'http://127.0.0.1:4300', FUNNELCHAT_API_URL: 'http://otro' }), 'http://127.0.0.1:4300');
   assert.equal(baseDelEntorno({ FUNNELCHAT_BASE_URL: 'http://127.0.0.1:4300' }, 'http://127.0.0.1:4301/v1'), 'http://127.0.0.1:4301');
+});
+
+// #2915 de Funnelchat: cada resultado trae _meta con lo que la API dice fuera del cuerpo.
+const RID = '4f1c2a7e-0b9d-4c51-9a8e-3d2f6b1e7c40';
+const DEV = 'dev_Ac7Ku7iIZDXJTjdCu0UB1mX';
+
+test('_meta: una lectura y una escritura (201) traen http_status y el X-Request-Id; nada más si no hace falta', async () => {
+  const api = apiFalsa((p) =>
+    p.method === 'GET' ? { status: 200, body: { data: [{ id: 1 }] }, headers: { 'X-Request-Id': RID } } : { status: 201, body: { data: { id: 'tag_1' } }, headers: { 'X-Request-Id': `${RID}-2` } },
+  );
+  const { llamar } = await conectar({ api });
+  const leer = await llamar('tags', { action: 'list', params: {} });
+  assert.equal(leer.isError, false, leer.txt);
+  assert.deepEqual(leer.datos._meta, { http_status: 200, request_id: RID });
+  assert.deepEqual(leer.datos.data, [{ id: 1 }], 'el cuerpo no se mueve');
+  const crear = await llamar('tags', { action: 'create', params: { name: 'VIP' } });
+  assert.equal(crear.isError, false, crear.txt);
+  assert.deepEqual(crear.datos._meta, { http_status: 201, request_id: `${RID}-2` });
+  assert.deepEqual(crear.datos.data, { id: 'tag_1' });
+});
+
+test('_meta: un 401 trae el request_id; status con la clave inválida también, por cada llamada, y el bloque server', async () => {
+  const api = apiFalsa((p) => ({ status: 401, body: { error: 'unauthenticated', message: 'Falta la API key o no es válida.' }, headers: { 'X-Request-Id': `rid${p.path}` } }));
+  const { llamar } = await conectar({ api });
+  const r = await llamar('tags', { action: 'list', params: {} });
+  assert.equal(r.isError, true);
+  assert.equal(r.datos.status, 401);
+  assert.equal(r.datos.error, 'unauthenticated');
+  assert.deepEqual(r.datos._meta, { http_status: 401, request_id: 'rid/api/v1/tags' });
+  const s = await llamar('status');
+  assert.equal(s.isError, true);
+  assert.match(s.datos.next_step, /clave no es válida/);
+  assert.equal(s.datos.server.version, VERSION);
+  assert.deepEqual(s.datos._meta, {
+    me: { http_status: 401, request_id: 'rid/api/v1/me' },
+    devices: { http_status: 401, request_id: 'rid/api/v1/devices' },
+    webhooks: { http_status: 401, request_id: 'rid/api/v1/webhooks' },
+  });
+});
+
+test('_meta: rate_limit aparece solo con el 20 % o menos de remaining, o en un 429', async () => {
+  const conLimite = async (status, headers, body = { data: [] }) => (await (await conectar({ api: apiFalsa(() => ({ status, body, headers })) })).llamar('tags', { action: 'list', params: {} })).datos;
+  assert.equal((await conLimite(200, { 'X-RateLimit-Limit': '30', 'X-RateLimit-Remaining': '7' }))._meta.rate_limit, undefined);
+  assert.equal((await conLimite(200, { 'X-RateLimit-Limit': '30', 'X-RateLimit-Remaining': '29' }))._meta.rate_limit, undefined);
+  assert.deepEqual((await conLimite(200, { 'X-RateLimit-Limit': '30', 'X-RateLimit-Remaining': '6' }))._meta.rate_limit, { limit: 30, remaining: 6 });
+  assert.deepEqual((await conLimite(200, { 'X-RateLimit-Limit': '30', 'X-RateLimit-Remaining': '4', 'X-RateLimit-Reset': '36' }))._meta.rate_limit, { limit: 30, remaining: 4, reset: 36 });
+  // Un 429 lo trae aunque no diga cuánto queda, y retry_after sigue donde estaba.
+  const lleno = await conLimite(429, { 'Retry-After': '30', 'X-RateLimit-Limit': '60', 'X-RateLimit-Remaining': '0' }, { error: 'rate_limited', message: 'Espera.' });
+  assert.equal(lleno.retry_after, 30);
+  assert.deepEqual(lleno._meta, { http_status: 429, rate_limit: { limit: 60, remaining: 0 } });
+  const soloRetry = await conLimite(429, { 'Retry-After': '7' }, { error: 'rate_limited' });
+  assert.equal(soloRetry.retry_after, 7);
+  assert.deepEqual(soloRetry._meta, { http_status: 429 }, 'sin cabeceras de límite no se inventa rate_limit');
+  // Cabeceras que no son números no ensucian el resultado.
+  assert.equal((await conLimite(200, { 'X-RateLimit-Limit': 'x', 'X-RateLimit-Remaining': '' }))._meta.rate_limit, undefined);
+});
+
+test('_meta: una respuesta simulada del sandbox trae simulated, y status contra el sandbox dice sandbox: true', async () => {
+  const api = apiFalsa((p) => ({
+    status: 200,
+    body: p.path === '/api/v1/devices' ? { data: [{ id: DEV, connected: 1, connection: 'qr' }] } : { data: { id: DEV, connected: 0 } },
+    headers: p.method === 'POST' ? { 'X-Sandbox-Simulated': 'shape-only' } : {},
+  }));
+  const { llamar } = await conectar({ api });
+  const r = await llamar('numbers', { action: 'disconnect', params: { device_id: DEV }, confirm: true });
+  assert.equal(r.isError, false, r.txt);
+  assert.equal(r.datos._meta.simulated, 'shape-only');
+  assert.equal((await llamar('numbers', { action: 'list', params: {} })).datos._meta.simulated, undefined);
+  const s = await llamar('status');
+  assert.equal(s.isError, false, s.txt);
+  assert.equal(s.datos.server.sandbox, true);
+  assert.deepEqual(s.datos._meta, { me: { http_status: 200 }, devices: { http_status: 200 }, webhooks: { http_status: 200 } });
+  assert.equal(s.datos.server.base_url, 'http://api.prueba.invalid');
+  // Contra la API de producción, status no dice sandbox.
+  const prod = await (await conectar({ api, baseUrl: 'https://api.funnelchat.com' })).llamar('status');
+  assert.equal(prod.datos.server.base_url, 'https://api.funnelchat.com');
+  assert.equal('sandbox' in prod.datos.server, false);
+});
+
+test('_meta: duration_ms solo si la llamada tardó más de 1 s (reloj falso)', async () => {
+  let reloj = 0;
+  let tarda = 0;
+  const api = apiFalsa(() => {
+    reloj += tarda;
+    return { status: 200, body: { data: { total: 3 } } };
+  });
+  const { llamar } = await conectar({ api, ahora: () => reloj });
+  for (const [ms, esperado] of [[1320, 1320], [1000.4, undefined], [999, undefined], [0, undefined], [1000.6, 1001]]) {
+    tarda = ms;
+    const r = await llamar('account', { action: 'get', params: {} });
+    assert.equal(r.isError, false, r.txt);
+    assert.equal(r.datos._meta.duration_ms, esperado, `${ms} ms`);
+  }
+});
+
+test('_meta no se pierde en una respuesta recortada y entra en el tope', () => {
+  const _meta = { http_status: 200, request_id: RID };
+  const lista = { data: Array.from({ length: 500 }, (_, i) => ({ id: i, nota: 'x'.repeat(200) })), _meta };
+  const t = recortar(lista, 30000);
+  assert.ok(t.length <= 30000, `${t.length}`);
+  const obj = JSON.parse(t);
+  assert.deepEqual(obj._meta, _meta);
+  assert.ok(obj.truncated.shown < 500);
+  const enorme = recortar({ texto: 'y'.repeat(40000), _meta }, 30000);
+  assert.ok(enorme.length <= 30000, `${enorme.length}`);
+  assert.deepEqual(JSON.parse(enorme)._meta, _meta);
+  assert.equal(recortar({ a: 1, _meta }), JSON.stringify({ a: 1, _meta }));
+});
+
+test('_meta: una lista con Deprecation va en data con deprecation y _meta', async () => {
+  const api = apiFalsa(() => ({ status: 200, body: [{ id: 1 }], headers: { Deprecation: 'true', 'X-Request-Id': RID } }));
+  const r = await (await conectar({ api })).llamar('tags', { action: 'list', params: {} });
+  assert.deepEqual(r.datos, { data: [{ id: 1 }], deprecation: { deprecation: 'true', sunset: null, link: null }, _meta: { http_status: 200, request_id: RID } });
 });
