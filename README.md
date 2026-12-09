@@ -129,6 +129,21 @@ Generado desde la spec del portal v0.7.0-54-g5c9ed62 (sha256 `b98c53bd7dc1…`):
 
 Un error vuelve marcado como error y con el cuerpo de la API: `status`, `error` (un código estable), `message`, y según el caso `errors` por campo o `retry_after` en segundos. Los errores del propio MCP, antes de llamar, son `unknown_params`, `invalid_params`, `confirmation_required`, `read_only` y `missing_api_key`.
 
+### `_meta`
+
+Cada resultado que llamó a la API, éxito o error, trae al final un `_meta` corto con lo que la API dice fuera del cuerpo:
+
+```json
+"_meta": { "http_status": 201, "request_id": "4f1c…", "rate_limit": { "limit": 30, "remaining": 4, "reset": 36 }, "simulated": "shape-only", "duration_ms": 1320 }
+```
+
+- `http_status` y `request_id` (la cabecera `X-Request-Id`) van siempre: con el `request_id`, soporte encuentra la llamada.
+- `rate_limit` solo cuando queda el 20 % o menos del límite, o en un 429 (con `reset` si la API lo manda; `retry_after` sigue en el error).
+- `simulated` solo si el sandbox respondió con la forma de la respuesta sin hacer el cambio (`X-Sandbox-Simulated`).
+- `duration_ms` solo si la llamada tardó más de un segundo.
+
+Una respuesta que es una lista llega en `data` para poder sumarle `_meta`. `status` trae el `_meta` de cada una de sus llamadas (`me`, `devices` y `webhooks`) y, si la URL base no es `api.funnelchat.com`, `sandbox: true` en `server`.
+
 ## Modo HTTP
 
 Para hospedarlo o para clientes que solo hablan HTTP:
