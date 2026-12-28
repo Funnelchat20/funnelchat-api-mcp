@@ -18,10 +18,21 @@ export const VERSION = JSON.parse(readFileSync(join(raiz, 'package.json'), 'utf8
 const MAX_RESPUESTA = 30000;
 const ESPERA_API_MS = 60000;
 
+// Cómo pedir los datos: las reglas de Funnelchat#10607, las mismas del MCP de Nova (#10634). Los límites
+// por minuto de la API frenan cuando el exceso ya pasó; esto se lo dice antes al modelo. No se le pide que
+// evite leer de nuevo lo que cambia: un chat o un estado viejos dan respuestas equivocadas.
+const USO =
+  'Para pedir datos: filtra en la propia acción (búsqueda, etiquetas, fechas, per_page) en vez de recorrer todas las páginas; ' +
+  'para un conteo o un resumen, usa meta.total o las acciones count_*, de estadísticas y de métricas; ' +
+  'no repitas una lectura que ya tienes, salvo lo que cambia (chats, saldos, estados), que se lee de nuevo cuando la persona pide lo actual; ' +
+  'si una llamada se rechaza, corrige los parámetros en vez de repetirla igual; ' +
+  'con un 429 (rate_limited), espera los segundos de retry_after antes de seguir, y si _meta.rate_limit dice que queda poco, baja el ritmo. ';
+
 export function instrucciones({ readOnly = false } = {}) {
   return (
     'Opera la API de Funnelchat con la clave de la persona. Empieza con status. ' +
     'En cada tool, action=help lista las acciones; con params.action da sus parámetros y un ejemplo. ' +
+    USO +
     (readOnly
       ? 'Este servidor es de solo lectura: no crea, no cambia y no borra nada.'
       : 'Lo que no se deshace, como mandar un WhatsApp, pide confirm: true, y solo va después de que la persona dijo que sí.')
