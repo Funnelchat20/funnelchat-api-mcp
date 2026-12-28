@@ -183,6 +183,27 @@ test('--read-only: solo lecturas en la lista, y una escritura no llega a la API'
   assert.equal(api.pedidos.some((p) => p.path.endsWith('/qr')), false);
 });
 
+test('las instrucciones dicen cómo pedir los datos sin llamadas de más, en modo normal y en solo lectura', async () => {
+  for (const readOnly of [false, true]) {
+    const { client } = await conectar({ readOnly });
+    const t = client.getInstructions();
+    const modo = readOnly ? 'solo lectura' : 'normal';
+    assert.match(t, /Empieza con status/, modo);
+    assert.match(t, /filtra en la propia acción \(búsqueda, etiquetas, fechas, per_page\) en vez de recorrer todas las páginas/, modo);
+    assert.match(t, /conteo o un resumen, usa meta\.total o las acciones count_\*, de estadísticas y de métricas/, modo);
+    assert.match(t, /no repitas una lectura que ya tienes, salvo lo que cambia \(chats, saldos, estados\), que se lee de nuevo cuando la persona pide lo actual/, modo);
+    assert.match(t, /si una llamada se rechaza, corrige los parámetros en vez de repetirla igual/, modo);
+    assert.match(t, /429 \(rate_limited\), espera los segundos de retry_after antes de seguir, y si _meta\.rate_limit dice que queda poco, baja el ritmo/, modo);
+    // Lo actual se lee cuando hace falta: nada de pedirle que evite los datos en tiempo real.
+    assert.doesNotMatch(t, /no (leas|pidas) (de nuevo|otra vez)|evita (leer|los datos)/i, modo);
+    assert.match(t, readOnly ? /solo lectura/ : /confirm: true/, modo);
+  }
+  // Los nombres que cita existen: per_page es un param de las listas y hay acciones count_*.
+  const params = new Set(tabla.tools.flatMap((x) => Object.values(x.actions).flatMap((a) => Object.keys(a.params))));
+  assert.ok(params.has('per_page'));
+  assert.ok(acciones.some(({ nombre }) => nombre.startsWith('count_')));
+});
+
 test('--read-only: lo que le pregunta a Meta y guarda la respuesta no es una lectura', async () => {
   const numeros = tabla.tools.find((t) => t.name === 'numbers').actions;
   const enumSoloLectura = definiciones({ readOnly: true }).find((d) => d.name === 'numbers').inputSchema.properties.action.enum;
