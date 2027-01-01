@@ -73,8 +73,8 @@ export function buscar(consulta, limite) {
     for (const grupo of grupos) {
       let mejor = 0;
       for (const t of grupo) {
-        // Un campo exacto en el título pesa más que sus menciones en ejemplos de otras rutas.
-        const enTitulo = cuenta(s.t, t) + Number(s.t.includes('`' + t + '`'));
+        // Un campo exacto en el título pesa más que sus menciones en ejemplos largos.
+        const enTitulo = cuenta(s.t, t) + Number(s.t.includes("`" + t + "`"));
         const enCuerpo = Math.min(cuenta(s.n, t), 8);
         const enCampos = Math.min(cuenta(s.k, t), 4);
         mejor = Math.max(mejor, enTitulo * PESO_TITULO + enCuerpo + enCampos * PESO_CAMPO);
