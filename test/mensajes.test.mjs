@@ -212,3 +212,17 @@ test('conflicto al pausar una difusión que ya no está en curso', async () => {
   assert.equal(r.datos.error_code, 'broadcast_not_running');
   assert.match(r.datos.next_step, /Consulta la difusión/);
 });
+
+test('renombrar una colección solo admite name y rechaza cambios de productos antes de llamar a la API', async () => {
+  const op = paths['/api/v1/devices/{device}/catalog/collections/{collection}'].put;
+  assert.deepEqual(Object.keys(json(op.requestBody).schema.properties), ['name']);
+  const { llamar, api } = await conectar();
+  const action = 'update_collection';
+  const params = { device_id: 'dev_prueba', collection_id: '123', name: 'Trail' };
+  const intento = await llamar('messages', { action, params: { ...params, product_ids: ['456'] }, confirm: true });
+  assert.equal(intento.datos.error, 'unknown_params');
+  assert.equal(api.pedidos.length, 0);
+  const cambio = await llamar('messages', { action, params });
+  assert.equal(cambio.isError, false, cambio.txt);
+  assert.deepEqual(api.pedidos[0].body, { name: params.name });
+});
