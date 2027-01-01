@@ -151,7 +151,7 @@ test('con la spec del portal, diseno.json no tiene nada que sobre y templates.cr
   const marcadas = Object.entries(actual.paths).flatMap(([ruta, it]) =>
     Object.entries(it).filter(([m, op]) => op?.['x-fc-destructive'] === true && !diseno.aplazadas.includes(`${m.toUpperCase()} ${ruta}`)));
   const aMano = (o) => Object.keys(o).filter((k) => !k.startsWith('_')).length;
-  assert.equal(destructivas.length, marcadas.length + aMano(diseno.destructivas) + aMano(diseno.envios));
+  assert.equal(destructivas.length, marcadas.length + aMano(diseno.destructivas) + aMano(diseno.masivas) + aMano(diseno.envios));
   const borrar = destructivas.find(([n]) => n === 'contacts.delete')[1];
   assert.match(borrar.destructive_reason, /^Los contactos se borran para siempre/);
 });

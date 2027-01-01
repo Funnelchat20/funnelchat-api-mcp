@@ -92,23 +92,23 @@ Los parámetros tienen un solo nombre en todos los tools, en snake_case: `per_pa
 
 <!-- TOOLS:INICIO (lo escribe npm run generate) -->
 
-Generado desde la spec del portal v0.7.0-69-g5f76875 (sha256 `4dd30488b332…`): 306 llamadas en 18 tools por recurso, más `status` y `search_docs`.
+Generado desde la spec del portal v0.7.0-69-g5f76875 (sha256 `4dd30488b332…`): 348 llamadas en 18 tools por recurso, más `status` y `search_docs`.
 
 | Tool | Qué hace | Acciones | Lecturas | Requieren confirmación |
 | --- | --- | ---: | ---: | ---: |
 | `numbers` | Números de WhatsApp: conexión, verificación de teléfonos, perfiles, privacidad, proxy, salud, cola y Conversions API. | 34 | 15 | 6 |
-| `connect_links` | Links para conectar un número por QR, tuyo o de un cliente, o para reconectarlo. | 4 | 2 | 1 |
-| `messages` | Mandar mensajes y plantillas, ver un mensaje, marcarlo leído, reaccionar, reenviar y mandar formularios. | 11 | 1 | 6 |
-| `conversations` | Conversaciones: mensajes con un contacto, listar, contar, marcar leídas y respuestas rápidas. | 13 | 8 | 1 |
-| `contacts` | Contactos: ver, crear, editar y borrar, su ventana de 24 h, sus notas y su puntaje. | 16 | 8 | 2 |
-| `tags` | Etiquetas: crearlas, editarlas y ponerlas o quitarlas a contactos. | 9 | 4 | 1 |
+| `connect_links` | Links QR de conexión y reconexión de números. | 4 | 2 | 1 |
+| `messages` | Mensajes, plantillas, estados, listas de transmisión, catálogo y pedidos. | 43 | 7 | 26 |
+| `conversations` | Chats: mensajes, conteo, lectura y respuestas rápidas. | 13 | 8 | 1 |
+| `contacts` | Contactos: gestión, ventana de 24 h, notas, puntaje, bloqueos, denuncias, foto y borrado de chat. | 21 | 9 | 4 |
+| `tags` | Etiquetas y su asignación a contactos. | 9 | 4 | 1 |
 | `custom_fields` | Campos personalizados y sus valores en cada contacto. | 8 | 3 | 1 |
 | `templates` | Plantillas de WhatsApp: ver, crear, editar, traer de Meta, métricas y borrar. | 7 | 3 | 1 |
 | `groups` | Grupos de WhatsApp: ver, seguir, mandarles un mensaje, participantes y canales. | 11 | 9 | 1 |
 | `group_actions` | Grupos, canales y comunidades de WhatsApp: invitaciones, búsqueda, miembros, administración y ajustes. | 50 | 10 | 21 |
-| `campaigns` | Campañas de grupos: crear, editar, pausar y borrar; envíos programados a grupos: programar, editar y cancelar; y estadísticas. | 35 | 28 | 2 |
-| `broadcasts` | Difusiones: ver, buscar contactos, costo, estadísticas, cancelar y carpetas. | 16 | 10 | 3 |
-| `automations` | Flujos: verlos, sus contactos, cancelar una ejecución, pausar a un contacto y carpetas. | 16 | 11 | 2 |
+| `campaigns` | Campañas de grupos, envíos programados y estadísticas. | 35 | 28 | 2 |
+| `broadcasts` | Difusiones: crear, editar, iniciar, pausar, reanudar, cancelar, costos y estadísticas. | 21 | 10 | 8 |
+| `automations` | Flujos: contactos, pausas, cancelaciones y carpetas. | 16 | 11 | 2 |
 | `forms` | Formularios de WhatsApp: ver, crear, publicar, números, versiones y respuestas. | 18 | 9 | 1 |
 | `boards` | Tableros: etapas y mover contactos entre ellas. | 16 | 5 | 2 |
 | `tickets` | Tickets: ver, crear, editar, asignar, cerrar y reabrir. | 7 | 2 | 0 |

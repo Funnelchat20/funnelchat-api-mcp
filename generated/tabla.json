@@ -4,10 +4,10 @@
   "spec": "spec/funnelchat.json",
   "spec_sha256": "4dd30488b332e183ca54ccc84a6554d00376367d8f833f4524955467e82f3419",
   "spec_version": "v0.7.0-69-g5f76875",
-  "operaciones": 306,
+  "operaciones": 348,
   "tools": 18,
-  "nombres_a_mano": 78,
-  "ejemplos_a_mano": 32
+  "nombres_a_mano": 120,
+  "ejemplos_a_mano": 34
  },
  "tools": [
   {
@@ -126,6 +126,17 @@
       "connection"
      ],
      "params": {
+      "idempotency_key": {
+       "in": "header",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Tu clave para reintentar sin crear otro número",
+       "api": "Idempotency-Key"
+      },
       "connection": {
        "in": "body",
        "type": "string",
@@ -1946,7 +1957,7 @@
   {
    "name": "connect_links",
    "title": "Links para conectar",
-   "description": "Links para conectar un número por QR, tuyo o de un cliente, o para reconectarlo.",
+   "description": "Links QR de conexión y reconexión de números.",
    "actions": {
     "list": {
      "summary": "Ver tus links de alta",
@@ -2036,6 +2047,17 @@
       "type"
      ],
      "params": {
+      "idempotency_key": {
+       "in": "header",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Tu clave para reintentar sin crear otro link",
+       "api": "Idempotency-Key"
+      },
       "type": {
        "in": "body",
        "type": "string",
@@ -2306,7 +2328,7 @@
   {
    "name": "messages",
    "title": "Mensajes",
-   "description": "Mandar mensajes y plantillas, ver un mensaje, marcarlo leído, reaccionar, reenviar y mandar formularios.",
+   "description": "Mensajes, plantillas, estados, listas de transmisión, catálogo y pedidos.",
    "actions": {
     "send": {
      "summary": "Mandar un mensaje",
@@ -2322,6 +2344,17 @@
       "device_id"
      ],
      "params": {
+      "idempotency_key": {
+       "in": "header",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Opcional, de 1 a 255 caracteres, una nueva por mensaje: la misma clave con el mismo cuerpo, durante 24 horas, devuelve la primera respuesta (con `Idempotent-Replayed: true`) sin registrar otro mensaje; con otro cuerpo responde `422` `idempotency_key_mismatch`",
+       "api": "Idempotency-Key"
+      },
       "device_id": {
        "in": "body",
        "type": "string",
@@ -2571,6 +2604,17 @@
        },
        "desc": "La plantilla que mandas",
        "api": "template"
+      },
+      "idempotency_key": {
+       "in": "header",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Opcional, de 1 a 255 caracteres, una nueva por mensaje: la misma clave con el mismo cuerpo, durante 24 horas, devuelve la primera respuesta (con `Idempotent-Replayed: true`) sin registrar otro mensaje; con otro cuerpo responde `422` `idempotency_key_mismatch`",
+       "api": "Idempotency-Key"
       },
       "phone": {
        "in": "body",
@@ -3072,6 +3116,17 @@
        "api": "contact",
        "copia": "contact_id"
       },
+      "idempotency_key": {
+       "in": "header",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Opcional, de 1 a 255 caracteres, una nueva por mensaje: la misma clave con el mismo cuerpo, durante 24 horas, devuelve la primera respuesta (con `Idempotent-Replayed: true`) sin registrar otro mensaje; con otro cuerpo responde `422` `idempotency_key_mismatch`",
+       "api": "Idempotency-Key"
+      },
       "phone": {
        "in": "body",
        "type": "string",
@@ -3360,6 +3415,269 @@
      "destructive_reason": "El mensaje le llega por WhatsApp al contacto en cuanto sale y no hay cómo retirarlo.",
      "sends": true
     },
+    "send_cta_buttons": {
+     "summary": "Mandar un botón para abrir un link",
+     "method": "POST",
+     "path": "/api/v1/contacts/{contact}/message/cta-buttons",
+     "grupo": "Atender una conversación",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "contact_id",
+      "device_id",
+      "text",
+      "buttons"
+     ],
+     "params": {
+      "contact_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del contacto",
+       "api": "contact"
+      },
+      "idempotency_key": {
+       "in": "header",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Opcional, de 1 a 255 caracteres, una nueva por mensaje: la misma clave con el mismo cuerpo, durante 24 horas, devuelve la primera respuesta (con `Idempotent-Replayed: true`) sin registrar otro mensaje; con otro cuerpo responde `422` `idempotency_key_mismatch`",
+       "api": "Idempotency-Key"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número de tu cuenta por el que sale (dev_…)"
+      },
+      "text": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Texto del mensaje"
+      },
+      "footer": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Pie opcional, sale tal cual"
+      },
+      "header": {
+       "in": "body",
+       "type": "{type*: string, text: string, file: string}",
+       "schema": {
+        "t": [
+         "object",
+         "null"
+        ],
+        "p": {
+         "type": {
+          "t": [
+           "string"
+          ],
+          "e": [
+           "text",
+           "image",
+           "video",
+           "document"
+          ]
+         },
+         "text": {
+          "t": [
+           "string"
+          ]
+         },
+         "file": {
+          "t": [
+           "string"
+          ]
+         }
+        },
+        "r": [
+         "type"
+        ]
+       },
+       "desc": "Encabezado opcional"
+      },
+      "buttons": {
+       "in": "body",
+       "type": "array<{type*: string, label*: string, url: string, phone: string}>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "minItems": 1,
+        "maxItems": 3,
+        "i": {
+         "t": [
+          "object"
+         ],
+         "p": {
+          "type": {
+           "t": [
+            "string"
+           ],
+           "e": [
+            "url",
+            "call"
+           ]
+          },
+          "label": {
+           "t": [
+            "string"
+           ]
+          },
+          "url": {
+           "t": [
+            "string"
+           ]
+          },
+          "phone": {
+           "t": [
+            "string"
+           ]
+          }
+         },
+         "r": [
+          "type",
+          "label"
+         ]
+        }
+       },
+       "desc": "Botones url o call, en orden"
+      },
+      "client_reference": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Tu referencia del envío: vuelve en la respuesta y en los webhooks"
+      }
+     },
+     "example": {
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "device_id": "dev_AAw80QSHUzB7Htsz5Hrdf7e",
+      "text": "Mirá las fechas disponibles",
+      "buttons": [
+       {
+        "type": "url",
+        "label": "Ver fechas",
+        "url": "https://ejemplo.com/fechas"
+       }
+      ],
+      "client_reference": "cta-001"
+     },
+     "example_from": "spec",
+     "destructive_reason": "El contacto recibirá el botón con el enlace.",
+     "sends": true
+    },
+    "send_video_note": {
+     "summary": "Mandar un video redondo",
+     "method": "POST",
+     "path": "/api/v1/contacts/{contact}/message/video-note",
+     "grupo": "Atender una conversación",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "contact_id",
+      "device_id",
+      "file"
+     ],
+     "params": {
+      "contact_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del contacto",
+       "api": "contact"
+      },
+      "idempotency_key": {
+       "in": "header",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Opcional, de 1 a 255 caracteres, una nueva por mensaje: la misma clave con el mismo cuerpo, durante 24 horas, devuelve la primera respuesta (con `Idempotent-Replayed: true`) sin registrar otro mensaje; con otro cuerpo responde `422` `idempotency_key_mismatch`",
+       "api": "Idempotency-Key"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR de tu cuenta por el que sale; uno de WhatsApp Cloud da 422 provider_unsupported (dev_…)"
+      },
+      "file": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Video .mp4 con MIME video/mp4 (verificado mediante HEAD o GET de rango mínimo para URLs externas): archivo…"
+      },
+      "client_reference": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Tu referencia del envío (1 a 64 caracteres ASCII); no evita duplicados: para reintentar sin duplicar, usa el…"
+      }
+     },
+     "example": {
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "device_id": "dev_AAw80QSHUzB7Htsz5Hrdf7e",
+      "file": "https://cdn.ejemplo.com/saludo.mp4",
+      "client_reference": "ptv-001"
+     },
+     "example_from": "spec",
+     "destructive_reason": "El contacto recibirá el video redondo.",
+     "sends": true
+    },
     "forward": {
      "summary": "Reenviar un mensaje",
      "method": "POST",
@@ -3602,6 +3920,139 @@
      },
      "example_from": "armado"
     },
+    "edit": {
+     "summary": "Editar el texto de un mensaje enviado",
+     "method": "PUT",
+     "path": "/api/v1/contacts/{contact}/messages/{message}",
+     "grupo": "Atender una conversación",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "contact_id",
+      "message_id",
+      "text"
+     ],
+     "params": {
+      "contact_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del contacto (ID público opaco; entero solo en modo legado)",
+       "api": "contact"
+      },
+      "message_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del mensaje que editas (ID público opaco; entero solo en modo legado)",
+       "api": "message"
+      },
+      "text": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       }
+      },
+      "client_reference": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Referencia del cliente, no evita duplicados"
+      }
+     },
+     "example": {
+      "contact_id": "ctc_A3kTMd9qX0bVwYJ2pLr8NzQ",
+      "message_id": "msg_A3kTMd9qX0bVwYJ2pLr8NzQ",
+      "text": "Tu pedido sale mañana entre 9 y 12 h.",
+      "client_reference": "pedido-8841-edit"
+     },
+     "example_from": "spec",
+     "destructive_reason": "El destinatario verá el cambio del mensaje."
+    },
+    "delete": {
+     "summary": "Borrar un mensaje enviado",
+     "method": "DELETE",
+     "path": "/api/v1/contacts/{contact}/messages/{message}",
+     "grupo": "Atender una conversación",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": null,
+     "required": [
+      "contact_id",
+      "message_id",
+      "scope"
+     ],
+     "params": {
+      "contact_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del contacto",
+       "api": "contact"
+      },
+      "message_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del mensaje que mandó tu número, de esta conversación",
+       "api": "message"
+      },
+      "scope": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "everyone",
+         "me"
+        ]
+       },
+       "enum": [
+        "everyone",
+        "me"
+       ],
+       "desc": "everyone: borrar para todos. me: borrar solo en el número (y en Funnelchat)"
+      }
+     },
+     "example": {
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "message_id": "msg_As2pkZIkjmvC3nnoiFlYfDo",
+      "scope": "everyone"
+     },
+     "example_from": "armado",
+     "destructive_reason": "Con scope=everyone el mensaje desaparece para todos, como «Eliminar para todos» de WhatsApp; con scope=me, solo en el número."
+    },
     "typing": {
      "summary": "Mostrar «escribiendo…»",
      "method": "POST",
@@ -3734,13 +4185,2285 @@
      "example_from": "spec",
      "destructive_reason": "El formulario le llega por WhatsApp al contacto en cuanto sale y no hay cómo retirarlo.",
      "sends": true
+    },
+    "send_location": {
+     "summary": "Mandar una ubicación",
+     "method": "POST",
+     "path": "/api/v1/contacts/{contact}/message/location",
+     "grupo": "Atender una conversación",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "contact_id",
+      "device_id",
+      "latitude",
+      "longitude"
+     ],
+     "params": {
+      "contact_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del contacto",
+       "api": "contact"
+      },
+      "idempotency_key": {
+       "in": "header",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Opcional, de 1 a 255 caracteres, una nueva por mensaje: la misma clave con el mismo cuerpo, durante 24 horas, devuelve la primera respuesta (con `Idempotent-Replayed: true`) sin registrar otro mensaje; con otro cuerpo responde `422` `idempotency_key_mismatch`",
+       "api": "Idempotency-Key"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número de tu cuenta por el que sale (dev_…)"
+      },
+      "latitude": {
+       "in": "body",
+       "type": "number",
+       "schema": {
+        "t": [
+         "number"
+        ]
+       },
+       "max": 90,
+       "desc": "Latitud en grados decimales, de -90 a 90"
+      },
+      "longitude": {
+       "in": "body",
+       "type": "number",
+       "schema": {
+        "t": [
+         "number"
+        ]
+       },
+       "max": 180,
+       "desc": "Longitud en grados decimales, de -180 a 180"
+      },
+      "name": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Nombre del lugar (opcional)"
+      },
+      "address": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Dirección del lugar (opcional)"
+      },
+      "client_reference": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Tu referencia del envío (1 a 64 caracteres ASCII); no evita duplicados: para reintentar sin duplicar, usa el…"
+      }
+     },
+     "example": {
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "device_id": "dev_AAw80QSHUzB7Htsz5Hrdf7e",
+      "latitude": 4.711,
+      "longitude": -74.0721,
+      "name": "Oficina Bogotá",
+      "address": "Calle 100 # 10-20",
+      "client_reference": "ubicacion-001"
+     },
+     "example_from": "spec",
+     "destructive_reason": "El contacto recibirá las coordenadas de la ubicación.",
+     "sends": true
+    },
+    "send_carousel": {
+     "summary": "Mandar un carrusel de tarjetas",
+     "method": "POST",
+     "path": "/api/v1/contacts/{contact}/message/carousel",
+     "grupo": "Atender una conversación",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "contact_id",
+      "device_id",
+      "text",
+      "cards"
+     ],
+     "params": {
+      "contact_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del contacto",
+       "api": "contact"
+      },
+      "idempotency_key": {
+       "in": "header",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Opcional, de 1 a 255 caracteres, una nueva por mensaje: la misma clave con el mismo cuerpo, durante 24 horas, devuelve la primera respuesta (con `Idempotent-Replayed: true`) sin registrar otro mensaje; con otro cuerpo responde `422` `idempotency_key_mismatch`",
+       "api": "Idempotency-Key"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número de tu cuenta por el que sale (dev_…)"
+      },
+      "text": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Texto principal, arriba de las tarjetas"
+      },
+      "cards": {
+       "in": "body",
+       "type": "array<{file*: string, file_type*: string, text: string, buttons*: array<{type*: string, label*: string, url: string, id: string}>}>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "minItems": 2,
+        "maxItems": 10,
+        "i": {
+         "t": [
+          "object"
+         ],
+         "p": {
+          "file": {
+           "t": [
+            "string"
+           ]
+          },
+          "file_type": {
+           "t": [
+            "string"
+           ],
+           "e": [
+            "image",
+            "video"
+           ]
+          },
+          "text": {
+           "t": [
+            "string",
+            "null"
+           ]
+          },
+          "buttons": {
+           "t": [
+            "array"
+           ],
+           "minItems": 1,
+           "maxItems": 2,
+           "i": {
+            "t": [
+             "object"
+            ],
+            "p": {
+             "type": {
+              "t": [
+               "string"
+              ],
+              "e": [
+               "url",
+               "reply"
+              ]
+             },
+             "label": {
+              "t": [
+               "string"
+              ]
+             },
+             "url": {
+              "t": [
+               "string",
+               "null"
+              ]
+             },
+             "id": {
+              "t": [
+               "string",
+               "null"
+              ]
+             }
+            },
+            "r": [
+             "type",
+             "label"
+            ]
+           }
+          }
+         },
+         "r": [
+          "file",
+          "file_type",
+          "buttons"
+         ]
+        }
+       },
+       "desc": "De 2 a 10 tarjetas, todas con el mismo tipo de archivo y de botones"
+      },
+      "client_reference": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Tu referencia del envío (1 a 64 caracteres ASCII); no evita duplicados: para reintentar sin duplicar, usa el…"
+      }
+     },
+     "example": {
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "device_id": "dev_AAw80QSHUzB7Htsz5Hrdf7e",
+      "text": "Nuestros planes",
+      "cards": [
+       {
+        "file": "https://cdn.ejemplo.com/plan-a.jpg",
+        "file_type": "image",
+        "text": "Plan A",
+        "buttons": [
+         {
+          "type": "url",
+          "label": "Ver plan",
+          "url": "https://ejemplo.com/a"
+         }
+        ]
+       },
+       {
+        "file": "https://cdn.ejemplo.com/plan-b.jpg",
+        "file_type": "image",
+        "text": "Plan B",
+        "buttons": [
+         {
+          "type": "url",
+          "label": "Ver plan",
+          "url": "https://ejemplo.com/b"
+         }
+        ]
+       }
+      ],
+      "client_reference": "carrusel-001"
+     },
+     "example_from": "spec",
+     "destructive_reason": "El contacto recibirá todas las tarjetas del carrusel.",
+     "sends": true
+    },
+    "send_otp": {
+     "summary": "Mandar un botón para copiar un código",
+     "method": "POST",
+     "path": "/api/v1/contacts/{contact}/message/otp",
+     "grupo": "Atender una conversación",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "contact_id",
+      "device_id",
+      "code",
+      "text"
+     ],
+     "params": {
+      "contact_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del contacto",
+       "api": "contact"
+      },
+      "idempotency_key": {
+       "in": "header",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Opcional, de 1 a 255 caracteres, una nueva por mensaje: la misma clave con el mismo cuerpo, durante 24 horas, devuelve la primera respuesta (con `Idempotent-Replayed: true`) sin registrar otro mensaje; con otro cuerpo responde `422` `idempotency_key_mismatch`",
+       "api": "Idempotency-Key"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número de tu cuenta por el que sale (dev_…)"
+      },
+      "code": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Código que copia el botón: de 1 a 15 letras o números"
+      },
+      "text": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Texto del mensaje"
+      },
+      "button_label": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Texto del botón (opcional; si no, el de WhatsApp)"
+      },
+      "client_reference": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Tu referencia del envío (1 a 64 caracteres ASCII); no evita duplicados: para reintentar sin duplicar, usa el…"
+      }
+     },
+     "example": {
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "device_id": "dev_AAw80QSHUzB7Htsz5Hrdf7e",
+      "code": "483920",
+      "text": "Tu código de acceso",
+      "button_label": "Copiar código",
+      "client_reference": "otp-001"
+     },
+     "example_from": "spec",
+     "destructive_reason": "El contacto recibirá el código para copiar.",
+     "sends": true
+    },
+    "send_pix": {
+     "summary": "Mandar un botón para copiar una clave PIX",
+     "method": "POST",
+     "path": "/api/v1/contacts/{contact}/message/pix",
+     "grupo": "Atender una conversación",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "contact_id",
+      "device_id",
+      "pix_key",
+      "key_type"
+     ],
+     "params": {
+      "contact_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del contacto",
+       "api": "contact"
+      },
+      "idempotency_key": {
+       "in": "header",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Opcional, de 1 a 255 caracteres, una nueva por mensaje: la misma clave con el mismo cuerpo, durante 24 horas, devuelve la primera respuesta (con `Idempotent-Replayed: true`) sin registrar otro mensaje; con otro cuerpo responde `422` `idempotency_key_mismatch`",
+       "api": "Idempotency-Key"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número de tu cuenta por el que sale (dev_…)"
+      },
+      "pix_key": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Tu clave PIX"
+      },
+      "key_type": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "CPF",
+         "CNPJ",
+         "PHONE",
+         "EMAIL",
+         "EVP"
+        ]
+       },
+       "enum": [
+        "CPF",
+        "CNPJ",
+        "PHONE",
+        "EMAIL",
+        "EVP"
+       ],
+       "desc": "Tipo de la clave"
+      },
+      "merchant_name": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Nombre de tu comercio, el título del botón (opcional)"
+      },
+      "client_reference": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Tu referencia del envío (1 a 64 caracteres ASCII); no evita duplicados: para reintentar sin duplicar, usa el…"
+      }
+     },
+     "example": {
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "device_id": "dev_AAw80QSHUzB7Htsz5Hrdf7e",
+      "pix_key": "clave@ejemplo.com",
+      "key_type": "EMAIL",
+      "merchant_name": "Mi Tienda",
+      "client_reference": "pix-001"
+     },
+     "example_from": "spec",
+     "destructive_reason": "El contacto recibirá la clave PIX para copiar.",
+     "sends": true
+    },
+    "pin": {
+     "summary": "Fijar un mensaje",
+     "method": "PUT",
+     "path": "/api/v1/contacts/{contact}/messages/{message}/pin",
+     "grupo": "Atender una conversación",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "contact_id",
+      "message_id",
+      "duration_days"
+     ],
+     "params": {
+      "contact_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del contacto (ctc_… con clave de API)",
+       "api": "contact"
+      },
+      "message_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del mensaje a fijar o desfijar (msg_… con clave de API)",
+       "api": "message"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Id opcional del número QR (dev_…)"
+      },
+      "duration_days": {
+       "in": "body",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ],
+        "e": [
+         1,
+         7,
+         30
+        ]
+       },
+       "enum": [
+        1,
+        7,
+        30
+       ],
+       "desc": "Duración del fijado en días: 1 (24 horas), 7 (7 días) o 30 (30 días)"
+      }
+     },
+     "example": {
+      "contact_id": "ctc_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "message_id": "msg_ACoopKJLmEMfvClpO6sgWtb",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "duration_days": 7
+     },
+     "example_from": "spec"
+    },
+    "unpin": {
+     "summary": "Desfijar un mensaje",
+     "method": "DELETE",
+     "path": "/api/v1/contacts/{contact}/messages/{message}/pin",
+     "grupo": "Atender una conversación",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "contact_id",
+      "message_id"
+     ],
+     "params": {
+      "contact_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del contacto (ctc_… con clave de API)",
+       "api": "contact"
+      },
+      "message_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del mensaje a fijar o desfijar (msg_… con clave de API)",
+       "api": "message"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Id opcional del número QR (dev_…)"
+      }
+     },
+     "example": {
+      "contact_id": "ctc_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "message_id": "msg_ACoopKJLmEMfvClpO6sgWtb",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "spec"
+    },
+    "list_products": {
+     "summary": "Ver los productos del catálogo",
+     "method": "GET",
+     "path": "/api/v1/devices/{device}/catalog/products",
+     "grupo": "Catálogo y pedidos",
+     "permission": "conversations:read",
+     "purpose": null,
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número QR de tu cuenta (dev_… con ids públicos)",
+       "api": "device"
+      },
+      "cursor": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "El next_cursor de la página anterior"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "armado"
+    },
+    "create_product": {
+     "summary": "Crear un producto en el catálogo",
+     "method": "POST",
+     "path": "/api/v1/devices/{device}/catalog/products",
+     "grupo": "Catálogo y pedidos",
+     "permission": "conversations:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "device_id",
+      "name",
+      "description",
+      "price",
+      "currency",
+      "images"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número QR de tu cuenta (dev_… con ids públicos)",
+       "api": "device"
+      },
+      "name": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Nombre del producto"
+      },
+      "description": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Descripción (WhatsApp la pide)"
+      },
+      "price": {
+       "in": "body",
+       "type": "number",
+       "schema": {
+        "t": [
+         "number"
+        ]
+       },
+       "desc": "Precio, como lo pide WhatsApp: un número que puede llevar decimales"
+      },
+      "sale_price": {
+       "in": "body",
+       "type": "number",
+       "schema": {
+        "t": [
+         "number",
+         "null"
+        ]
+       },
+       "desc": "Precio de oferta"
+      },
+      "currency": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Moneda ISO 4217 (COP, BRL, USD…)"
+      },
+      "images": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "minItems": 1,
+        "maxItems": 10,
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "URLs públicas de las imágenes"
+      },
+      "retailer_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Tu código del producto (SKU)"
+      },
+      "url": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Página del producto"
+      },
+      "is_hidden": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "Ocultarlo en el catálogo"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "name": "Zapatillas Runner",
+      "description": "Livianas, para correr",
+      "price": 189900,
+      "currency": "COP",
+      "images": [
+       "https://cdn.ejemplo.com/runner.jpg"
+      ],
+      "url": "https://ejemplo.com/runner",
+      "retailer_id": "SKU-RUNNER-01",
+      "is_hidden": false
+     },
+     "example_from": "spec"
+    },
+    "get_product": {
+     "summary": "Ver un producto del catálogo",
+     "method": "GET",
+     "path": "/api/v1/devices/{device}/catalog/products/{product}",
+     "grupo": "Catálogo y pedidos",
+     "permission": "conversations:read",
+     "purpose": null,
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id",
+      "product_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número QR de tu cuenta (dev_… con ids públicos)",
+       "api": "device"
+      },
+      "product_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del producto en WhatsApp (el id de GET /devices/{device}/catalog/products), tal cual",
+       "api": "product"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "product_id": "987654321"
+     },
+     "example_from": "armado"
+    },
+    "delete_product": {
+     "summary": "Borrar un producto del catálogo",
+     "method": "DELETE",
+     "path": "/api/v1/devices/{device}/catalog/products/{product}",
+     "grupo": "Catálogo y pedidos",
+     "permission": "conversations:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": null,
+     "required": [
+      "device_id",
+      "product_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número QR de tu cuenta (dev_… con ids públicos)",
+       "api": "device"
+      },
+      "product_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del producto en WhatsApp (el id de GET /devices/{device}/catalog/products), tal cual",
+       "api": "product"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "product_id": "987654321"
+     },
+     "example_from": "armado",
+     "destructive_reason": "El producto se borra del catálogo de WhatsApp Business del número y sale de sus colecciones. Para volver a ofrecerlo, créalo de nuevo."
+    },
+    "list_number_products": {
+     "summary": "Ver el catálogo de otro número",
+     "method": "GET",
+     "path": "/api/v1/devices/{device}/catalog/numbers/{phone}/products",
+     "grupo": "Catálogo y pedidos",
+     "permission": "conversations:read",
+     "purpose": null,
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id",
+      "phone_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número QR de tu cuenta (dev_… con ids públicos)",
+       "api": "device"
+      },
+      "phone_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Teléfono del otro número: código de país y número, solo dígitos, sin + (5491155550001)",
+       "api": "phone"
+      },
+      "cursor": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "El next_cursor de la página anterior"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "phone_id": "5491122334455"
+     },
+     "example_from": "armado"
+    },
+    "list_collections": {
+     "summary": "Ver las colecciones del catálogo",
+     "method": "GET",
+     "path": "/api/v1/devices/{device}/catalog/collections",
+     "grupo": "Catálogo y pedidos",
+     "permission": "conversations:read",
+     "purpose": null,
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número QR de tu cuenta (dev_… con ids públicos)",
+       "api": "device"
+      },
+      "cursor": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "El next_cursor de la página anterior"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "armado"
+    },
+    "create_collection": {
+     "summary": "Crear una colección",
+     "method": "POST",
+     "path": "/api/v1/devices/{device}/catalog/collections",
+     "grupo": "Catálogo y pedidos",
+     "permission": "conversations:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "device_id",
+      "name"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número QR de tu cuenta (dev_… con ids públicos)",
+       "api": "device"
+      },
+      "name": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       }
+      },
+      "product_ids": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "minItems": 1,
+        "maxItems": 100,
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Ids de producto de WhatsApp"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "name": "Running",
+      "product_ids": [
+       "6643149779134830"
+      ]
+     },
+     "example_from": "spec",
+     "destructive_reason": "La colección puede incluir varios productos del catálogo.",
+     "bulk": true
+    },
+    "update_collection": {
+     "summary": "Renombrar una colección",
+     "method": "PUT",
+     "path": "/api/v1/devices/{device}/catalog/collections/{collection}",
+     "grupo": "Catálogo y pedidos",
+     "permission": "conversations:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "device_id",
+      "collection_id",
+      "name"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número QR de tu cuenta (dev_… con ids públicos)",
+       "api": "device"
+      },
+      "collection_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la colección en WhatsApp (el id de GET /devices/{device}/catalog/collections), tal cual",
+       "api": "collection"
+      },
+      "name": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       }
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "collection_id": "123456789",
+      "name": "Trail"
+     },
+     "example_from": "spec"
+    },
+    "delete_collection": {
+     "summary": "Borrar una colección",
+     "method": "DELETE",
+     "path": "/api/v1/devices/{device}/catalog/collections/{collection}",
+     "grupo": "Catálogo y pedidos",
+     "permission": "conversations:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": null,
+     "required": [
+      "device_id",
+      "collection_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número QR de tu cuenta (dev_… con ids públicos)",
+       "api": "device"
+      },
+      "collection_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la colección en WhatsApp (el id de GET /devices/{device}/catalog/collections), tal cual",
+       "api": "collection"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "collection_id": "123456789"
+     },
+     "example_from": "armado",
+     "destructive_reason": "La colección se borra. Sus productos siguen en el catálogo."
+    },
+    "list_collection_products": {
+     "summary": "Ver los productos de una colección",
+     "method": "GET",
+     "path": "/api/v1/devices/{device}/catalog/collections/{collection}/products",
+     "grupo": "Catálogo y pedidos",
+     "permission": "conversations:read",
+     "purpose": null,
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id",
+      "collection_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número QR de tu cuenta (dev_… con ids públicos)",
+       "api": "device"
+      },
+      "collection_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la colección en WhatsApp (el id de GET /devices/{device}/catalog/collections), tal cual",
+       "api": "collection"
+      },
+      "cursor": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "El next_cursor de la página anterior"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "collection_id": "123456789"
+     },
+     "example_from": "armado"
+    },
+    "add_collection_products": {
+     "summary": "Sumar productos a una colección",
+     "method": "POST",
+     "path": "/api/v1/devices/{device}/catalog/collections/{collection}/products",
+     "grupo": "Catálogo y pedidos",
+     "permission": "conversations:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "device_id",
+      "collection_id",
+      "product_ids"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número QR de tu cuenta (dev_… con ids públicos)",
+       "api": "device"
+      },
+      "collection_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la colección en WhatsApp (el id de GET /devices/{device}/catalog/collections), tal cual",
+       "api": "collection"
+      },
+      "product_ids": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "minItems": 1,
+        "maxItems": 100,
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Ids de producto de WhatsApp"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "collection_id": "123456789",
+      "product_ids": [
+       "6643149779134830"
+      ]
+     },
+     "example_from": "spec",
+     "destructive_reason": "Se modifica la colección del catálogo en WhatsApp.",
+     "bulk": true
+    },
+    "remove_collection_product": {
+     "summary": "Sacar un producto de una colección",
+     "method": "DELETE",
+     "path": "/api/v1/devices/{device}/catalog/collections/{collection}/products/{product}",
+     "grupo": "Catálogo y pedidos",
+     "permission": "conversations:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id",
+      "collection_id",
+      "product_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número QR de tu cuenta (dev_… con ids públicos)",
+       "api": "device"
+      },
+      "collection_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la colección en WhatsApp (el id de GET /devices/{device}/catalog/collections), tal cual",
+       "api": "collection"
+      },
+      "product_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del producto en WhatsApp (el id de GET /devices/{device}/catalog/products), tal cual",
+       "api": "product"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "collection_id": "123456789",
+      "product_id": "987654321"
+     },
+     "example_from": "armado"
+    },
+    "update_catalog_config": {
+     "summary": "Prender o apagar el carrito del catálogo",
+     "method": "PUT",
+     "path": "/api/v1/devices/{device}/catalog/config",
+     "grupo": "Catálogo y pedidos",
+     "permission": "conversations:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "device_id",
+      "cart_enabled"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número QR de tu cuenta (dev_… con ids públicos)",
+       "api": "device"
+      },
+      "cart_enabled": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "true prende el carrito, false lo apaga"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "cart_enabled": true
+     },
+     "example_from": "spec"
+    },
+    "send_product": {
+     "summary": "Mandar un producto",
+     "method": "POST",
+     "path": "/api/v1/contacts/{contact}/message/product",
+     "grupo": "Catálogo y pedidos",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "contact_id",
+      "device_id",
+      "product_id"
+     ],
+     "params": {
+      "contact_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del contacto",
+       "api": "contact"
+      },
+      "idempotency_key": {
+       "in": "header",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Opcional, de 1 a 255 caracteres, una nueva por mensaje: la misma clave con el mismo cuerpo, durante 24 horas, devuelve la primera respuesta (con `Idempotent-Replayed: true`) sin registrar otro mensaje; con otro cuerpo responde `422` `idempotency_key_mismatch`",
+       "api": "Idempotency-Key"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número de tu cuenta por el que sale (dev_…)"
+      },
+      "product_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del producto en WhatsApp (el de GET /devices/{device}/catalog/products)"
+      },
+      "client_reference": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Tu referencia del envío (1 a 64 caracteres ASCII); no evita duplicados: para reintentar sin duplicar, usa el…"
+      }
+     },
+     "example": {
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "device_id": "dev_AAw80QSHUzB7Htsz5Hrdf7e",
+      "product_id": "23940797548900636",
+      "client_reference": "prd-001"
+     },
+     "example_from": "spec",
+     "destructive_reason": "El contacto recibirá la ficha del producto.",
+     "sends": true
+    },
+    "send_catalog": {
+     "summary": "Mandar el catálogo",
+     "method": "POST",
+     "path": "/api/v1/contacts/{contact}/message/catalog",
+     "grupo": "Catálogo y pedidos",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "contact_id",
+      "device_id"
+     ],
+     "params": {
+      "contact_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del contacto",
+       "api": "contact"
+      },
+      "idempotency_key": {
+       "in": "header",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Opcional, de 1 a 255 caracteres, una nueva por mensaje: la misma clave con el mismo cuerpo, durante 24 horas, devuelve la primera respuesta (con `Idempotent-Replayed: true`) sin registrar otro mensaje; con otro cuerpo responde `422` `idempotency_key_mismatch`",
+       "api": "Idempotency-Key"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número de tu cuenta por el que sale (dev_…)"
+      },
+      "text": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Texto del mensaje (opcional)"
+      },
+      "title": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Título de la tarjeta del catálogo (opcional)"
+      },
+      "description": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Descripción del catálogo (opcional)"
+      },
+      "client_reference": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Tu referencia del envío (1 a 64 caracteres ASCII); no evita duplicados: para reintentar sin duplicar, usa el…"
+      }
+     },
+     "example": {
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "device_id": "dev_AAw80QSHUzB7Htsz5Hrdf7e",
+      "text": "Mira lo nuevo de la temporada",
+      "title": "Temporada",
+      "client_reference": "cat-001"
+     },
+     "example_from": "spec",
+     "destructive_reason": "El contacto recibirá el catálogo.",
+     "sends": true
+    },
+    "send_order": {
+     "summary": "Mandar un pedido",
+     "method": "POST",
+     "path": "/api/v1/contacts/{contact}/message/order",
+     "grupo": "Catálogo y pedidos",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "contact_id",
+      "device_id",
+      "currency",
+      "items"
+     ],
+     "params": {
+      "contact_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del contacto",
+       "api": "contact"
+      },
+      "idempotency_key": {
+       "in": "header",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Opcional, de 1 a 255 caracteres, una nueva por mensaje: la misma clave con el mismo cuerpo, durante 24 horas, devuelve la primera respuesta (con `Idempotent-Replayed: true`) sin registrar otro mensaje; con otro cuerpo responde `422` `idempotency_key_mismatch`",
+       "api": "Idempotency-Key"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número de tu cuenta por el que sale (dev_…)"
+      },
+      "currency": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Moneda ISO 4217 del pedido"
+      },
+      "items": {
+       "in": "body",
+       "type": "array<{product_id: string, name*: string, quantity*: integer, price*: number}>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "minItems": 1,
+        "maxItems": 50,
+        "i": {
+         "t": [
+          "object"
+         ],
+         "p": {
+          "product_id": {
+           "t": [
+            "string",
+            "null"
+           ]
+          },
+          "name": {
+           "t": [
+            "string"
+           ]
+          },
+          "quantity": {
+           "t": [
+            "integer"
+           ]
+          },
+          "price": {
+           "t": [
+            "number"
+           ]
+          }
+         },
+         "r": [
+          "name",
+          "quantity",
+          "price"
+         ]
+        }
+       },
+       "desc": "Ítems del pedido, de 1 a 50"
+      },
+      "discount": {
+       "in": "body",
+       "type": "number",
+       "schema": {
+        "t": [
+         "number",
+         "null"
+        ]
+       },
+       "max": 1000000000,
+       "desc": "Descuento total (opcional)"
+      },
+      "tax": {
+       "in": "body",
+       "type": "number",
+       "schema": {
+        "t": [
+         "number",
+         "null"
+        ]
+       },
+       "max": 1000000000,
+       "desc": "Impuestos (opcional)"
+      },
+      "shipping": {
+       "in": "body",
+       "type": "number",
+       "schema": {
+        "t": [
+         "number",
+         "null"
+        ]
+       },
+       "max": 1000000000,
+       "desc": "Envío (opcional)"
+      },
+      "payment": {
+       "in": "body",
+       "type": "{pix: {key*: string, key_type*: string, merchant_name: string}, card: boolean}",
+       "schema": {
+        "t": [
+         "object",
+         "null"
+        ],
+        "p": {
+         "pix": {
+          "t": [
+           "object",
+           "null"
+          ],
+          "p": {
+           "key": {
+            "t": [
+             "string"
+            ]
+           },
+           "key_type": {
+            "t": [
+             "string"
+            ],
+            "e": [
+             "CPF",
+             "CNPJ",
+             "PHONE",
+             "EMAIL",
+             "EVP"
+            ]
+           },
+           "merchant_name": {
+            "t": [
+             "string",
+             "null"
+            ]
+           }
+          },
+          "r": [
+           "key",
+           "key_type"
+          ]
+         },
+         "card": {
+          "t": [
+           "boolean"
+          ]
+         }
+        }
+       },
+       "desc": "Cobro dentro de WhatsApp (opcional): solo desde un número de Brasil"
+      },
+      "client_reference": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Tu referencia del envío (1 a 64 caracteres ASCII); no evita duplicados: para reintentar sin duplicar, usa el…"
+      }
+     },
+     "example": {
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "device_id": "dev_AAw80QSHUzB7Htsz5Hrdf7e",
+      "currency": "BRL",
+      "items": [
+       {
+        "product_id": "23940797548900636",
+        "name": "Zapatillas Runner",
+        "quantity": 1,
+        "price": 189.9
+       },
+       {
+        "name": "Envoltorio para regalo",
+        "quantity": 1,
+        "price": 5
+       }
+      ],
+      "shipping": 15,
+      "payment": {
+       "pix": {
+        "key": "clave@ejemplo.com",
+        "key_type": "EMAIL",
+        "merchant_name": "Mi Tienda"
+       }
+      },
+      "client_reference": "ped-001"
+     },
+     "example_from": "spec",
+     "destructive_reason": "El contacto recibirá el pedido. Los cambios de estado y pago siguen en validación y no están disponibles.",
+     "sends": true
+    },
+    "publish_status": {
+     "summary": "Publicar un estado de WhatsApp",
+     "method": "POST",
+     "path": "/api/v1/devices/{device}/whatsapp-status",
+     "grupo": "Estados y listas de transmisión",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "device_id",
+      "type"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de uno de tus números (dev_… con clave de API; GET /devices)",
+       "api": "device"
+      },
+      "type": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "text",
+         "image",
+         "video"
+        ]
+       },
+       "enum": [
+        "text",
+        "image",
+        "video"
+       ]
+      },
+      "text": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Texto del estado"
+      },
+      "file": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "URL http o https de la imagen o el video"
+      },
+      "caption": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Texto opcional de una imagen o un video"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "type": "text",
+      "text": "Hoy 2x1 en todo"
+     },
+     "example_from": "spec",
+     "destructive_reason": "El estado quedará visible para la audiencia del número.",
+     "sends": true
+    },
+    "reply_status": {
+     "summary": "Responder un estado de WhatsApp",
+     "method": "POST",
+     "path": "/api/v1/devices/{device}/whatsapp-status/{status}/reply",
+     "grupo": "Estados y listas de transmisión",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "device_id",
+      "status_id",
+      "phone",
+      "type"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de uno de tus números (dev_… con clave de API; GET /devices)",
+       "api": "device"
+      },
+      "status_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de WhatsApp del estado que publicó el contacto (el id del mensaje del estado, tal como lo da WhatsApp)",
+       "api": "status"
+      },
+      "phone": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Teléfono del contacto que publicó el estado: código de país y número, solo dígitos, sin +"
+      },
+      "type": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "text",
+         "gif",
+         "sticker"
+        ]
+       },
+       "enum": [
+        "text",
+        "gif",
+        "sticker"
+       ]
+      },
+      "text": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Obligatorio con type = text"
+      },
+      "file": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "URL http o https: un MP4 para gif o la imagen para sticker"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "status_id": "1F606398F2ECAA4846269F659B6003A9",
+      "phone": "5491155550001",
+      "type": "text",
+      "text": "Gracias por compartirlo"
+     },
+     "example_from": "spec",
+     "destructive_reason": "El autor del estado recibirá la respuesta.",
+     "sends": true
+    },
+    "list_transmission_lists": {
+     "summary": "Ver las listas de transmisión de un número",
+     "method": "GET",
+     "path": "/api/v1/devices/{device}/transmission-lists",
+     "grupo": "Estados y listas de transmisión",
+     "permission": "conversations:read",
+     "purpose": null,
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de uno de tus números (dev_… con clave de API; GET /devices)",
+       "api": "device"
+      },
+      "page": {
+       "in": "query",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ]
+       },
+       "desc": "Número de página"
+      },
+      "per_page": {
+       "in": "query",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ]
+       },
+       "max": 100,
+       "desc": "Listas por página (1 a 100)",
+       "api": "perPage"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "armado"
+    },
+    "create_transmission_list": {
+     "summary": "Crear una lista de transmisión",
+     "method": "POST",
+     "path": "/api/v1/devices/{device}/transmission-lists",
+     "grupo": "Estados y listas de transmisión",
+     "permission": "conversations:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "device_id",
+      "name",
+      "phones"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de uno de tus números (dev_… con clave de API; GET /devices)",
+       "api": "device"
+      },
+      "name": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Nombre de la lista"
+      },
+      "phones": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "minItems": 1,
+        "maxItems": 256,
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Teléfonos: código de país y número, solo dígitos, sin +"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "name": "Clientes VIP",
+      "phones": [
+       "5491155550001",
+       "5491155550002"
+      ]
+     },
+     "example_from": "spec",
+     "destructive_reason": "Se modifica la lista de destinatarios de WhatsApp.",
+     "bulk": true
+    },
+    "update_transmission_list": {
+     "summary": "Cambiar una lista de transmisión",
+     "method": "PUT",
+     "path": "/api/v1/devices/{device}/transmission-lists/{list}",
+     "grupo": "Estados y listas de transmisión",
+     "permission": "conversations:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "device_id",
+      "list_id",
+      "phones"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de uno de tus números (dev_… con clave de API; GET /devices)",
+       "api": "device"
+      },
+      "list_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de WhatsApp de la lista de transmisión (…@broadcast, el id que devuelve GET…",
+       "api": "list"
+      },
+      "name": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Nombre de la lista"
+      },
+      "phones": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "minItems": 1,
+        "maxItems": 256,
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Teléfonos: código de país y número, solo dígitos, sin +"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "list_id": "1779474934@broadcast",
+      "name": "VIP 2027",
+      "phones": [
+       "5491155550001"
+      ]
+     },
+     "example_from": "spec",
+     "destructive_reason": "Se modifica la lista de destinatarios de WhatsApp.",
+     "bulk": true
+    },
+    "delete_transmission_list": {
+     "summary": "Borrar una lista de transmisión",
+     "method": "DELETE",
+     "path": "/api/v1/devices/{device}/transmission-lists/{list}",
+     "grupo": "Estados y listas de transmisión",
+     "permission": "conversations:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": null,
+     "required": [
+      "device_id",
+      "list_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de uno de tus números (dev_… con clave de API; GET /devices)",
+       "api": "device"
+      },
+      "list_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de WhatsApp de la lista de transmisión (…@broadcast, el id que devuelve GET…",
+       "api": "list"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "list_id": "1779474934@broadcast"
+     },
+     "example_from": "armado",
+     "destructive_reason": "La lista de transmisión se borra del número. Para usarla otra vez, créala de nuevo con sus contactos."
     }
    }
   },
   {
    "name": "conversations",
    "title": "Conversaciones",
-   "description": "Conversaciones: mensajes con un contacto, listar, contar, marcar leídas y respuestas rápidas.",
+   "description": "Chats: mensajes, conteo, lectura y respuestas rápidas.",
    "actions": {
     "list": {
      "summary": "Ver tus conversaciones",
@@ -5075,7 +7798,7 @@
   {
    "name": "contacts",
    "title": "Contactos",
-   "description": "Contactos: ver, crear, editar y borrar, su ventana de 24 h, sus notas y su puntaje.",
+   "description": "Contactos: gestión, ventana de 24 h, notas, puntaje, bloqueos, denuncias, foto y borrado de chat.",
    "actions": {
     "list": {
      "summary": "Ver tus contactos",
@@ -6617,6 +9340,265 @@
      "example_from": "diseno",
      "destructive_reason": "Los contactos se borran para siempre. Con all: true y sin filtros se borran todos los de la cuenta."
     },
+    "refresh_image": {
+     "summary": "Refrescar la foto de un contacto",
+     "method": "POST",
+     "path": "/api/v1/contacts/{contact}/refresh-image",
+     "grupo": "Contactos",
+     "permission": "conversations:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "contact_id",
+      "device_id"
+     ],
+     "params": {
+      "contact_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del contacto (GET /contacts)",
+       "api": "contact"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR de tu cuenta con el que se consulta WhatsApp (GET /devices) (dev_…)"
+      }
+     },
+     "example": {
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "device_id": "dev_ARHR2QPNYCuOSfZO7u4tWba"
+     },
+     "example_from": "spec"
+    },
+    "delete_chat": {
+     "summary": "Borrar el chat de un contacto en el número",
+     "method": "DELETE",
+     "path": "/api/v1/contacts/{contact}/chat",
+     "grupo": "Contactos",
+     "permission": "conversations:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": null,
+     "required": [
+      "contact_id",
+      "device_id"
+     ],
+     "params": {
+      "contact_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del contacto (GET /contacts)",
+       "api": "contact"
+      },
+      "device_id": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número QR en cuyo WhatsApp se borra el chat (GET /devices)"
+      }
+     },
+     "example": {
+      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "armado",
+     "destructive_reason": "El chat se borra en el WhatsApp del número QR, como «Eliminar chat» en el celular. El contacto y su historial en Funnelchat no cambian."
+    },
+    "block": {
+     "summary": "Bloquear o desbloquear un contacto",
+     "method": "PUT",
+     "path": "/api/v1/contacts/{contact}/block",
+     "grupo": "Contactos",
+     "permission": "conversations:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "contact_id",
+      "device_id",
+      "blocked"
+     ],
+     "params": {
+      "contact_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del contacto (ctc_… con clave de API; GET /contacts)",
+       "api": "contact"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número de WhatsApp de tu cuenta (dev_… con clave de API; GET /devices)"
+      },
+      "blocked": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "true para bloquear al contacto en ese número; false para desbloquearlo"
+      }
+     },
+     "example": {
+      "contact_id": "ctc_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "blocked": true
+     },
+     "example_from": "spec"
+    },
+    "report": {
+     "summary": "Denunciar un contacto",
+     "method": "POST",
+     "path": "/api/v1/contacts/{contact}/report",
+     "grupo": "Contactos",
+     "permission": "conversations:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "contact_id",
+      "device_id"
+     ],
+     "params": {
+      "contact_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del contacto (ctc_… con clave de API; GET /contacts)",
+       "api": "contact"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número de WhatsApp de tu cuenta (dev_… con clave de API; GET /devices)"
+      },
+      "block": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "true para bloquear además al contacto en ese número; por defecto false"
+      }
+     },
+     "example": {
+      "contact_id": "ctc_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "spec",
+     "destructive_reason": "La denuncia llega a WhatsApp y no se puede retirar. Con block: true el contacto además queda bloqueado en ese número; el bloqueo sí se quita con PUT /contacts/{contact}/block."
+    },
+    "list_blocked": {
+     "summary": "Ver los contactos bloqueados de un número",
+     "method": "GET",
+     "path": "/api/v1/devices/{device}/blocked-contacts",
+     "grupo": "Contactos",
+     "permission": "conversations:read",
+     "purpose": null,
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de uno de tus números (dev_… con clave de API; GET /devices)",
+       "api": "device"
+      },
+      "per_page": {
+       "in": "query",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ]
+       },
+       "max": 100,
+       "desc": "Elementos por página (1 a 100)",
+       "api": "perPage"
+      },
+      "page": {
+       "in": "query",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ]
+       },
+       "desc": "Número de página"
+      },
+      "search": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Filtra por nombre o teléfono del contacto (máximo 100 caracteres)"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "armado"
+    },
     "list_notes": {
      "summary": "Ver las notas de un contacto",
      "method": "GET",
@@ -7265,7 +10247,7 @@
   {
    "name": "tags",
    "title": "Etiquetas",
-   "description": "Etiquetas: crearlas, editarlas y ponerlas o quitarlas a contactos.",
+   "description": "Etiquetas y su asignación a contactos.",
    "actions": {
     "add_tags": {
      "summary": "Agregar etiquetas a contactos",
@@ -10218,7 +13200,7 @@
      "example": {
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
-     "example_from": "armado"
+     "example_from": "diseno"
     }
    }
   },
@@ -12694,8 +15676,7 @@
      "body": "object",
      "required": [
       "group_uid",
-      "message_id",
-      "device_id"
+      "message_id"
      ],
      "params": {
       "group_uid": {
@@ -14378,7 +17359,7 @@
   {
    "name": "campaigns",
    "title": "Campañas",
-   "description": "Campañas de grupos: crear, editar, pausar y borrar; envíos programados a grupos: programar, editar y cancelar; y estadísticas.",
+   "description": "Campañas de grupos, envíos programados y estadísticas.",
    "actions": {
     "list": {
      "summary": "Ver tus campañas",
@@ -18860,7 +21841,7 @@
   {
    "name": "broadcasts",
    "title": "Difusiones",
-   "description": "Difusiones: ver, buscar contactos, costo, estadísticas, cancelar y carpetas.",
+   "description": "Difusiones: crear, editar, iniciar, pausar, reanudar, cancelar, costos y estadísticas.",
    "actions": {
     "list": {
      "summary": "Ver tus difusiones",
@@ -19103,6 +22084,368 @@
       "per_page": 25
      },
      "example_from": "armado"
+    },
+    "create": {
+     "summary": "Crear una difusión",
+     "method": "POST",
+     "path": "/api/v1/broadcasts",
+     "grupo": "Difusiones",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "name"
+     ],
+     "params": {
+      "idempotency_key": {
+       "in": "header",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Opcional, de 1 a 255 caracteres, una nueva por difusión: la misma clave con el mismo cuerpo, durante 24 horas, devuelve la primera respuesta (con `Idempotent-Replayed: true`) sin crear otra difusión; con otro cuerpo responde `422` `idempotency_key_mismatch`. Un `dry_run` también se guarda: usa otra clave para crearla",
+       "api": "Idempotency-Key"
+      },
+      "name": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Nombre de la difusión (lo ves en el panel)"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número por el que sale (GET /devices)"
+      },
+      "folder_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Carpeta de difusiones (GET /broadcasts/folders) (fdr_…)"
+      },
+      "message": {
+       "in": "body",
+       "type": "{type*: integer, text: string, file: string, caption: string, template_id: string, variables: object, header_file: string}",
+       "schema": {
+        "t": [
+         "object"
+        ],
+        "p": {
+         "type": {
+          "t": [
+           "integer"
+          ],
+          "e": [
+           0,
+           1,
+           2
+          ]
+         },
+         "text": {
+          "t": [
+           "string"
+          ]
+         },
+         "file": {
+          "t": [
+           "string"
+          ]
+         },
+         "caption": {
+          "t": [
+           "string",
+           "null"
+          ]
+         },
+         "template_id": {
+          "t": [
+           "string"
+          ]
+         },
+         "variables": {
+          "t": [
+           "object"
+          ],
+          "libre": true
+         },
+         "header_file": {
+          "t": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "r": [
+         "type"
+        ]
+       },
+       "desc": "Lo que se manda. type 0 texto (text), 1 archivo (file, con caption opcional) y 2 plantilla (template_id…"
+      },
+      "audience": {
+       "in": "body",
+       "type": "{tags: array<string>, some_tags: array<string>, exclude_tags: array<string>, countries: array<string>, date_from: string, date_to: string, only_with_phone: boolean, kanban_setting_id: string, kanban_stage_ids: array<string>, only_stagnant: boolean, exclude_never_replied: boolean, exclude_us_numbers: boolean, lead_score_categories: array<string>, lead_score_min: integer, lead_score_max: integer, custom_field_filters: array<object>}",
+       "schema": {
+        "t": [
+         "object"
+        ],
+        "p": {
+         "tags": {
+          "t": [
+           "array"
+          ],
+          "i": {
+           "t": [
+            "string"
+           ]
+          }
+         },
+         "some_tags": {
+          "t": [
+           "array"
+          ],
+          "i": {
+           "t": [
+            "string"
+           ]
+          }
+         },
+         "exclude_tags": {
+          "t": [
+           "array"
+          ],
+          "i": {
+           "t": [
+            "string"
+           ]
+          }
+         },
+         "countries": {
+          "t": [
+           "array"
+          ],
+          "i": {
+           "t": [
+            "string"
+           ]
+          }
+         },
+         "date_from": {
+          "t": [
+           "string",
+           "null"
+          ]
+         },
+         "date_to": {
+          "t": [
+           "string",
+           "null"
+          ]
+         },
+         "only_with_phone": {
+          "t": [
+           "boolean"
+          ]
+         },
+         "kanban_setting_id": {
+          "t": [
+           "string",
+           "null"
+          ]
+         },
+         "kanban_stage_ids": {
+          "t": [
+           "array",
+           "null"
+          ],
+          "i": {
+           "t": [
+            "string"
+           ]
+          }
+         },
+         "only_stagnant": {
+          "t": [
+           "boolean",
+           "null"
+          ]
+         },
+         "exclude_never_replied": {
+          "t": [
+           "boolean"
+          ]
+         },
+         "exclude_us_numbers": {
+          "t": [
+           "boolean"
+          ]
+         },
+         "lead_score_categories": {
+          "t": [
+           "array",
+           "null"
+          ],
+          "i": {
+           "t": [
+            "string"
+           ],
+           "e": [
+            "insufficient_data",
+            "hot",
+            "warm",
+            "cold"
+           ]
+          }
+         },
+         "lead_score_min": {
+          "t": [
+           "integer",
+           "null"
+          ]
+         },
+         "lead_score_max": {
+          "t": [
+           "integer",
+           "null"
+          ]
+         },
+         "custom_field_filters": {
+          "t": [
+           "array",
+           "null"
+          ],
+          "maxItems": 10,
+          "i": {
+           "t": [
+            "object"
+           ],
+           "libre": true
+          }
+         }
+        }
+       },
+       "desc": "Los contactos que reciben la difusión: los mismos filtros que POST /broadcasts/contacts-count (todos…"
+      },
+      "send_mode": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ],
+        "e": [
+         "now",
+         "schedule",
+         "after_approval",
+         null
+        ]
+       },
+       "enum": [
+        "now",
+        "schedule",
+        "after_approval"
+       ],
+       "desc": "now sale ya; schedule en send_at; after_approval sale cuando Meta apruebe la plantilla"
+      },
+      "send_at": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Con schedule: cuándo sale, en UTC (AAAA-MM-DD HH:MM:SS); obligatorio y estrictamente futuro salvo borrador"
+      },
+      "shipping_speed": {
+       "in": "body",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer",
+         "null"
+        ],
+        "e": [
+         0,
+         1,
+         2,
+         null
+        ]
+       },
+       "enum": [
+        0,
+        1,
+        2
+       ],
+       "desc": "Solo números QR: ritmo de envío (0 lento, 1 normal, 2 rápido)"
+      },
+      "is_draft": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "true: la guarda como borrador (no sale ni pide aceptar riesgo); solo name es obligatorio"
+      },
+      "accept_risk": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "true solo después de mostrarle a la persona el risk de un 422 risk_not_accepted y que lo acepte"
+      },
+      "dry_run": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "true: no crea nada; responde 200 con cuántos contactos y el costo estimado"
+      }
+     },
+     "example": {
+      "name": "Black Friday clientes VIP",
+      "device_id": "dev_AEW0Gibzils4BOTakmeDLER",
+      "message": {
+       "type": 2,
+       "template_id": "tpl_A9Acuxz2VtEFqJsjXIgGtMj"
+      },
+      "audience": {
+       "tags": [
+        "tag_AQbPn5V7HgdTfAC4R2C22H8"
+       ]
+      },
+      "dry_run": true
+     },
+     "example_from": "diseno",
+     "destructive_reason": "Puede programar un envío masivo. Usa dry_run para estimar sin crear.",
+     "bulk": true
     },
     "search_contacts": {
      "summary": "Buscar contactos para una difusión",
@@ -20018,6 +23361,821 @@
      },
      "example_from": "armado"
     },
+    "update": {
+     "summary": "Editar una difusión",
+     "method": "PUT",
+     "path": "/api/v1/broadcasts/{broadcast}",
+     "grupo": "Difusiones",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "broadcast_id"
+     ],
+     "params": {
+      "broadcast_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la difusión (GET /broadcasts)",
+       "api": "broadcast"
+      },
+      "as_draft": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "Solo en un borrador"
+      },
+      "type": {
+       "in": "body",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer",
+         "null"
+        ],
+        "e": [
+         0,
+         1,
+         2,
+         3,
+         null
+        ]
+       },
+       "enum": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "desc": "Tipo de mensaje: 0 texto (admite {first_name}), 1 archivo, 2 plantilla, 3 automatización"
+      },
+      "value": {
+       "in": "body",
+       "type": "object",
+       "schema": {
+        "o": [
+         {
+          "t": [
+           "string"
+          ]
+         },
+         {
+          "t": [
+           "integer"
+          ]
+         },
+         {
+          "t": [
+           "object"
+          ],
+          "p": {
+           "file": {
+            "t": [
+             "string"
+            ]
+           },
+           "caption": {
+            "t": [
+             "string",
+             "null"
+            ]
+           }
+          }
+         },
+         {
+          "t": [
+           "null"
+          ]
+         }
+        ]
+       },
+       "desc": "El mensaje, según type: el texto, {file, caption} con la clave de un archivo subido, el id de la plantilla…"
+      },
+      "name": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Nombre de la difusión"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número que manda la difusión (GET /devices)"
+      },
+      "only_with_phone": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       }
+      },
+      "included_tags": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array",
+         "null"
+        ],
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Opcional"
+      },
+      "some_tags": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array",
+         "null"
+        ],
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Opcional"
+      },
+      "excluded_tags": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array",
+         "null"
+        ],
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Opcional"
+      },
+      "countries": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array",
+         "null"
+        ],
+        "maxItems": 200,
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       }
+      },
+      "kanban_setting_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Id knb_…"
+      },
+      "kanban_stage_ids": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array",
+         "null"
+        ],
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       }
+      },
+      "only_stagnant": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean",
+         "null"
+        ]
+       }
+      },
+      "lead_score_categories": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array",
+         "null"
+        ],
+        "i": {
+         "t": [
+          "string"
+         ],
+         "e": [
+          "insufficient_data",
+          "hot",
+          "warm",
+          "cold"
+         ]
+        }
+       }
+      },
+      "lead_score_min": {
+       "in": "body",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer",
+         "null"
+        ]
+       },
+       "max": 100
+      },
+      "lead_score_max": {
+       "in": "body",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer",
+         "null"
+        ]
+       },
+       "max": 100
+      },
+      "custom_field_filters": {
+       "in": "body",
+       "type": "array<{custom_field_ids*: array<string>, type*: integer, mode: string, value: string, numeric_operator: string, numeric_value: number, date_operator: string, date_from: string, date_to: string, option_operator: string, option_values: array<string>}>",
+       "schema": {
+        "t": [
+         "array",
+         "null"
+        ],
+        "maxItems": 10,
+        "i": {
+         "t": [
+          "object"
+         ],
+         "p": {
+          "custom_field_ids": {
+           "t": [
+            "array"
+           ],
+           "minItems": 1,
+           "maxItems": 50,
+           "i": {
+            "t": [
+             "string"
+            ]
+           }
+          },
+          "type": {
+           "t": [
+            "integer"
+           ],
+           "e": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+           ]
+          },
+          "mode": {
+           "t": [
+            "string",
+            "null"
+           ],
+           "e": [
+            "any",
+            "all",
+            "exclude",
+            "equals",
+            "not_equals",
+            null
+           ]
+          },
+          "value": {
+           "t": [
+            "string",
+            "null"
+           ]
+          },
+          "numeric_operator": {
+           "t": [
+            "string",
+            "null"
+           ],
+           "e": [
+            "lt",
+            "eq",
+            "gt",
+            null
+           ]
+          },
+          "numeric_value": {
+           "t": [
+            "number",
+            "null"
+           ]
+          },
+          "date_operator": {
+           "t": [
+            "string",
+            "null"
+           ],
+           "e": [
+            "lt",
+            "gt",
+            "eq",
+            "period",
+            null
+           ]
+          },
+          "date_from": {
+           "t": [
+            "string",
+            "null"
+           ]
+          },
+          "date_to": {
+           "t": [
+            "string",
+            "null"
+           ]
+          },
+          "option_operator": {
+           "t": [
+            "string",
+            "null"
+           ],
+           "e": [
+            "is",
+            "is_not",
+            "is_any_of",
+            "is_empty",
+            "contains_any",
+            "contains_all",
+            "is_true",
+            "is_false",
+            null
+           ]
+          },
+          "option_values": {
+           "t": [
+            "array",
+            "null"
+           ],
+           "maxItems": 50,
+           "i": {
+            "t": [
+             "string"
+            ]
+           }
+          }
+         },
+         "r": [
+          "custom_field_ids",
+          "type"
+         ]
+        }
+       }
+      },
+      "exclude_never_replied": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       }
+      },
+      "exclude_us_numbers": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       }
+      },
+      "risk_acceptance": {
+       "in": "body",
+       "type": "{audience_count: integer, risk_codes: array<string>}",
+       "schema": {
+        "t": [
+         "object"
+        ],
+        "p": {
+         "audience_count": {
+          "t": [
+           "integer"
+          ]
+         },
+         "risk_codes": {
+          "t": [
+           "array"
+          ],
+          "maxItems": 10,
+          "i": {
+           "t": [
+            "string"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "date_from": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       }
+      },
+      "date_to": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       }
+      },
+      "send_at": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Con send_mode: schedule, cuándo sale, en UTC y con el formato AAAA-MM-DD HH:MM:SS"
+      },
+      "send_mode": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ],
+        "e": [
+         "now",
+         "schedule",
+         "after_approval",
+         null
+        ]
+       },
+       "enum": [
+        "now",
+        "schedule",
+        "after_approval"
+       ],
+       "desc": "now sale al confirmar, schedule en send_at y after_approval cuando Meta apruebe la plantilla"
+      },
+      "shipping_speed": {
+       "in": "body",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer",
+         "null"
+        ],
+        "e": [
+         0,
+         1,
+         2,
+         null
+        ]
+       },
+       "enum": [
+        0,
+        1,
+        2
+       ],
+       "desc": "Solo números QR: 0 lenta, 1 normal, 2 rápida"
+      },
+      "publish_as_status": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       }
+      },
+      "smart_send": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       }
+      },
+      "protect_template_category": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       }
+      },
+      "low_quality_confirmed": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       }
+      },
+      "variations": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       }
+      },
+      "template_variables": {
+       "in": "body",
+       "type": "{body: object, header: {file: string}}",
+       "schema": {
+        "t": [
+         "object"
+        ],
+        "p": {
+         "body": {
+          "t": [
+           "object"
+          ],
+          "libre": true
+         },
+         "header": {
+          "t": [
+           "object"
+          ],
+          "p": {
+           "file": {
+            "t": [
+             "string"
+            ]
+           }
+          }
+         }
+        }
+       }
+      },
+      "template_button_flows": {
+       "in": "body",
+       "type": "array<{button_index*: integer, button_text*: string, flow_id: string}>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "i": {
+         "t": [
+          "object"
+         ],
+         "p": {
+          "button_index": {
+           "t": [
+            "integer"
+           ]
+          },
+          "button_text": {
+           "t": [
+            "string"
+           ]
+          },
+          "flow_id": {
+           "t": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "r": [
+          "button_index",
+          "button_text"
+         ]
+        }
+       }
+      },
+      "reply_flow_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Id flw_…"
+      },
+      "adviser_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Id usr_…"
+      },
+      "audience_selection": {
+       "in": "body",
+       "type": "{limit: {mode: string, value: string}, criterion: string, seed: string, exclude_broadcast_ids: array<string>, removed_contact_ids: array<string>, added_contact_ids: array<string>, filled_contact_ids: array<string>}",
+       "schema": {
+        "t": [
+         "object"
+        ],
+        "p": {
+         "limit": {
+          "t": [
+           "object",
+           "null"
+          ],
+          "p": {
+           "mode": {
+            "t": [
+             "string"
+            ],
+            "e": [
+             "count",
+             "percent"
+            ]
+           },
+           "value": {
+            "t": [
+             "string"
+            ]
+           }
+          }
+         },
+         "criterion": {
+          "o": [
+           {
+            "t": [
+             "string"
+            ],
+            "e": [
+             "recent",
+             "oldest",
+             "lead_score",
+             "random"
+            ]
+           },
+           {
+            "t": [
+             "null"
+            ]
+           }
+          ]
+         },
+         "seed": {
+          "t": [
+           "string",
+           "null"
+          ]
+         },
+         "exclude_broadcast_ids": {
+          "t": [
+           "array",
+           "null"
+          ],
+          "i": {
+           "t": [
+            "string"
+           ]
+          }
+         },
+         "removed_contact_ids": {
+          "t": [
+           "array",
+           "null"
+          ],
+          "i": {
+           "t": [
+            "string"
+           ]
+          }
+         },
+         "added_contact_ids": {
+          "t": [
+           "array",
+           "null"
+          ],
+          "i": {
+           "t": [
+            "string"
+           ]
+          }
+         },
+         "filled_contact_ids": {
+          "t": [
+           "array",
+           "null"
+          ],
+          "i": {
+           "t": [
+            "string"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "flow_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Con type: 3, la automatización que corre para cada contacto (lo mismo que value) (flw_…)"
+      },
+      "window_condition": {
+       "in": "body",
+       "type": "object",
+       "schema": {
+        "t": [
+         "object",
+         "null"
+        ],
+        "libre": true
+       },
+       "desc": "Condición de la ventana de 24 horas para los números oficiales; null la quita"
+      }
+     },
+     "example": {
+      "broadcast_id": "bcs_A5b6U3qLB7DSV2TZUayo5Qr",
+      "name": "Recordatorio clase en vivo (19 h)",
+      "type": 0,
+      "value": "Hola {first_name}, hoy a las 7 p. m. empieza la clase. Te esperamos.",
+      "device_id": "dev_ADbHCzjKjy3MQW0GoGVMNno",
+      "send_mode": "schedule",
+      "send_at": "2026-12-03T23:00:00Z"
+     },
+     "example_from": "spec",
+     "destructive_reason": "Cambia la difusión para todos sus destinatarios.",
+     "bulk": true
+    },
     "delete": {
      "summary": "Borrar una difusión",
      "method": "DELETE",
@@ -20215,6 +24373,152 @@
      },
      "example_from": "armado",
      "destructive_reason": "La difusión se detiene y no se puede reanudar: lo que no salió ya no sale. Para mandarlo, crea otra difusión."
+    },
+    "start": {
+     "summary": "Mandar una difusión",
+     "method": "POST",
+     "path": "/api/v1/broadcasts/{broadcast}/start",
+     "grupo": "Difusiones",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "broadcast_id"
+     ],
+     "params": {
+      "broadcast_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la difusión (GET /broadcasts)",
+       "api": "broadcast"
+      },
+      "risk_acceptance": {
+       "in": "body",
+       "type": "{audience_count: integer, risk_codes: array<string>}",
+       "schema": {
+        "t": [
+         "object",
+         "null"
+        ],
+        "p": {
+         "audience_count": {
+          "t": [
+           "integer"
+          ]
+         },
+         "risk_codes": {
+          "t": [
+           "array"
+          ],
+          "maxItems": 10,
+          "i": {
+           "t": [
+            "string"
+           ]
+          }
+         }
+        }
+       },
+       "desc": "El riesgo que la persona aceptó, si el primer intento lo devolvió"
+      },
+      "low_quality_confirmed": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "Confirma que se manda igual con una plantilla de baja calidad"
+      }
+     },
+     "example": {
+      "broadcast_id": "bcs_A5b6U3qLB7DSV2TZUayo5Qr"
+     },
+     "example_from": "spec",
+     "destructive_reason": "Los mensajes salen y gastan saldo. Lo que ya salió no se puede retirar; para frenar lo que falta, pausa la difusión."
+    },
+    "pause": {
+     "summary": "Pausar una difusión",
+     "method": "POST",
+     "path": "/api/v1/broadcasts/{broadcast}/pause",
+     "grupo": "Difusiones",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": null,
+     "required": [
+      "broadcast_id"
+     ],
+     "params": {
+      "broadcast_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la difusión (GET /broadcasts)",
+       "api": "broadcast"
+      }
+     },
+     "example": {
+      "broadcast_id": "bcs_A5b6U3qLB7DSV2TZUayo5Qr"
+     },
+     "example_from": "armado",
+     "destructive_reason": "Se interrumpe el envío a los contactos pendientes.",
+     "bulk": true
+    },
+    "resume": {
+     "summary": "Reanudar una difusión",
+     "method": "POST",
+     "path": "/api/v1/broadcasts/{broadcast}/resume",
+     "grupo": "Difusiones",
+     "permission": "conversations:send",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "broadcast_id"
+     ],
+     "params": {
+      "broadcast_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la difusión (GET /broadcasts)",
+       "api": "broadcast"
+      },
+      "accept_quality_risk": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "Reanuda aunque la calidad del número siga baja"
+      }
+     },
+     "example": {
+      "broadcast_id": "bcs_A5b6U3qLB7DSV2TZUayo5Qr"
+     },
+     "example_from": "spec",
+     "destructive_reason": "Los mensajes que faltan salen desde el contacto donde quedó la difusión y gastan saldo. Para frenarlos otra vez, pausa la difusión."
     },
     "list_messages": {
      "summary": "Ver los mensajes de una difusión",
@@ -20494,7 +24798,7 @@
   {
    "name": "automations",
    "title": "Automatizaciones",
-   "description": "Flujos: verlos, sus contactos, cancelar una ejecución, pausar a un contacto y carpetas.",
+   "description": "Flujos: contactos, pausas, cancelaciones y carpetas.",
    "actions": {
     "pause_contact": {
      "summary": "Pausar las automatizaciones de un contacto",

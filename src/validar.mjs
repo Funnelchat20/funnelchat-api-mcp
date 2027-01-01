@@ -195,6 +195,10 @@ export function validarParams(accion, params) {
       errores.push(`${k}: ${JSON.stringify(v)} no es un id`);
       continue;
     }
+    if (def.in === 'header' && (typeof v !== 'string' || !/^[ -~]{1,255}$/.test(v) || v.trim() !== v)) {
+      errores.push(`${k}: usa de 1 a 255 caracteres ASCII visibles sin espacios al principio ni al final`);
+      continue;
+    }
     valores[k] = revisar(v, def.schema, k, errores, def.in === 'query' || def.in === 'path');
   }
   if (accion.path === '/api/v1/devices/delete' && Array.isArray(valores.device_ids) &&

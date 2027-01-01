@@ -118,7 +118,7 @@ test('confirmation_required trae en ask una pregunta corta para la persona, en c
   for (const { tool, nombre, a } of acciones.filter((x) => x.a.destructive && !x.a.sends)) {
     const r = await llamar(tool.name, { action: nombre, params: a.example });
     assert.equal(r.datos.error, 'confirmation_required', `${tool.name}.${nombre}: ${r.txt.slice(0, 200)}`);
-    assert.match(r.datos.ask, /^¿Confirmas [a-záéíóúñ][^?]*\? No se puede deshacer\.$/, `${tool.name}.${nombre}`);
+    assert.match(r.datos.ask, a.bulk ? /^¿Confirmas .+\?$/ : /^¿Confirmas [a-záéíóúñ][^?]*\? No se puede deshacer\.$/, `${tool.name}.${nombre}`);
     assert.ok(r.datos.ask.length <= 80, `${tool.name}.${nombre}: ${r.datos.ask}`);
   }
   assert.equal(api.pedidos.length, 0);
@@ -197,6 +197,8 @@ test('las instrucciones dicen cómo pedir los datos sin llamadas de más, en mod
     // Lo actual se lee cuando hace falta: nada de pedirle que evite los datos en tiempo real.
     assert.doesNotMatch(t, /no (leas|pidas) (de nuevo|otra vez)|evita (leer|los datos)/i, modo);
     assert.match(t, readOnly ? /solo lectura/ : /confirm: true/, modo);
+    assert.match(t, /paréntesis indican los params obligatorios/, modo);
+    if (!readOnly) assert.match(t, /confirm: true solo después del sí explícito de la persona/);
   }
   // Los nombres que cita existen: per_page es un param de las listas y hay acciones count_*.
   const params = new Set(tabla.tools.flatMap((x) => Object.values(x.actions).flatMap((a) => Object.keys(a.params))));
@@ -408,7 +410,7 @@ test('cada pedido lleva la clave y el User-Agent con la versión; un error trae 
   const api = apiFalsa(() => ({ status: 429, body: { error: 'rate_limited', message: 'Espera.' }, headers: { 'Retry-After': '7' } }));
   const { llamar } = await conectar({ api });
   const r = await llamar('messages', { action: 'send', params: { device_id: 'dev_Ac7Ku7iIZDXJTjdCu0UB1mX', phone: '5491122334455', text: 'Hola' }, confirm: true });
-  assert.deepEqual(r.datos, { status: 429, error: 'rate_limited', message: 'Espera.', retry_after: 7, _meta: { http_status: 429 } });
+  assert.deepEqual(r.datos, { status: 429, error: 'rate_limited', message: 'Espera.', next_step: 'Espera el tiempo indicado en retry_after antes de continuar.', retry_after: 7, _meta: { http_status: 429 } });
   assert.equal(api.pedidos[0].headers.Authorization, 'Bearer 1|fc_live_prueba');
   assert.equal(api.pedidos[0].headers['User-Agent'], `funnelchat-mcp/${VERSION}`);
 });

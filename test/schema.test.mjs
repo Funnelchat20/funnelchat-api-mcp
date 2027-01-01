@@ -7,11 +7,11 @@ import { definiciones, resumenAcciones, tabla } from '../src/servidor.mjs';
 import { validarParams } from '../src/validar.mjs';
 import { conectar } from './ayuda.mjs';
 
-// «Leen: list, get(device). Escriben: create(connection).» → { leen: {list: [], get: ['device']}, escriben: {…} }
+// «Leen: list,get(device). Escriben: create(connection).» → { leen: {list: [], get: ['device']}, escriben: {…} }
 function leer(descripcion) {
   const out = {};
   for (const [, parte, lista] of descripcion.matchAll(/(Leen|Escriben): ([^.]*)\./g)) {
-    out[parte.toLowerCase()] = Object.fromEntries([...lista.matchAll(/(\w+)(?:\(([^)]*)\))?/g)].map(([, n, req]) => [n, req ? req.split(', ') : []]));
+    out[parte.toLowerCase()] = Object.fromEntries([...lista.matchAll(/(\w+)(?:\(([^)]*)\))?/g)].map(([, n, req]) => [n, req ? req.split(',') : []]));
   }
   return out;
 }
@@ -41,7 +41,7 @@ test('resumenAcciones: sin paréntesis lo que no pide nada, y cada parte solo si
     get: { read_only: true, required: ['device'] },
     reserve_username: { read_only: false, required: ['device', 'username'] },
   });
-  assert.equal(r, 'Leen: list, get(device). Escriben: reserve_username(device, username).');
+  assert.equal(r, 'Leen: list,get(device). Escriben: reserve_username(device,username).');
   assert.equal(resumenAcciones({ list: { read_only: true, required: [] } }), 'Leen: list.');
 });
 
@@ -61,7 +61,7 @@ test('cada lectura, llamada solo con los obligatorios que dice el schema, pasa l
       n++;
     }
   }
-  assert.equal(n, 152);
+  assert.equal(n, 159);
 });
 
 test('help da el tope de per_page, y los listados sin obligatorios traen un ejemplo con el tamaño de página', async () => {
@@ -84,7 +84,7 @@ test('help da el tope de per_page, y los listados sin obligatorios traen un ejem
   }
 });
 
-test('tools/list no crece sin control: ~5.500 tokens con todo, ~3.800 en --read-only', () => {
+test('tools/list no crece sin control: ~6.000 tokens con todo, ~3.500 en --read-only', () => {
   const tokens = (readOnly) => Math.round(JSON.stringify(definiciones({ readOnly })).length / 4);
   assert.ok(tokens(false) <= 6000, `todo: ~${tokens(false)} tokens`);
   assert.ok(tokens(true) <= 4200, `solo lectura: ~${tokens(true)} tokens`);
