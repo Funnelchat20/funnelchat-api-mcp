@@ -62,6 +62,27 @@ test('cada acción de WhatsApp respeta el contrato, la confirmación y el modo d
   assert.equal(lectura.api.pedidos.length, acciones.filter(x => x.metodo === 'GET').length);
 });
 
+test('transferir un canal exige confirmación y queda fuera de la ayuda de solo lectura', async () => {
+  const action = 'channel_transfer_ownership';
+  const ayuda = { action: 'help', params: { action } };
+  const normal = await conectar();
+  const lectura = await conectar({ readOnly: true });
+  const { datos } = await normal.llamar('group_actions', ayuda);
+  assert.equal(datos.permission, 'communities:operate');
+  const args = { action, params: datos.example.params };
+  for (const confirm of [false, 'true']) {
+    const r = await normal.llamar('group_actions', { ...args, confirm });
+    assert.equal(r.datos.error, 'confirmation_required');
+  }
+  const lista = await lectura.llamar('group_actions', { action: 'help' });
+  assert.equal(Object.hasOwn(lista.datos.actions, action), false);
+  for (const pedido of [ayuda, { ...args, confirm: true }]) {
+    assert.equal((await lectura.llamar('group_actions', pedido)).datos.error, 'read_only');
+  }
+  assert.equal(normal.api.pedidos.length, 0);
+  assert.equal(lectura.api.pedidos.length, 0);
+});
+
 test('la búsqueda por dispositivo explica cómo resolver un número incompatible', async () => {
   const api = apiFalsa(() => ({ status: 422, body: { error: 'provider_unsupported' } }));
   const { llamar } = await conectar({ api });

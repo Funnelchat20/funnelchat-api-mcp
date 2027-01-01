@@ -742,7 +742,7 @@ function bloqueReadme(tabla) {
     '',
     `Generado desde la spec del portal ${g.spec_version ?? ''} (sha256 \`${g.spec_sha256.slice(0, 12)}…\`): ${g.operaciones} llamadas en ${tabla.tools.length} tools por recurso, más \`status\` y \`search_docs\`.`,
     '',
-    '| Tool | Qué hace | Acciones | Lecturas | No se deshacen |',
+    '| Tool | Qué hace | Acciones | Lecturas | Requieren confirmación |',
     '| --- | --- | ---: | ---: | ---: |',
     ...filas,
     '',
