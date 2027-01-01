@@ -81,6 +81,7 @@ test('phone_check admite ambos límites en lectura y conserva el resultado', asy
 test('solo ids explícitos, foto de consulta, ajustes no vacíos y excepciones con confirmación por lote', async () => {
   const { llamar, api } = await conectar();
   for (const [action, params] of [
+    ['bulk_delete', {}], ['bulk_delete', { device_ids: null }],
     ['bulk_delete', { all: true }], ['bulk_delete', { device_ids: ['all'] }],
     ['bulk_delete', { device_ids: [] }], ['bulk_delete', { device_ids: Array(51).fill(device_id) }],
     ['update_profile', { device_id, picture: 'https://example.org/foto.jpg' }],
@@ -102,6 +103,19 @@ test('solo ids explícitos, foto de consulta, ajustes no vacíos y excepciones c
   assert.equal(ayuda.datos.actions.get_info, undefined);
   assert.equal(ayuda.datos.actions.get_privacy, undefined);
   assert.doesNotMatch(ayuda.datos.actions.update_profile, /foto/);
+});
+
+test('dos excepciones en una misma lista requieren confirmación, una sola no', async () => {
+  const { llamar, api } = await conectar();
+  for (const campo of ['except_add', 'except_remove']) {
+    const params = { device_id, about: 'contacts_except', [campo]: [phone, '2'.repeat(10)] };
+    const r = await llamar('numbers', { action: 'update_privacy', params, confirm: false });
+    assert.equal(r.datos.error, 'confirmation_required');
+  }
+  assert.equal(api.pedidos.length, 0);
+  const params = { device_id, about: 'contacts_except', except_add: [phone] };
+  await llamar('numbers', { action: 'update_privacy', params });
+  assert.equal(api.pedidos.length, 1);
 });
 
 test('el proxy se envía intacto y vuelve enmascarado incluso ante un error', async () => {
