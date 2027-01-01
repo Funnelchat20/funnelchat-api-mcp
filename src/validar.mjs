@@ -201,6 +201,22 @@ export function validarParams(accion, params) {
     }
     valores[k] = revisar(v, def.schema, k, errores, def.in === 'query' || def.in === 'path');
   }
+  if (accion.path === '/api/v1/devices/delete' && Array.isArray(valores.device_ids) &&
+      valores.device_ids.some((id) => typeof id !== 'string' || !/^dev_\S+$/.test(id))) {
+    errores.push('device_ids: usa solo ids explícitos de números (dev_…).');
+  }
+  if (accion.path === '/api/v1/devices/{device}/phone-check' && Array.isArray(valores.phones) &&
+      valores.phones.some((tel) => !/^[1-9][0-9]{7,14}$/.test(tel))) {
+    errores.push('phones: usa de 8 a 15 dígitos con código de país, sin +.');
+  }
+  if (accion.path === '/api/v1/devices/{device}/privacy' && (valores.except_add || valores.except_remove) &&
+      !Object.values(valores).includes('contacts_except')) {
+    errores.push('Indica qué ajuste usa contacts_except para cambiar sus excepciones.');
+  }
+  if (['PUT', 'PATCH'].includes(accion.method) && /^\/api\/v1\/devices\/\{device\}\/(profile|business-profile|privacy)$/.test(accion.path) &&
+      !Object.keys(valores).some((k) => accion.params[k].in === 'body')) {
+    errores.push('Indica al menos un campo que quieras cambiar.');
+  }
   if (errores.length) {
     return {
       error: {

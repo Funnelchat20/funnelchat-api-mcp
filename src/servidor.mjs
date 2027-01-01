@@ -47,7 +47,7 @@ const accionesVisibles = (tool, readOnly) =>
 // Lo mínimo para llamar una acción sin pedir help: cuáles leen y cuáles escriben, y los params
 // obligatorios de cada una entre paréntesis («get(device)»).
 export function resumenAcciones(acciones) {
-  const firma = ([n, a]) => (a.required.length ? `${n}(${a.required.join(', ')})` : n);
+  const firma = ([n, a]) => (a.required.length ? `${n}(${a.required.join(',')})` : n);
   const lista = Object.entries(acciones);
   const leen = lista.filter(([, a]) => a.read_only).map(firma);
   const escriben = lista.filter(([, a]) => !a.read_only).map(firma);
@@ -66,7 +66,7 @@ export function definiciones({ readOnly = false } = {}) {
     const destructiva = acciones.some((a) => a.destructive);
     const properties = {
       action: { type: 'string', enum: ['help', ...Object.keys(visibles)], description: resumenAcciones(visibles) },
-      params: { type: 'object', description: 'action=help' },
+      params: { type: 'object', description: 'help' },
     };
     if (destructiva) properties.confirm = { type: 'boolean' };
     // Lo que no se dice vale lo que dice el protocolo: readOnlyHint false, destructiveHint true y
@@ -81,13 +81,13 @@ export function definiciones({ readOnly = false } = {}) {
   return [
     {
       name: 'status',
-      description: 'Qué tiene la cuenta: números conectados, webhooks y el siguiente paso.',
+      description: 'Números conectados, webhooks y próximo paso.',
       inputSchema: { type: 'object', properties: {} },
       annotations: { title: 'Estado', readOnlyHint: true },
     },
     {
       name: 'search_docs',
-      description: 'Busca en la documentación de la API (los textos para IA del portal).',
+      description: 'Busca en la documentación de la API.',
       inputSchema: {
         type: 'object',
         properties: { query: { type: 'string' }, limit: { type: 'integer', minimum: 1, maximum: MAX_LIMITE } },
@@ -174,6 +174,7 @@ export function ayuda(tool, cual, { readOnly = false } = {}) {
   out.optional = Object.fromEntries(Object.keys(a.params).filter((n) => !a.required.includes(n)).map(linea));
   if (a.unavailable) out.unavailable = Object.fromEntries(Object.entries(a.unavailable).map(([k, q]) => [q.valores ? `${k}=${q.valores.join('|')}` : k, q.motivo]));
   out.example = { action: cual, params: a.example };
+  if (tool.name === 'numbers' && cual === 'update_privacy') out.confirm = 'Con más de un teléfono entre except_add y except_remove, pide confirm: true.';
   if (a.destructive) out.confirm = pedirConfirmacion(a);
   return out;
 }
@@ -338,9 +339,30 @@ async function ejecutar(ctx, a, valores) {
     else if (a.body === 'object') body[n] = v;
   }
   const r = await llamarApi(ctx, a.method, ruta, { query, body, idempotencyKey });
+  if (a.path.endsWith('/proxy') && r.body) {
+    // También los errores del proveedor pueden repetir la URL enviada.
+    r.body = JSON.parse(JSON.stringify(r.body, (_, v) => typeof v === 'string'
+      ? v.replace(/((?:https?|socks5):\/\/)[^/\s]*@/gi, '$1***:***@')
+      : v));
+  }
   if (!r.ok) {
     const det = r.body && typeof r.body === 'object' && !Array.isArray(r.body) ? r.body : { message: r.body };
     const out = { status: r.status, ...det };
+    if (a.grupo === 'Números') {
+      const pasos = {
+        provider_unsupported: 'Comprueba que el número admita esta operación. Para funciones solo QR usa un número QR compatible.',
+        provider_rejected: 'Revisa los campos ya aplicados antes de repetir el cambio.',
+        too_many_phones: 'Divide la lista en lotes de hasta 500 teléfonos.',
+      };
+      out.next_step ??= propia(pasos, out.error) ?? ({
+        401: 'Comprueba la clave de API con status.',
+        403: `Comprueba el permiso ${a.permission} en la clave de API.`,
+        404: 'Comprueba el número con numbers action=list.',
+        429: 'Espera el tiempo indicado en retry_after antes de continuar.',
+      }[r.status] ?? (r.status >= 500 || !r.status
+        ? 'Comprueba si la operación se completó antes de reintentar.'
+        : 'Revisa los parámetros de la acción con help.'));
+    }
     if (['Grupos', 'Acciones de grupo', 'Canales', 'Comunidades'].includes(a.grupo) && !out.next_step) {
       if (out.error === 'provider_unsupported') out.next_step = 'Usa un número conectado por QR que admita esta acción.';
       else if (r.status === 403) out.next_step = `Revisa el permiso ${a.permission} de la clave y el acceso al recurso.`;
@@ -573,6 +595,14 @@ export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = f
     const v = validarParams(a, params);
     if (v.error) return error({ ...v.error, next_step: 'Revisa los parámetros con help y corrige los campos indicados.', hint: `${name} action=help params.action=${accion} da sus parámetros` });
 
+    if (name === 'numbers' && accion === 'update_privacy' && args.confirm !== true &&
+        (v.valores.except_add?.length ?? 0) + (v.valores.except_remove?.length ?? 0) > 1) {
+      return error({
+        error: 'confirmation_required',
+        ask: '¿Confirmas cambiar las excepciones de privacidad para varios teléfonos?',
+        next_step: 'Explica qué teléfonos se agregarán o quitarán y usa confirm: true solo con el sí de la persona.',
+      });
+    }
     if (a.destructive && args.confirm !== true) {
       return error({
         error: 'confirmation_required',

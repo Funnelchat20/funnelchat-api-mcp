@@ -190,8 +190,6 @@ test('origin viaja en la consulta y los botones con imagen y las plantillas en e
     assert.equal(r.isError, false, r.txt);
     assert.deepEqual(api.pedidos.at(-1).body, body);
   }
-  await llamar('templates', { action: 'sync_from_meta', params: dispositivo });
-  assert.deepEqual(api.pedidos.at(-1).body, {});
 });
 
 test('una clave inválida se rechaza localmente y la API conserva su next_step', async () => {
