@@ -41,8 +41,8 @@ test('resumenAcciones: sin paréntesis lo que no pide nada, y cada parte solo si
     get: { read_only: true, required: ['device'] },
     reserve_username: { read_only: false, required: ['device', 'username'] },
   });
-  assert.equal(r, 'Leen: list, get(device). Escriben: reserve_username(device, username). Paréntesis: params obligatorios.');
-  assert.equal(resumenAcciones({ list: { read_only: true, required: [] } }), 'Leen: list. Paréntesis: params obligatorios.');
+  assert.equal(r, 'Leen: list, get(device). Escriben: reserve_username(device, username).');
+  assert.equal(resumenAcciones({ list: { read_only: true, required: [] } }), 'Leen: list.');
 });
 
 test('cada lectura, llamada solo con los obligatorios que dice el schema, pasa la validación y llega a la API', async () => {
@@ -61,7 +61,7 @@ test('cada lectura, llamada solo con los obligatorios que dice el schema, pasa l
       n++;
     }
   }
-  assert.equal(n, 147);
+  assert.equal(n, 152);
 });
 
 test('help da el tope de per_page, y los listados sin obligatorios traen un ejemplo con el tamaño de página', async () => {

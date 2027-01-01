@@ -4,16 +4,16 @@
   "spec": "spec/funnelchat.json",
   "spec_sha256": "4dd30488b332e183ca54ccc84a6554d00376367d8f833f4524955467e82f3419",
   "spec_version": "v0.7.0-69-g5f76875",
-  "operaciones": 294,
+  "operaciones": 306,
   "tools": 18,
-  "nombres_a_mano": 66,
-  "ejemplos_a_mano": 31
+  "nombres_a_mano": 78,
+  "ejemplos_a_mano": 32
  },
  "tools": [
   {
    "name": "numbers",
    "title": "Números",
-   "description": "Números de WhatsApp: ver, crear por QR, editar, desconectar, salud, cola de mensajes y Conversions API.",
+   "description": "Números de WhatsApp: conexión, verificación de teléfonos, perfiles, privacidad, proxy, salud, cola y Conversions API.",
    "actions": {
     "list": {
      "summary": "Ver tus números",
@@ -193,6 +193,47 @@
       "country": "mx"
      },
      "example_from": "diseno"
+    },
+    "bulk_delete": {
+     "summary": "Borrar varios números por id",
+     "method": "POST",
+     "path": "/api/v1/devices/delete",
+     "grupo": "Números",
+     "permission": "accounts:operate",
+     "purpose": null,
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "device_ids"
+     ],
+     "params": {
+      "device_ids": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "minItems": 1,
+        "maxItems": 50,
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Lista explícita de hasta 50 ids de números a borrar"
+      }
+     },
+     "example": {
+      "device_ids": [
+       "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+       "dev_AAw80QSHUzB7Htsz5Hrdf7e"
+      ]
+     },
+     "example_from": "spec",
+     "destructive_reason": "Cada número borrado libera su lugar y pierde la conexión. Confirma los ids antes de enviar el lote y revisa deleted y failed antes de reintentar."
     },
     "get": {
      "summary": "Ver un número",
@@ -523,6 +564,321 @@
      },
      "example_from": "diseno"
     },
+    "get_business_profile": {
+     "summary": "Ver el perfil comercial",
+     "method": "GET",
+     "path": "/api/v1/devices/{device}/business-profile",
+     "grupo": "Números",
+     "permission": "accounts:read",
+     "purpose": null,
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "api": "device"
+      }
+     },
+     "example": {
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj"
+     },
+     "example_from": "armado"
+    },
+    "update_business_profile": {
+     "summary": "Editar el perfil comercial",
+     "method": "PATCH",
+     "path": "/api/v1/devices/{device}/business-profile",
+     "grupo": "Números",
+     "permission": "accounts:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "device_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "api": "device"
+      },
+      "about": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Solo oficial: en un QR responde 422 provider_unsupported"
+      },
+      "address": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "En un QR, null la quita"
+      },
+      "description": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "En un QR, null la quita"
+      },
+      "email": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "En un QR, null lo quita"
+      },
+      "websites": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "minItems": 1,
+        "maxItems": 2,
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Oficial: de 1 a 2, http:// o https://"
+      },
+      "vertical": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ],
+        "e": [
+         "ALCOHOL",
+         "APPAREL",
+         "AUTO",
+         "BEAUTY",
+         "EDU",
+         "ENTERTAIN",
+         "EVENT_PLAN",
+         "FINANCE",
+         "GOVT",
+         "GROCERY",
+         "HEALTH",
+         "HOTEL",
+         "NONPROFIT",
+         "ONLINE_GAMBLING",
+         "OTC_DRUGS",
+         "OTHER",
+         "PHYSICAL_GAMBLING",
+         "PROF_SERVICES",
+         "RESTAURANT",
+         "RETAIL",
+         "TRAVEL",
+         null
+        ]
+       },
+       "enum": [
+        "ALCOHOL",
+        "APPAREL",
+        "AUTO",
+        "BEAUTY",
+        "EDU",
+        "ENTERTAIN",
+        "EVENT_PLAN",
+        "FINANCE",
+        "GOVT",
+        "GROCERY",
+        "HEALTH",
+        "HOTEL",
+        "NONPROFIT",
+        "ONLINE_GAMBLING",
+        "OTC_DRUGS",
+        "OTHER",
+        "PHYSICAL_GAMBLING",
+        "PROF_SERVICES",
+        "RESTAURANT",
+        "RETAIL",
+        "TRAVEL"
+       ],
+       "desc": "Rubro del negocio según Meta; null lo quita"
+      },
+      "categories": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "minItems": 1,
+        "maxItems": 3,
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Solo QR con WhatsApp Business: de 1 a 3 ids de GET /devices/{device}/business-profile/categories"
+      },
+      "hours": {
+       "in": "body",
+       "type": "{timezone*: string, mode*: string, days: array<{day*: string, open*: string, close*: string}>}",
+       "schema": {
+        "t": [
+         "object"
+        ],
+        "p": {
+         "timezone": {
+          "t": [
+           "string"
+          ]
+         },
+         "mode": {
+          "t": [
+           "string"
+          ],
+          "e": [
+           "specific_hours",
+           "open_24h",
+           "appointment_only"
+          ]
+         },
+         "days": {
+          "t": [
+           "array"
+          ],
+          "minItems": 1,
+          "maxItems": 7,
+          "i": {
+           "t": [
+            "object"
+           ],
+           "p": {
+            "day": {
+             "t": [
+              "string"
+             ],
+             "e": [
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday",
+              "sunday"
+             ]
+            },
+            "open": {
+             "t": [
+              "string"
+             ]
+            },
+            "close": {
+             "t": [
+              "string"
+             ]
+            }
+           },
+           "r": [
+            "day",
+            "open",
+            "close"
+           ]
+          }
+         }
+        },
+        "r": [
+         "timezone",
+         "mode"
+        ]
+       },
+       "desc": "Solo QR con WhatsApp Business"
+      }
+     },
+     "example": {
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj",
+      "about": "Atención de 9 a 18",
+      "websites": [
+       "https://ejemplo.com"
+      ]
+     },
+     "example_from": "spec",
+     "unavailable": {
+      "name": {
+       "motivo": "El perfil comercial no admite cambiar el nombre."
+      }
+     }
+    },
+    "list_business_categories": {
+     "summary": "Buscar categorías comerciales",
+     "method": "GET",
+     "path": "/api/v1/devices/{device}/business-profile/categories",
+     "grupo": "Números",
+     "permission": "accounts:read",
+     "purpose": null,
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "api": "device"
+      },
+      "query": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Texto a buscar, por ejemplo moda"
+      }
+     },
+     "example": {
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj"
+     },
+     "example_from": "armado"
+    },
     "list_connection_history": {
      "summary": "Ver el historial de conexión de un número",
      "method": "GET",
@@ -665,6 +1021,540 @@
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "diseno"
+    },
+    "pairing_code": {
+     "summary": "Pedir un código de vinculación",
+     "method": "POST",
+     "path": "/api/v1/devices/{device}/pairing-code",
+     "grupo": "Números",
+     "permission": "accounts:operate",
+     "purpose": null,
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "device_id",
+      "phone"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número (dev_…)",
+       "api": "device"
+      },
+      "phone": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Código de país y número, solo dígitos (8 a 15), sin +"
+      }
+     },
+     "example": {
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj",
+      "phone": "5491155550001"
+     },
+     "example_from": "spec"
+    },
+    "phone_check": {
+     "summary": "Verificar teléfonos en WhatsApp",
+     "method": "POST",
+     "path": "/api/v1/devices/{device}/phone-check",
+     "grupo": "Números",
+     "permission": "conversations:read",
+     "purpose": null,
+     "read_only": true,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "device_id",
+      "phones"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número (dev_…)",
+       "api": "device"
+      },
+      "phones": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "minItems": 1,
+        "maxItems": 500,
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "De 1 a 500 teléfonos: código de país y número, solo dígitos (8 a 15), sin +"
+      }
+     },
+     "example": {
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj",
+      "phones": [
+       "5491155550001",
+       "5491155550002",
+       "573001112233"
+      ]
+     },
+     "example_from": "spec"
+    },
+    "set_proxy": {
+     "summary": "Configurar el proxy de un número",
+     "method": "PUT",
+     "path": "/api/v1/devices/{device}/proxy",
+     "grupo": "Números",
+     "permission": "accounts:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "device_id",
+      "url"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número (dev_…)",
+       "api": "device"
+      },
+      "url": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "URL del proxy (http, https o socks5, con host y puerto válidos, sin ruta, query ni fragmento)"
+      },
+      "enabled": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ],
+        "e": [
+         true
+        ]
+       },
+       "enum": [
+        true
+       ],
+       "desc": "Opcional; solo acepta true"
+      }
+     },
+     "example": {
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj",
+      "url": "https://proxy.example:8080"
+     },
+     "example_from": "diseno"
+    },
+    "delete_proxy": {
+     "summary": "Quitar el proxy de un número",
+     "method": "DELETE",
+     "path": "/api/v1/devices/{device}/proxy",
+     "grupo": "Números",
+     "permission": "accounts:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número (dev_…)",
+       "api": "device"
+      }
+     },
+     "example": {
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj"
+     },
+     "example_from": "armado"
+    },
+    "get_profile": {
+     "summary": "Ver el perfil de WhatsApp",
+     "method": "GET",
+     "path": "/api/v1/devices/{device}/profile",
+     "grupo": "Números",
+     "permission": "accounts:read",
+     "purpose": null,
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número (dev_…)",
+       "api": "device"
+      }
+     },
+     "example": {
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj"
+     },
+     "example_from": "armado"
+    },
+    "update_profile": {
+     "summary": "Editar el nombre y el recado de WhatsApp",
+     "method": "PUT",
+     "path": "/api/v1/devices/{device}/profile",
+     "grupo": "Números",
+     "permission": "accounts:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "device_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número (dev_…)",
+       "api": "device"
+      },
+      "name": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Nombre del perfil de WhatsApp"
+      },
+      "about": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Recado del perfil"
+      }
+     },
+     "example": {
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj",
+      "name": "Ventas Funnelchat",
+      "about": "Atendemos de lunes a viernes"
+     },
+     "example_from": "spec",
+     "unavailable": {
+      "picture": {
+       "motivo": "La foto se ofrece solo para consulta en el MCP."
+      }
+     }
+    },
+    "update_privacy": {
+     "summary": "Cambiar la privacidad de WhatsApp",
+     "method": "PUT",
+     "path": "/api/v1/devices/{device}/privacy",
+     "grupo": "Números",
+     "permission": "accounts:write",
+     "purpose": null,
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "device_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número (dev_…)",
+       "api": "device"
+      },
+      "last_seen": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "all",
+         "contacts",
+         "contacts_except",
+         "nobody"
+        ]
+       },
+       "enum": [
+        "all",
+        "contacts",
+        "contacts_except",
+        "nobody"
+       ],
+       "desc": "Quién ve tu «última vez»"
+      },
+      "profile_photo": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "all",
+         "contacts",
+         "contacts_except",
+         "nobody"
+        ]
+       },
+       "enum": [
+        "all",
+        "contacts",
+        "contacts_except",
+        "nobody"
+       ],
+       "desc": "Quién ve tu foto de perfil"
+      },
+      "about": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "all",
+         "contacts",
+         "contacts_except",
+         "nobody"
+        ]
+       },
+       "enum": [
+        "all",
+        "contacts",
+        "contacts_except",
+        "nobody"
+       ],
+       "desc": "Quién ve tu recado"
+      },
+      "group_add": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "all",
+         "contacts",
+         "contacts_except"
+        ]
+       },
+       "enum": [
+        "all",
+        "contacts",
+        "contacts_except"
+       ],
+       "desc": "Quién puede agregarte a grupos (no admite nobody)"
+      },
+      "online": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "all",
+         "same_as_last_seen"
+        ]
+       },
+       "enum": [
+        "all",
+        "same_as_last_seen"
+       ],
+       "desc": "Quién ve cuando estás en línea"
+      },
+      "read_receipts": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "Confirmaciones de lectura (los dos tics azules)"
+      },
+      "default_message_duration": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "off",
+         "24h",
+         "7d",
+         "90d"
+        ]
+       },
+       "enum": [
+        "off",
+        "24h",
+        "7d",
+        "90d"
+       ],
+       "desc": "Duración de los mensajes temporales en los chats nuevos"
+      },
+      "except_add": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "maxItems": 100,
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Teléfonos que se suman a la lista de excluidos de cada ajuste en contacts_except de este pedido"
+      },
+      "except_remove": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "maxItems": 100,
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Teléfonos que salen de la lista de excluidos de cada ajuste en contacts_except de este pedido"
+      }
+     },
+     "example": {
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj",
+      "last_seen": "contacts_except",
+      "except_add": [
+       "5491155550001"
+      ]
+     },
+     "example_from": "spec"
+    },
+    "list_disallowed_contacts": {
+     "summary": "Ver los contactos excluidos de un ajuste",
+     "method": "GET",
+     "path": "/api/v1/devices/{device}/privacy/disallowed-contacts",
+     "grupo": "Números",
+     "permission": "accounts:read",
+     "purpose": null,
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id",
+      "setting"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del número (dev_…)",
+       "api": "device"
+      },
+      "setting": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "last_seen",
+         "profile_photo",
+         "about",
+         "group_add"
+        ]
+       },
+       "enum": [
+        "last_seen",
+        "profile_photo",
+        "about",
+        "group_add"
+       ],
+       "desc": "El ajuste"
+      }
+     },
+     "example": {
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj",
+      "setting": "last_seen"
+     },
+     "example_from": "armado"
     },
     "get_username": {
      "summary": "Ver el nombre de usuario de un número",
@@ -856,6 +1746,7 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
         "i": {
          "t": [
           "string"
@@ -1235,6 +2126,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 2,
         "i": {
          "t": [
           "string"
@@ -1568,6 +2461,7 @@
          "array",
          "null"
         ],
+        "maxItems": 50,
         "i": {
          "t": [
           "string"
@@ -1730,6 +2624,8 @@
           "t": [
            "array"
           ],
+          "minItems": 2,
+          "maxItems": 10,
           "i": {
            "t": [
             "object"
@@ -1825,6 +2721,7 @@
             "t": [
              "array"
             ],
+            "minItems": 1,
             "i": {
              "t": [
               "object"
@@ -1839,6 +2736,7 @@
                "t": [
                 "array"
                ],
+               "minItems": 1,
                "i": {
                 "t": [
                  "object"
@@ -2113,6 +3011,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 5,
         "i": {
          "t": [
           "string"
@@ -2287,6 +3187,7 @@
          "array",
          "null"
         ],
+        "maxItems": 50,
         "i": {
          "t": [
           "string"
@@ -2302,6 +3203,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 10,
         "i": {
          "t": [
           "object"
@@ -2502,6 +3405,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 5,
         "i": {
          "t": [
           "object"
@@ -4695,6 +5600,7 @@
             "array",
             "null"
            ],
+           "maxItems": 50,
            "i": {
             "t": [
              "string"
@@ -4874,6 +5780,7 @@
         "t": [
          "array"
         ],
+        "maxItems": 100,
         "i": {
          "t": [
           "object"
@@ -4981,6 +5888,7 @@
         "t": [
          "array"
         ],
+        "maxItems": 100,
         "i": {
          "t": [
           "object"
@@ -5412,6 +6320,7 @@
            "t": [
             "array"
            ],
+           "minItems": 1,
            "i": {
             "t": [
              "string"
@@ -5558,6 +6467,7 @@
            "t": [
             "array"
            ],
+           "minItems": 1,
            "i": {
             "t": [
              "string"
@@ -5667,6 +6577,7 @@
             "array",
             "null"
            ],
+           "maxItems": 50,
            "i": {
             "t": [
              "string"
@@ -6022,6 +6933,7 @@
         "t": [
          "array"
         ],
+        "maxItems": 30,
         "i": {
          "t": [
           "object"
@@ -6109,6 +7021,7 @@
              "t": [
               "array"
              ],
+             "maxItems": 50,
              "i": {
               "t": [
                "string"
@@ -6120,6 +7033,7 @@
               "array",
               "null"
              ],
+             "maxItems": 100,
              "i": {
               "t": [
                "string"
@@ -6131,6 +7045,7 @@
               "array",
               "null"
              ],
+             "maxItems": 100,
              "i": {
               "t": [
                "string"
@@ -6142,6 +7057,7 @@
               "array",
               "null"
              ],
+             "maxItems": 100,
              "i": {
               "t": [
                "string"
@@ -6153,6 +7069,7 @@
               "array",
               "null"
              ],
+             "maxItems": 100,
              "i": {
               "t": [
                "string"
@@ -6164,6 +7081,7 @@
               "array",
               "null"
              ],
+             "maxItems": 100,
              "i": {
               "t": [
                "string"
@@ -6175,6 +7093,7 @@
               "array",
               "null"
              ],
+             "maxItems": 100,
              "i": {
               "t": [
                "string"
@@ -6201,6 +7120,7 @@
         "t": [
          "array"
         ],
+        "maxItems": 5,
         "i": {
          "t": [
           "object"
@@ -6378,6 +7298,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 200,
         "i": {
          "t": [
           "object"
@@ -6451,6 +7373,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 200,
         "i": {
          "t": [
           "object"
@@ -7202,6 +8126,7 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
         "i": {
          "t": [
           "string"
@@ -7636,6 +8561,7 @@
         "t": [
          "array"
         ],
+        "maxItems": 200,
         "i": {
          "t": [
           "object"
@@ -7710,6 +8636,7 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
         "i": {
          "t": [
           "string"
@@ -7848,6 +8775,7 @@
         "t": [
          "array"
         ],
+        "maxItems": 200,
         "i": {
          "t": [
           "object"
@@ -8329,6 +9257,7 @@
          "array",
          "null"
         ],
+        "maxItems": 3,
         "i": {
          "t": [
           "object"
@@ -8422,6 +9351,8 @@
           "t": [
            "array"
           ],
+          "minItems": 2,
+          "maxItems": 10,
           "i": {
            "t": [
             "object"
@@ -8489,6 +9420,8 @@
              "t": [
               "array"
              ],
+             "minItems": 1,
+             "maxItems": 2,
              "i": {
               "t": [
                "object"
@@ -8798,6 +9731,7 @@
          "array",
          "null"
         ],
+        "maxItems": 3,
         "i": {
          "t": [
           "object"
@@ -9264,12 +10198,9 @@
      "purpose": "Úsalo si creaste o cambiaste una plantilla directamente en Meta y todavía no aparece en tu lista (llegan solas una vez por día): la trae en el momento",
      "read_only": false,
      "destructive": false,
-     "body": "object",
+     "body": null,
      "required": [
-      "device_id",
-      "name",
-      "language_code",
-      "category"
+      "device_id"
      ],
      "params": {
       "device_id": {
@@ -9282,647 +10213,12 @@
        },
        "desc": "Número oficial cuyas plantillas traes",
        "api": "device"
-      },
-      "name": {
-       "in": "body",
-       "type": "string",
-       "schema": {
-        "t": [
-         "string"
-        ]
-       },
-       "desc": "Nombre en Meta: minúsculas, números y _"
-      },
-      "language_code": {
-       "in": "body",
-       "type": "string",
-       "schema": {
-        "t": [
-         "string"
-        ],
-        "e": [
-         "af",
-         "sq",
-         "ar",
-         "ar_EG",
-         "ar_AE",
-         "ar_LB",
-         "ar_MA",
-         "ar_QA",
-         "az",
-         "be_BY",
-         "bn",
-         "bn_IN",
-         "bg",
-         "ca",
-         "zh_CN",
-         "zh_HK",
-         "zh_TW",
-         "hr",
-         "cs",
-         "da",
-         "prs_AF",
-         "nl",
-         "nl_BE",
-         "en",
-         "en_GB",
-         "en_US",
-         "en_AE",
-         "en_AU",
-         "en_CA",
-         "en_GH",
-         "en_IE",
-         "en_IN",
-         "en_JM",
-         "en_MY",
-         "en_NZ",
-         "en_QA",
-         "en_SG",
-         "en_UG",
-         "en_ZA",
-         "et",
-         "fil",
-         "fi",
-         "fr",
-         "fr_BE",
-         "fr_CA",
-         "fr_CH",
-         "fr_CI",
-         "fr_MA",
-         "ka",
-         "de",
-         "de_AT",
-         "de_CH",
-         "el",
-         "gu",
-         "ha",
-         "he",
-         "hi",
-         "hu",
-         "id",
-         "ga",
-         "it",
-         "ja",
-         "kn",
-         "kk",
-         "rw_RW",
-         "ko",
-         "ky_KG",
-         "lo",
-         "lv",
-         "lt",
-         "mk",
-         "ms",
-         "ml",
-         "mr",
-         "nb",
-         "ps_AF",
-         "fa",
-         "pl",
-         "pt_BR",
-         "pt_PT",
-         "pa",
-         "ro",
-         "ru",
-         "sr",
-         "si_LK",
-         "sk",
-         "sl",
-         "es",
-         "es_AR",
-         "es_CL",
-         "es_CO",
-         "es_CR",
-         "es_DO",
-         "es_EC",
-         "es_HN",
-         "es_MX",
-         "es_PA",
-         "es_PE",
-         "es_ES",
-         "es_UY",
-         "sw",
-         "sv",
-         "ta",
-         "te",
-         "th",
-         "tr",
-         "uk",
-         "ur",
-         "uz",
-         "vi",
-         "zu"
-        ]
-       },
-       "enum": [
-        "af",
-        "sq",
-        "ar",
-        "ar_EG",
-        "ar_AE",
-        "ar_LB",
-        "ar_MA",
-        "ar_QA",
-        "az",
-        "be_BY",
-        "bn",
-        "bn_IN",
-        "bg",
-        "ca",
-        "zh_CN",
-        "zh_HK",
-        "zh_TW",
-        "hr",
-        "cs",
-        "da",
-        "prs_AF",
-        "nl",
-        "nl_BE",
-        "en",
-        "en_GB",
-        "en_US",
-        "en_AE",
-        "en_AU",
-        "en_CA",
-        "en_GH",
-        "en_IE",
-        "en_IN",
-        "en_JM",
-        "en_MY",
-        "en_NZ",
-        "en_QA",
-        "en_SG",
-        "en_UG",
-        "en_ZA",
-        "et",
-        "fil",
-        "fi",
-        "fr",
-        "fr_BE",
-        "fr_CA",
-        "fr_CH",
-        "fr_CI",
-        "fr_MA",
-        "ka",
-        "de",
-        "de_AT",
-        "de_CH",
-        "el",
-        "gu",
-        "ha",
-        "he",
-        "hi",
-        "hu",
-        "id",
-        "ga",
-        "it",
-        "ja",
-        "kn",
-        "kk",
-        "rw_RW",
-        "ko",
-        "ky_KG",
-        "lo",
-        "lv",
-        "lt",
-        "mk",
-        "ms",
-        "ml",
-        "mr",
-        "nb",
-        "ps_AF",
-        "fa",
-        "pl",
-        "pt_BR",
-        "pt_PT",
-        "pa",
-        "ro",
-        "ru",
-        "sr",
-        "si_LK",
-        "sk",
-        "sl",
-        "es",
-        "es_AR",
-        "es_CL",
-        "es_CO",
-        "es_CR",
-        "es_DO",
-        "es_EC",
-        "es_HN",
-        "es_MX",
-        "es_PA",
-        "es_PE",
-        "es_ES",
-        "es_UY",
-        "sw",
-        "sv",
-        "ta",
-        "te",
-        "th",
-        "tr",
-        "uk",
-        "ur",
-        "uz",
-        "vi",
-        "zu"
-       ],
-       "desc": "Idioma, con el código de Meta"
-      },
-      "category": {
-       "in": "body",
-       "type": "string",
-       "schema": {
-        "t": [
-         "string"
-        ],
-        "e": [
-         "UTILITY",
-         "MARKETING",
-         "AUTHENTICATION"
-        ]
-       },
-       "enum": [
-        "UTILITY",
-        "MARKETING",
-        "AUTHENTICATION"
-       ],
-       "desc": "Categoría que pides"
-      },
-      "type": {
-       "in": "body",
-       "type": "string",
-       "schema": {
-        "t": [
-         "string"
-        ],
-        "e": [
-         "text",
-         "image",
-         "document",
-         "video",
-         "location",
-         "default"
-        ]
-       },
-       "enum": [
-        "text",
-        "image",
-        "document",
-        "video",
-        "location",
-        "default"
-       ],
-       "desc": "Encabezado clásico: text, image, video o document"
-      },
-      "header": {
-       "in": "body",
-       "type": "string",
-       "schema": {
-        "t": [
-         "string",
-         "null"
-        ]
-       },
-       "desc": "Texto del encabezado, con type text"
-      },
-      "file": {
-       "in": "body",
-       "type": "string",
-       "schema": {
-        "t": [
-         "string"
-        ]
-       },
-       "desc": "Archivo del encabezado ya guardado en tu cuenta (no una URL)"
-      },
-      "body": {
-       "in": "body",
-       "type": "string",
-       "schema": {
-        "t": [
-         "string"
-        ]
-       },
-       "desc": "Texto del mensaje"
-      },
-      "parameter_format": {
-       "in": "body",
-       "type": "string",
-       "schema": {
-        "t": [
-         "string",
-         "null"
-        ],
-        "e": [
-         "positional",
-         "named",
-         null
-        ]
-       },
-       "enum": [
-        "positional",
-        "named"
-       ],
-       "desc": "Formato de las variables de body: positional ({{1}}, {{2}}…, el de siempre si no lo mandas) o named…"
-      },
-      "params": {
-       "in": "body",
-       "type": "{body: object, samples: {body: object}}",
-       "schema": {
-        "t": [
-         "object",
-         "null"
-        ],
-        "p": {
-         "body": {
-          "t": [
-           "object"
-          ],
-          "libre": true
-         },
-         "samples": {
-          "t": [
-           "object"
-          ],
-          "p": {
-           "body": {
-            "t": [
-             "object"
-            ],
-            "libre": true
-           }
-          }
-         }
-        }
-       },
-       "desc": "Valor y ejemplo para Meta de cada variable; obligatorio si body tiene variables"
-      },
-      "footer": {
-       "in": "body",
-       "type": "string",
-       "schema": {
-        "t": [
-         "string",
-         "null"
-        ]
-       },
-       "desc": "Pie corto, debajo del mensaje"
-      },
-      "buttons": {
-       "in": "body",
-       "type": "array<{type*: string, text: string, url: string, phone_number: string, flow_id: string, flow_action: string, navigate_screen: string, section: string, example: string, otp_type: string}>",
-       "schema": {
-        "t": [
-         "array",
-         "null"
-        ],
-        "i": {
-         "t": [
-          "object"
-         ],
-         "p": {
-          "type": {
-           "t": [
-            "string"
-           ],
-           "e": [
-            "QUICK_REPLY",
-            "URL",
-            "PHONE_NUMBER",
-            "FLOW",
-            "CATALOG",
-            "MPM",
-            "COPY_CODE",
-            "copy_code",
-            "OTP"
-           ]
-          },
-          "text": {
-           "t": [
-            "string"
-           ]
-          },
-          "url": {
-           "t": [
-            "string"
-           ]
-          },
-          "phone_number": {
-           "t": [
-            "string"
-           ]
-          },
-          "flow_id": {
-           "t": [
-            "string"
-           ]
-          },
-          "flow_action": {
-           "t": [
-            "string"
-           ],
-           "e": [
-            "navigate",
-            "data_exchange"
-           ]
-          },
-          "navigate_screen": {
-           "t": [
-            "string"
-           ]
-          },
-          "section": {
-           "t": [
-            "string"
-           ]
-          },
-          "example": {
-           "t": [
-            "string"
-           ]
-          },
-          "otp_type": {
-           "t": [
-            "string"
-           ],
-           "e": [
-            "COPY_CODE"
-           ]
-          }
-         },
-         "r": [
-          "type"
-         ]
-        }
-       },
-       "desc": "Hasta 3 botones, agrupados por tipo"
-      },
-      "carousel": {
-       "in": "body",
-       "type": "{cards*: array<{header*: object, body*: string, params: array<any>, buttons*: array<object>}>}",
-       "schema": {
-        "t": [
-         "object"
-        ],
-        "p": {
-         "cards": {
-          "t": [
-           "array"
-          ],
-          "i": {
-           "t": [
-            "object"
-           ],
-           "p": {
-            "header": {
-             "t": [
-              "object"
-             ],
-             "p": {
-              "type": {
-               "t": [
-                "string"
-               ],
-               "e": [
-                "image",
-                "video"
-               ]
-              },
-              "file": {
-               "t": [
-                "string"
-               ]
-              }
-             },
-             "r": [
-              "type",
-              "file"
-             ]
-            },
-            "body": {
-             "t": [
-              "string"
-             ]
-            },
-            "params": {
-             "t": [
-              "object",
-              "array",
-              "null"
-             ],
-             "p": {
-              "body": {
-               "t": [
-                "object"
-               ],
-               "libre": true
-              },
-              "samples": {
-               "t": [
-                "object"
-               ],
-               "p": {
-                "body": {
-                 "t": [
-                  "object"
-                 ],
-                 "libre": true
-                }
-               }
-              }
-             }
-            },
-            "buttons": {
-             "t": [
-              "array"
-             ],
-             "i": {
-              "t": [
-               "object"
-              ],
-              "p": {
-               "type": {
-                "t": [
-                 "string"
-                ],
-                "e": [
-                 "QUICK_REPLY",
-                 "URL"
-                ]
-               },
-               "text": {
-                "t": [
-                 "string"
-                ]
-               },
-               "url": {
-                "t": [
-                 "string"
-                ]
-               },
-               "example": {
-                "t": [
-                 "string"
-                ]
-               }
-              },
-              "r": [
-               "type",
-               "text"
-              ]
-             }
-            }
-           },
-           "r": [
-            "header",
-            "body",
-            "buttons"
-           ]
-          }
-         }
-        },
-        "r": [
-         "cards"
-        ]
-       },
-       "desc": "Todas las tarjetas tienen el mismo tipo de encabezado y los mismos tipos y orden de botones"
-      },
-      "add_security_recommendation": {
-       "in": "body",
-       "type": "boolean",
-       "schema": {
-        "t": [
-         "boolean"
-        ]
-       }
-      },
-      "code_expiration_minutes": {
-       "in": "body",
-       "type": "integer",
-       "schema": {
-        "t": [
-         "integer"
-        ]
-       },
-       "max": 90
       }
      },
      "example": {
-      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
-      "name": "codigo_acceso",
-      "category": "AUTHENTICATION",
-      "language_code": "es",
-      "buttons": [
-       {
-        "type": "COPY_CODE",
-        "text": "Copiar código"
-       }
-      ],
-      "add_security_recommendation": true,
-      "code_expiration_minutes": 5
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
-     "example_from": "spec"
+     "example_from": "armado"
     }
    }
   },
@@ -10771,6 +11067,8 @@
           "t": [
            "array"
           ],
+          "minItems": 2,
+          "maxItems": 12,
           "i": {
            "t": [
             "string"
@@ -11262,6 +11560,7 @@
         "t": [
          "array"
         ],
+        "maxItems": 20,
         "i": {
          "t": [
           "string"
@@ -11449,6 +11748,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 20,
         "i": {
          "t": [
           "string"
@@ -11513,6 +11814,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 20,
         "i": {
          "t": [
           "string"
@@ -11576,6 +11879,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 20,
         "i": {
          "t": [
           "string"
@@ -11639,6 +11944,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 20,
         "i": {
          "t": [
           "string"
@@ -12082,6 +12389,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 20,
         "i": {
          "t": [
           "string"
@@ -12146,6 +12455,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 20,
         "i": {
          "t": [
           "string"
@@ -13678,6 +13989,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 20,
         "i": {
          "t": [
           "string"
@@ -13742,6 +14055,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 20,
         "i": {
          "t": [
           "string"
@@ -13806,6 +14121,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 20,
         "i": {
          "t": [
           "string"
@@ -13870,6 +14187,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 10,
         "i": {
          "t": [
           "string"
@@ -14417,6 +14736,8 @@
         "t": [
          "array"
         ],
+        "minItems": 2,
+        "maxItems": 20,
         "i": {
          "t": [
           "object"
@@ -14612,6 +14933,7 @@
         "t": [
          "array"
         ],
+        "maxItems": 7,
         "i": {
          "t": [
           "string"
@@ -14960,6 +15282,8 @@
         "t": [
          "array"
         ],
+        "minItems": 2,
+        "maxItems": 20,
         "i": {
          "t": [
           "object"
@@ -15208,6 +15532,7 @@
         "t": [
          "array"
         ],
+        "maxItems": 7,
         "i": {
          "t": [
           "string"
@@ -16618,6 +16943,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 3,
         "i": {
          "t": [
           "object"
@@ -16702,6 +17029,7 @@
         "t": [
          "array"
         ],
+        "maxItems": 200,
         "i": {
          "t": [
           "object"
@@ -16725,6 +17053,7 @@
            "t": [
             "array"
            ],
+           "maxItems": 500,
            "i": {
             "t": [
              "string"
@@ -16747,6 +17076,7 @@
         "t": [
          "array"
         ],
+        "maxItems": 500,
         "i": {
          "t": [
           "string"
@@ -17013,6 +17343,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 3,
         "i": {
          "t": [
           "object"
@@ -17097,6 +17429,7 @@
         "t": [
          "array"
         ],
+        "maxItems": 200,
         "i": {
          "t": [
           "object"
@@ -17120,6 +17453,7 @@
            "t": [
             "array"
            ],
+           "maxItems": 500,
            "i": {
             "t": [
              "string"
@@ -17142,6 +17476,7 @@
         "t": [
          "array"
         ],
+        "maxItems": 500,
         "i": {
          "t": [
           "string"
@@ -19038,6 +19373,7 @@
          "array",
          "null"
         ],
+        "maxItems": 10,
         "i": {
          "t": [
           "object"
@@ -19047,6 +19383,8 @@
            "t": [
             "array"
            ],
+           "minItems": 1,
+           "maxItems": 50,
            "i": {
             "t": [
              "string"
@@ -19156,6 +19494,7 @@
             "array",
             "null"
            ],
+           "maxItems": 50,
            "i": {
             "t": [
              "string"
@@ -19431,6 +19770,7 @@
          "array",
          "null"
         ],
+        "maxItems": 10,
         "i": {
          "t": [
           "object"
@@ -19440,6 +19780,8 @@
            "t": [
             "array"
            ],
+           "minItems": 1,
+           "maxItems": 50,
            "i": {
             "t": [
              "string"
@@ -19549,6 +19891,7 @@
             "array",
             "null"
            ],
+           "maxItems": 50,
            "i": {
             "t": [
              "string"
@@ -19613,6 +19956,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 100,
         "i": {
          "t": [
           "string"
@@ -19903,6 +20248,7 @@
         "t": [
          "array"
         ],
+        "maxItems": 16,
         "i": {
          "t": [
           "integer"
@@ -20526,6 +20872,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 50,
         "i": {
          "t": [
           "string"
@@ -21217,6 +21565,7 @@
         "t": [
          "array"
         ],
+        "maxItems": 50,
         "i": {
          "t": [
           "string"
@@ -21713,6 +22062,7 @@
           "t": [
            "array"
           ],
+          "maxItems": 20,
           "i": {
            "t": [
             "object"
@@ -21758,6 +22108,7 @@
                 "array",
                 "null"
                ],
+               "maxItems": 50,
                "i": {
                 "t": [
                  "object"
@@ -21774,6 +22125,7 @@
                    "array",
                    "null"
                   ],
+                  "maxItems": 200,
                   "i": {
                    "t": [
                     "string"
@@ -21789,6 +22141,7 @@
              "t": [
               "array"
              ],
+             "maxItems": 100,
              "i": {
               "o": [
                {
@@ -21840,6 +22193,7 @@
                    "array",
                    "null"
                   ],
+                  "maxItems": 200,
                   "i": {
                    "t": [
                     "object"
@@ -22585,6 +22939,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 15,
         "i": {
          "t": [
           "object"
@@ -22712,6 +23068,7 @@
          "array",
          "null"
         ],
+        "maxItems": 15,
         "i": {
          "t": [
           "object"
@@ -22846,6 +23203,7 @@
          "array",
          "null"
         ],
+        "maxItems": 15,
         "i": {
          "t": [
           "object"
@@ -23044,6 +23402,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 200,
         "i": {
          "t": [
           "string"
@@ -23204,6 +23564,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 200,
         "i": {
          "t": [
           "string"
@@ -23320,6 +23682,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 200,
         "i": {
          "t": [
           "string"
@@ -23425,6 +23789,7 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
         "i": {
          "t": [
           "string"
@@ -24404,6 +24769,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 50,
         "i": {
          "t": [
           "string"
@@ -24511,6 +24878,7 @@
            "array",
            "null"
           ],
+          "maxItems": 100,
           "i": {
            "t": [
             "string"
@@ -24668,6 +25036,7 @@
          "array",
          "null"
         ],
+        "minItems": 1,
         "i": {
          "t": [
           "string"
@@ -24777,6 +25146,8 @@
         "t": [
          "array"
         ],
+        "minItems": 1,
+        "maxItems": 50,
         "i": {
          "t": [
           "string"
@@ -24884,6 +25255,7 @@
            "array",
            "null"
           ],
+          "maxItems": 100,
           "i": {
            "t": [
             "string"
@@ -25041,6 +25413,7 @@
          "array",
          "null"
         ],
+        "minItems": 1,
         "i": {
          "t": [
           "string"
@@ -25925,6 +26298,7 @@
         "t": [
          "array"
         ],
+        "maxItems": 7,
         "i": {
          "t": [
           "string"

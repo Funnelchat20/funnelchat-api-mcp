@@ -4,7 +4,7 @@
     {
       "name": "numbers",
       "title": "Números",
-      "description": "Números de WhatsApp: ver, crear por QR, editar, desconectar, salud, cola de mensajes y Conversions API.",
+      "description": "Números de WhatsApp: conexión, verificación de teléfonos, perfiles, privacidad, proxy, salud, cola y Conversions API.",
       "grupos": [
         "Números",
         "Cola de mensajes de un número",
@@ -303,7 +303,19 @@
     "POST /api/v1/channels/{channel}/admins/accept": "channel_accept_admin",
     "DELETE /api/v1/channels/{channel}/admins/{phone}": "channel_remove_admin",
     "POST /api/v1/channels/{channel}/transfer-ownership": "channel_transfer_ownership",
-    "GET /api/v1/channels/{channel}/subscribers": "channel_subscribers"
+    "GET /api/v1/channels/{channel}/subscribers": "channel_subscribers",
+    "POST /api/v1/devices/delete": "bulk_delete",
+    "GET /api/v1/devices/{device}/business-profile": "get_business_profile",
+    "PATCH /api/v1/devices/{device}/business-profile": "update_business_profile",
+    "GET /api/v1/devices/{device}/business-profile/categories": "list_business_categories",
+    "POST /api/v1/devices/{device}/pairing-code": "pairing_code",
+    "POST /api/v1/devices/{device}/phone-check": "phone_check",
+    "PUT /api/v1/devices/{device}/proxy": "set_proxy",
+    "DELETE /api/v1/devices/{device}/proxy": "delete_proxy",
+    "GET /api/v1/devices/{device}/profile": "get_profile",
+    "PUT /api/v1/devices/{device}/profile": "update_profile",
+    "PUT /api/v1/devices/{device}/privacy": "update_privacy",
+    "GET /api/v1/devices/{device}/privacy/disallowed-contacts": "list_disallowed_contacts"
   },
   "destructivas": {
     "_comment": "La spec dice qué no se deshace con x-fc-destructive y qué se pierde con su aviso «No se puede deshacer». Aquí va solo lo que la spec no marca, o marca false y el MCP pide confirmación igual; el texto es lo que el modelo le cuenta a la persona antes de preguntarle. Cuando la spec marque una, el generador avisa que sobra.",
@@ -336,7 +348,8 @@
   "lecturas_por_post": {
     "_comment": "POST que solo leen: van en el modo --read-only.",
     "POST /api/v1/broadcasts/contacts": "Solo busca contactos.",
-    "POST /api/v1/broadcasts/contacts-count": "Solo cuenta contactos."
+    "POST /api/v1/broadcasts/contacts-count": "Solo cuenta contactos.",
+    "POST /api/v1/devices/{device}/phone-check": "Solo verifica teléfonos, sin enviar ni guardar."
   },
   "escrituras_por_get": {
     "_comment": "GET que guardan algo: quedan fuera del modo --read-only. Si la spec lo marca con x-fc-access write, el generador avisa que sobra.",
@@ -374,6 +387,23 @@
         "input_tag",
         "output_tag"
       ]
+    },
+    "POST /api/v1/devices/{device}/templates": {
+      "sin_cuerpo": true,
+      "motivo": "Con cuerpo esta ruta crea una plantilla. sync_from_meta solo sincroniza."
+    },
+    "PUT /api/v1/devices/{device}/profile": {
+      "summary": "Editar el nombre y el recado de WhatsApp",
+      "quitar_params": [
+        "picture"
+      ],
+      "motivo": "La foto se ofrece solo para consulta en el MCP."
+    },
+    "PATCH /api/v1/devices/{device}/business-profile": {
+      "quitar_params": [
+        "name"
+      ],
+      "motivo": "El perfil comercial no admite cambiar el nombre."
     }
   },
   "ejemplos": {
@@ -624,6 +654,10 @@
     "forms.create": {
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "template_key": "lead"
+    },
+    "numbers.set_proxy": {
+      "device": "dev_Aj6gAFmh4vPfCz7M7TwPMrj",
+      "url": "https://proxy.example:8080"
     }
   },
   "aplazadas": [
@@ -668,18 +702,6 @@
     "DELETE /api/v1/contacts/{contact}/messages/{message}/pin",
     "PUT /api/v1/contacts/{contact}/block",
     "POST /api/v1/contacts/{contact}/report",
-    "GET /api/v1/devices/{device}/blocked-contacts",
-    "POST /api/v1/devices/delete",
-    "GET /api/v1/devices/{device}/business-profile",
-    "PATCH /api/v1/devices/{device}/business-profile",
-    "GET /api/v1/devices/{device}/business-profile/categories",
-    "POST /api/v1/devices/{device}/pairing-code",
-    "POST /api/v1/devices/{device}/phone-check",
-    "PUT /api/v1/devices/{device}/proxy",
-    "DELETE /api/v1/devices/{device}/proxy",
-    "GET /api/v1/devices/{device}/profile",
-    "PUT /api/v1/devices/{device}/profile",
-    "PUT /api/v1/devices/{device}/privacy",
-    "GET /api/v1/devices/{device}/privacy/disallowed-contacts"
+    "GET /api/v1/devices/{device}/blocked-contacts"
   ]
 }

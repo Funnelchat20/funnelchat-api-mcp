@@ -42,7 +42,7 @@ const contrato = (spec, metodo, ruta) => {
 };
 
 // Las acciones que solo sirven con el número oficial (plantillas, formularios, salud, Meta).
-const OFICIAL = /^(templates|forms)\.|^numbers\.(get_health|refresh_health|get_username|get_username_suggestions|reserve_username|set_capi_dataset|test_capi)$|^messages\.(send_template|send_form|typing)$|^contacts\.get_meta_window$/;
+const OFICIAL = /^(templates|forms)\.|^numbers\.(update_business_profile|get_health|refresh_health|get_username|get_username_suggestions|reserve_username|set_capi_dataset|test_capi)$|^messages\.(send_template|send_form|typing)$|^contacts\.get_meta_window$/;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ID = /^([a-z]{3})_[A-Za-z0-9]{23}$/;
@@ -89,7 +89,7 @@ function conIds(clave, tool, valor) {
 // Lo que crea lo que otros necesitan va primero y en este orden: el formulario se arma y se publica
 // antes de mandarlo, y el envío a un grupo deja la acción que lee group_actions.get_action.
 const PRIMERO = [
-  'contacts.create', 'tags.create', 'custom_fields.create', 'forms.create', 'forms.update', 'forms.publish',
+  'numbers.create', 'contacts.create', 'tags.create', 'custom_fields.create', 'forms.create', 'forms.update', 'forms.publish',
   'connect_links.create', 'webhooks.create', 'groups.import', 'groups.send_message', 'messages.send', 'messages.send_form',
 ];
 // Después, lo demás que crea; luego lo que lee y lo que cambia, y al final lo que no se deshace. Los
@@ -97,6 +97,7 @@ const PRIMERO = [
 function orden({ clave, a }) {
   const i = PRIMERO.indexOf(clave);
   if (i > -1) return i - PRIMERO.length;
+  if (clave === 'numbers.bulk_delete') return 4; // El número oficial se usa hasta el final.
   if (a.destructive && !a.sends) return 3;
   if (a.method === 'POST' && !a.read_only) return 0;
   if (a.read_only) return 1;
@@ -138,13 +139,18 @@ after(async () => {
 });
 
 test('cada ejemplo del help pasa la validación y la API lo acepta', { skip: SIN_SANDBOX }, async (t) => {
+  let qrNuevo;
   const malos = [];
   const otraSpec = [];
   for (const { tool, nombre, clave, a } of acciones) {
     const params = conIds(clave, tool, a.example);
+    // El QR de la semilla ya está conectado y se borra con numbers.delete.
+    if (clave === 'numbers.pairing_code') params.device_id = qrNuevo;
+    if (clave === 'numbers.bulk_delete') params.device_ids = [qrNuevo, SEMILLA.oficial];
     const r = await llamar(client, tool, { action: nombre, params, ...(a.destructive ? { confirm: true } : {}) });
     const status = r.isError ? (r.datos?.status ?? 0) : 200;
     const codigo = r.isError ? r.datos?.error : null;
+    if (clave === 'numbers.create' && !r.isError) qrNuevo = (r.datos.data ?? r.datos).id;
     if (!r.isError) anotarIds(tool, r.datos);
     // El contacto completa el formulario: deja la respuesta que leen las acciones de forms.
     if (clave === 'messages.send_form' && !r.isError) {

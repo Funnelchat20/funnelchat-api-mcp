@@ -234,6 +234,8 @@ export function esquema(s, prof = 0) {
   if (t.length) out.t = t;
   if (s.enum) out.e = s.enum;
   else if (s.const !== undefined) out.e = [s.const];
+  if (s.minItems !== undefined) out.minItems = s.minItems;
+  if (s.maxItems !== undefined) out.maxItems = s.maxItems;
   if (t.includes('array') && s.items && prof < 8) out.i = esquema(s.items, prof + 1);
   if ((t.includes('object') || s.properties) && prof < 8) {
     if (s.properties) {
@@ -508,7 +510,8 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
         if ((p.required || p.in === 'path') && !obligatorios.includes(nom)) obligatorios.push(nom);
       }
       let cuerpo = null;
-      const cont = op.requestBody?.content?.['application/json'];
+      const contenido = parches[clave]?.sin_cuerpo ? undefined : op.requestBody?.content;
+      const cont = contenido?.['application/json'];
       if (cont?.schema) {
         const s = ref(cont.schema);
         if (tipos(s).includes('array')) {
@@ -534,7 +537,7 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
             if (req.has(k)) obligatorios.push(k);
           }
         }
-      } else if (op.requestBody?.content && !cont) {
+      } else if (contenido && !cont) {
         avisos.push(`${clave}: el cuerpo no es JSON (${Object.keys(op.requestBody.content).join(', ')}); el MCP manda JSON`);
       }
 
@@ -665,7 +668,7 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
 
       const canon = canonizar(clave, params, obligatorios, quitados, ej);
       const accion = {
-        summary: op.summary,
+        summary: parche?.summary ?? op.summary,
         method: metodo,
         path: ruta,
         grupo: op.tags[0],
