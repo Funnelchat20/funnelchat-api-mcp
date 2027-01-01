@@ -2,11 +2,11 @@
  "_comment": "Generado por scripts/generar.mjs desde spec/funnelchat.json y diseno.json: no se edita a mano.",
  "generado": {
   "spec": "spec/funnelchat.json",
-  "spec_sha256": "b98c53bd7dc167cfc77fbd15bb4334d98f2361d56b3edf3e03949ad723135b47",
-  "spec_version": "v0.7.0-54-g5c9ed62",
-  "operaciones": 260,
+  "spec_sha256": "4dd30488b332e183ca54ccc84a6554d00376367d8f833f4524955467e82f3419",
+  "spec_version": "v0.7.0-69-g5f76875",
+  "operaciones": 294,
   "tools": 18,
-  "nombres_a_mano": 32,
+  "nombres_a_mano": 66,
   "ejemplos_a_mano": 31
  },
  "tools": [
@@ -38,6 +38,44 @@
        },
        "desc": "Solo con esta referencia tuya, exacta"
       },
+      "channel_type": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ],
+        "e": [
+         "whatsapp_official",
+         "whatsapp_qr",
+         null
+        ]
+       },
+       "enum": [
+        "whatsapp_official",
+        "whatsapp_qr"
+       ],
+       "desc": "Solo los números de este tipo de canal; otro valor responde 422 validation_failed"
+      },
+      "platform": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ],
+        "e": [
+         "whatsapp",
+         null
+        ]
+       },
+       "enum": [
+        "whatsapp"
+       ],
+       "desc": "Solo los números de esta plataforma; otro valor responde 422 validation_failed"
+      },
       "per_page": {
        "in": "query",
        "type": "integer",
@@ -56,6 +94,17 @@
          "integer"
         ]
        }
+      },
+      "customer_id": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Solo los números asignados a este cliente (cus_…)"
       }
      },
      "example": {
@@ -172,7 +221,7 @@
       }
      },
      "example": {
-      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj"
      },
      "example_from": "armado"
     },
@@ -210,7 +259,7 @@
          "null"
         ]
        },
-       "desc": "Nombre del número; con null queda vacío"
+       "desc": "Nombre del número en el panel (no es el nombre de WhatsApp); con null queda vacío"
       },
       "color": {
        "in": "body",
@@ -232,7 +281,7 @@
          "null"
         ]
        },
-       "desc": "URL de la imagen en el panel"
+       "desc": "URL de la imagen en el panel (no es la foto de WhatsApp)"
       },
       "number": {
        "in": "body",
@@ -341,7 +390,7 @@
       }
      },
      "example": {
-      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj",
       "alias": "Ventas Bogotá norte",
       "external_reference": "cliente-8841-b"
      },
@@ -374,7 +423,7 @@
       }
      },
      "example": {
-      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj"
      },
      "example_from": "armado",
      "destructive_reason": "El número se borra de la cuenta y libera su lugar en el plan. Para volver a usar ese teléfono hay que crear un número nuevo y conectarlo otra vez."
@@ -406,7 +455,7 @@
       }
      },
      "example": {
-      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj"
      },
      "example_from": "armado",
      "destructive_reason": "Borra la información del número conectado en ese lugar (por QR u oficial), igual que «Borrar datos» en el panel, para conectar ahí un número distinto. El lugar en el plan sigue ocupado y se conserva el alias; para conectar el número nuevo hay que pedir un QR o hacer el alta oficial."
@@ -520,7 +569,7 @@
       }
      },
      "example": {
-      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj"
      },
      "example_from": "armado"
     },
@@ -551,7 +600,7 @@
       }
      },
      "example": {
-      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj"
      },
      "example_from": "armado"
     },
@@ -582,7 +631,7 @@
       }
      },
      "example": {
-      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj"
      },
      "example_from": "armado"
     },
@@ -644,7 +693,7 @@
       }
      },
      "example": {
-      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj"
      },
      "example_from": "armado"
     },
@@ -686,7 +735,7 @@
       }
      },
      "example": {
-      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj",
       "username": "tienda.lucia"
      },
      "example_from": "spec"
@@ -718,7 +767,7 @@
       }
      },
      "example": {
-      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj"
      },
      "example_from": "armado"
     },
@@ -781,7 +830,7 @@
       }
      },
      "example": {
-      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj"
      },
      "example_from": "armado"
     },
@@ -865,7 +914,7 @@
       }
      },
      "example": {
-      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj"
      },
      "example_from": "armado"
     },
@@ -896,7 +945,7 @@
       }
      },
      "example": {
-      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj"
      },
      "example_from": "armado",
      "destructive_reason": "Descarta todos los mensajes en la cola del número, sin dejar registro de lo descartado."
@@ -928,7 +977,7 @@
       }
      },
      "example": {
-      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj"
      },
      "example_from": "armado"
     },
@@ -959,7 +1008,7 @@
       }
      },
      "example": {
-      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Aj6gAFmh4vPfCz7M7TwPMrj"
      },
      "example_from": "armado"
     },
@@ -1178,6 +1227,100 @@
        },
        "max": 10080,
        "desc": "Minutos de vida del link"
+      },
+      "methods": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "i": {
+         "t": [
+          "string"
+         ],
+         "e": [
+          "qr",
+          "pairing_code"
+         ]
+        }
+       },
+       "desc": "Con qr: cómo ofrece la página conectar el número, qr (escanear) y pairing_code (código, sin escanear)"
+      },
+      "theme": {
+       "in": "body",
+       "type": "{brand_name: string, primary_color: string, logo_url: string}",
+       "schema": {
+        "t": [
+         "object",
+         "null"
+        ],
+        "p": {
+         "brand_name": {
+          "t": [
+           "string",
+           "null"
+          ]
+         },
+         "primary_color": {
+          "t": [
+           "string",
+           "null"
+          ]
+         },
+         "logo_url": {
+          "t": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       },
+       "desc": "Marca visual de la página /connect (ambos: QR y oficial)"
+      },
+      "language": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ],
+        "e": [
+         "es",
+         "en",
+         "pt",
+         null
+        ]
+       },
+       "enum": [
+        "es",
+        "en",
+        "pt"
+       ],
+       "desc": "Idioma fijo de la página /connect (es, en o pt)"
+      },
+      "success_redirect_url": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "URL https adonde vuelve tu cliente cuando el alta termina bien; pisa a return_url"
+      },
+      "failure_redirect_url": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "URL https adonde vuelve tu cliente cuando el alta falla o vence; pisa a return_url"
       }
      },
      "example": {
@@ -1229,7 +1372,7 @@
       }
      },
      "example": {
-      "link_id": "lnk_A2GK1NzySI7ig9NzsrC1gOu"
+      "link_id": "lnk_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
     },
@@ -1260,7 +1403,7 @@
       }
      },
      "example": {
-      "link_id": "lnk_A2GK1NzySI7ig9NzsrC1gOu"
+      "link_id": "lnk_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado",
      "destructive_reason": "El link deja de servir y, si la página ya creó un número sin conectar, ese número se borra. Para ofrecer el alta otra vez, crea un link nuevo."
@@ -1442,7 +1585,50 @@
          "null"
         ]
        },
-       "desc": "Tu referencia del envío (1 a 64 caracteres ASCII); no evita duplicados: búscala antes de reintentar"
+       "desc": "Tu referencia del envío (1 a 64 caracteres ASCII); no evita duplicados: para reintentar sin duplicar, usa el…"
+      },
+      "identifier": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Tu id del mensaje (1 a 255 caracteres visibles), único en este número durante 24 horas: si lo repites en el…"
+      },
+      "send_at": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Opcional"
+      },
+      "ttl_seconds": {
+       "in": "body",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ]
+       },
+       "max": 86400,
+       "desc": "Plazo en segundos para un envío inmediato con clave de API"
+      },
+      "voice_note": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "true: el audio de file sale como nota de voz (solo con clave)"
       }
      },
      "example": {
@@ -1527,7 +1713,7 @@
       },
       "template_variables": {
        "in": "body",
-       "type": "{body: object}",
+       "type": "{body: object, carousel: array<{card_index*: integer, header: object, body: object, buttons: object}>, flow: {flow_token*: string, flow_action_data: object}, catalog: {thumbnail_product_retailer_id*: string}, mpm: {thumbnail_product_retailer_id*: string, sections*: array<object>}, authentication: {code*: string}, copy_code: {code*: string}}",
        "schema": {
         "t": [
          "object",
@@ -1539,10 +1725,182 @@
            "object"
           ],
           "libre": true
+         },
+         "carousel": {
+          "t": [
+           "array"
+          ],
+          "i": {
+           "t": [
+            "object"
+           ],
+           "p": {
+            "card_index": {
+             "t": [
+              "integer"
+             ]
+            },
+            "header": {
+             "t": [
+              "object"
+             ],
+             "p": {
+              "file": {
+               "t": [
+                "string"
+               ]
+              },
+              "file_url": {
+               "t": [
+                "string"
+               ]
+              }
+             }
+            },
+            "body": {
+             "t": [
+              "object"
+             ],
+             "libre": true
+            },
+            "buttons": {
+             "t": [
+              "object"
+             ],
+             "libre": true
+            }
+           },
+           "r": [
+            "card_index"
+           ]
+          }
+         },
+         "flow": {
+          "t": [
+           "object"
+          ],
+          "p": {
+           "flow_token": {
+            "t": [
+             "string"
+            ]
+           },
+           "flow_action_data": {
+            "t": [
+             "object"
+            ],
+            "libre": true
+           }
+          },
+          "r": [
+           "flow_token"
+          ]
+         },
+         "catalog": {
+          "t": [
+           "object"
+          ],
+          "p": {
+           "thumbnail_product_retailer_id": {
+            "t": [
+             "string"
+            ]
+           }
+          },
+          "r": [
+           "thumbnail_product_retailer_id"
+          ]
+         },
+         "mpm": {
+          "t": [
+           "object"
+          ],
+          "p": {
+           "thumbnail_product_retailer_id": {
+            "t": [
+             "string"
+            ]
+           },
+           "sections": {
+            "t": [
+             "array"
+            ],
+            "i": {
+             "t": [
+              "object"
+             ],
+             "p": {
+              "title": {
+               "t": [
+                "string"
+               ]
+              },
+              "product_items": {
+               "t": [
+                "array"
+               ],
+               "i": {
+                "t": [
+                 "object"
+                ],
+                "p": {
+                 "product_retailer_id": {
+                  "t": [
+                   "string"
+                  ]
+                 }
+                },
+                "r": [
+                 "product_retailer_id"
+                ]
+               }
+              }
+             },
+             "r": [
+              "title",
+              "product_items"
+             ]
+            }
+           }
+          },
+          "r": [
+           "thumbnail_product_retailer_id",
+           "sections"
+          ]
+         },
+         "authentication": {
+          "t": [
+           "object"
+          ],
+          "p": {
+           "code": {
+            "t": [
+             "string"
+            ]
+           }
+          },
+          "r": [
+           "code"
+          ]
+         },
+         "copy_code": {
+          "t": [
+           "object"
+          ],
+          "p": {
+           "code": {
+            "t": [
+             "string"
+            ]
+           }
+          },
+          "r": [
+           "code"
+          ]
          }
         }
        },
-       "desc": "Valores de las variables del cuerpo, en body"
+       "desc": "Valores de las variables del cuerpo, en body; para plantillas avanzadas, agrega carousel, flow, catalog o mpm"
       },
       "client_reference": {
        "in": "body",
@@ -1553,7 +1911,87 @@
          "null"
         ]
        },
-       "desc": "Tu referencia del envío (1 a 64 caracteres ASCII); no evita duplicados: búscala antes de reintentar"
+       "desc": "Tu referencia del envío (1 a 64 caracteres ASCII); no evita duplicados: para reintentar sin duplicar, usa el…"
+      },
+      "identifier": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Tu id del mensaje (1 a 255 caracteres visibles), único en este número durante 24 horas: si lo repites en el…"
+      },
+      "params": {
+       "in": "body",
+       "type": "{authentication: {code*: string}, copy_code: {code*: string}, body: object}",
+       "schema": {
+        "t": [
+         "object"
+        ],
+        "p": {
+         "authentication": {
+          "t": [
+           "object"
+          ],
+          "p": {
+           "code": {
+            "t": [
+             "string"
+            ]
+           }
+          },
+          "r": [
+           "code"
+          ]
+         },
+         "copy_code": {
+          "t": [
+           "object"
+          ],
+          "p": {
+           "code": {
+            "t": [
+             "string"
+            ]
+           }
+          },
+          "r": [
+           "code"
+          ]
+         },
+         "body": {
+          "t": [
+           "object"
+          ],
+          "libre": true
+         }
+        }
+       }
+      },
+      "send_at": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Opcional"
+      },
+      "ttl_seconds": {
+       "in": "body",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ]
+       },
+       "max": 86400,
+       "desc": "Plazo en segundos para un envío inmediato con clave de API"
       }
      },
      "example": {
@@ -1605,8 +2043,24 @@
          "string"
         ]
        },
-       "desc": "Id del mensaje, de esta conversación",
+       "desc": "Identificador del mensaje (msg_) o de un mensaje programado (sch_)",
        "api": "message"
+      },
+      "include": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "statuses"
+        ]
+       },
+       "enum": [
+        "statuses"
+       ],
+       "desc": "statuses agrega statuses, el historial de estados del mensaje"
       }
      },
      "example": {
@@ -1726,7 +2180,7 @@
          "string"
         ]
        },
-       "desc": "Teléfono guardado del contacto"
+       "desc": "Opcional; si lo mandas, tiene que ser el teléfono guardado del contacto"
       },
       "whatsapp_id": {
        "in": "body",
@@ -1736,7 +2190,7 @@
          "string"
         ]
        },
-       "desc": "whatsapp_id guardado del contacto"
+       "desc": "Opcional; si lo mandas, tiene que ser el whatsapp_id guardado del contacto"
       },
       "device_id": {
        "in": "body",
@@ -1892,7 +2346,18 @@
          "null"
         ]
        },
-       "desc": "Tu referencia del envío (1 a 64 caracteres ASCII); no evita duplicados: búscala antes de reintentar"
+       "desc": "Tu referencia del envío (1 a 64 caracteres ASCII); no evita duplicados: para reintentar sin duplicar, usa el…"
+      },
+      "identifier": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Tu id del mensaje (1 a 255 caracteres visibles), único en este número durante 24 horas: si lo repites en el…"
       },
       "link_preview": {
        "in": "body",
@@ -1947,6 +2412,38 @@
         ]
        },
        "desc": "Vista previa que se guarda en el historial; no cambia lo que recibe el contacto"
+      },
+      "send_at": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Opcional"
+      },
+      "ttl_seconds": {
+       "in": "body",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ]
+       },
+       "max": 86400,
+       "desc": "Plazo en segundos para un envío inmediato con clave de API"
+      },
+      "voice_note": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "true: el audio de file sale como nota de voz (solo con clave)"
       }
      },
      "example": {
@@ -2360,7 +2857,7 @@
          "string"
         ]
        },
-       "desc": "Parte del nombre del contacto",
+       "desc": "Parte del nombre o del teléfono del contacto, o el inicio de su usuario de WhatsApp con @ delante",
        "api": "perName"
       },
       "contact_id": {
@@ -2373,6 +2870,17 @@
        },
        "desc": "Solo la conversación de este contacto",
        "api": "contactId"
+      },
+      "contact_ids": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id ctc_…",
+       "api": "contactIds"
       },
       "cursor": {
        "in": "query",
@@ -2524,6 +3032,27 @@
        "desc": "Solo las que esperan tu respuesta",
        "api": "awaitingReply"
       },
+      "only_open": {
+       "in": "query",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "Solo las abiertas (con los chats de Soporte de Nova)",
+       "api": "onlyOpen"
+      },
+      "exclude_broadcasts": {
+       "in": "query",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "api": "excludeBroadcasts"
+      },
       "only_with_mac": {
        "in": "query",
        "type": "boolean",
@@ -2556,6 +3085,16 @@
         "0"
        ],
        "desc": "Solo contactos con los flujos en pausa"
+      },
+      "unassigned": {
+       "in": "query",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "Solo contactos sin asesor (bandeja «sin asignar»)"
       },
       "lead_score_categories": {
        "in": "query",
@@ -3067,6 +3606,22 @@
        },
        "desc": "Solo los mensajes creados o cambiados (un estado de entrega, una edición, un borrado) desde ese momento…"
       },
+      "include": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "statuses"
+        ]
+       },
+       "enum": [
+        "statuses"
+       ],
+       "desc": "statuses agrega statuses, el historial de estados de cada mensaje"
+      },
       "per_page": {
        "in": "query",
        "type": "integer",
@@ -3078,6 +3633,16 @@
        "max": 100,
        "desc": "Elementos por página",
        "api": "perPage"
+      },
+      "origin": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Filtra por uno o más orígenes públicos separados por coma (CSV): contact, api, panel, automation, ai_agent…"
       }
      },
      "example": {
@@ -3647,7 +4212,7 @@
          "string"
         ]
        },
-       "desc": "Parte del teléfono"
+       "desc": "Parte del teléfono, en dígitos con código de país (573001234567); coincide por trozo y se ignoran +…"
       },
       "whatsapp_id": {
        "in": "query",
@@ -4007,7 +4572,7 @@
       },
       "custom_field_filters": {
        "in": "query",
-       "type": "array<{type*: integer, mode: string, value: string, date_from: string, date_to: string, numeric_operator: string, numeric_value: number, date_operator: string, custom_field_ids*: array<string>}>",
+       "type": "array<{type*: integer, mode: string, value: string, date_from: string, date_to: string, numeric_operator: string, numeric_value: number, date_operator: string, custom_field_ids*: array<string>, option_operator: string, option_values: array<string>}>",
        "schema": {
         "t": [
          "array"
@@ -4026,7 +4591,13 @@
             1,
             2,
             3,
-            4
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
            ]
           },
           "mode": {
@@ -4038,6 +4609,8 @@
             "all",
             "any",
             "exclude",
+            "equals",
+            "not_equals",
             null
            ]
           },
@@ -4093,6 +4666,34 @@
           "custom_field_ids": {
            "t": [
             "array"
+           ],
+           "i": {
+            "t": [
+             "string"
+            ]
+           }
+          },
+          "option_operator": {
+           "t": [
+            "string",
+            "null"
+           ],
+           "e": [
+            "is",
+            "is_not",
+            "is_any_of",
+            "is_empty",
+            "contains_any",
+            "contains_all",
+            "is_true",
+            "is_false",
+            null
+           ]
+          },
+          "option_values": {
+           "t": [
+            "array",
+            "null"
            ],
            "i": {
             "t": [
@@ -4338,7 +4939,7 @@
          "null"
         ]
        },
-       "desc": "Nombre del contacto; se guarda limpio, hasta 29 caracteres"
+       "desc": "Nombre del contacto; se guarda tal como lo mandas, hasta 191 caracteres (lo que pase se recorta)"
       },
       "email": {
        "in": "body",
@@ -4350,6 +4951,28 @@
         ]
        },
        "desc": "Email del contacto"
+      },
+      "external_key_source": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Sistema de origen de la clave (por ejemplo crm); va con external_key"
+      },
+      "external_key": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Identificador del contacto en ese sistema; con él, el contacto se busca por la clave"
       },
       "custom_fields": {
        "in": "body",
@@ -4643,7 +5266,7 @@
          "string"
         ]
        },
-       "desc": "Id de uno de tus números (GET /devices)",
+       "desc": "Id de uno de tus números (dev_… con clave de API; GET /devices)",
        "api": "device"
       },
       "per_page": {
@@ -4709,7 +5332,7 @@
          ]
         }
        },
-       "desc": "Ids de los contactos a borrar, si no mandas all",
+       "desc": "Ids de los contactos a borrar (ctc_…), si no mandas all",
        "api": "contactIds"
       },
       "created_from": {
@@ -4872,7 +5495,7 @@
          "null"
         ]
        },
-       "desc": "No filtra"
+       "desc": "No filtra: con valor, el borrado responde 422 unknown_parameter"
       },
       "custom_field_date_to": {
        "in": "body",
@@ -4883,7 +5506,7 @@
          "null"
         ]
        },
-       "desc": "No filtra"
+       "desc": "No filtra: con valor, el borrado responde 422 unknown_parameter"
       },
       "custom_field_numeric_operator": {
        "in": "body",
@@ -4905,7 +5528,7 @@
         "eq",
         "gt"
        ],
-       "desc": "No filtra"
+       "desc": "No filtra: con valor, el borrado responde 422 unknown_parameter"
       },
       "custom_field_numeric_value": {
        "in": "body",
@@ -4916,11 +5539,11 @@
          "null"
         ]
        },
-       "desc": "No filtra"
+       "desc": "No filtra: con valor, el borrado responde 422 unknown_parameter"
       },
       "custom_field_filters": {
        "in": "body",
-       "type": "array<{custom_field_ids*: array<string>, type*: integer, mode: string, value: string, date_from: string, date_to: string, numeric_operator: string, numeric_value: number, date_operator: string}>",
+       "type": "array<{custom_field_ids*: array<string>, type*: integer, mode: string, value: string, date_from: string, date_to: string, numeric_operator: string, numeric_value: number, date_operator: string, option_operator: string, option_values: array<string>}>",
        "schema": {
         "t": [
          "array",
@@ -4950,7 +5573,13 @@
             1,
             2,
             3,
-            4
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
            ]
           },
           "mode": {
@@ -4962,6 +5591,8 @@
             "all",
             "any",
             "exclude",
+            "equals",
+            "not_equals",
             null
            ]
           },
@@ -5013,6 +5644,34 @@
             "period",
             null
            ]
+          },
+          "option_operator": {
+           "t": [
+            "string",
+            "null"
+           ],
+           "e": [
+            "is",
+            "is_not",
+            "is_any_of",
+            "is_empty",
+            "contains_any",
+            "contains_all",
+            "is_true",
+            "is_false",
+            null
+           ]
+          },
+          "option_values": {
+           "t": [
+            "array",
+            "null"
+           ],
+           "i": {
+            "t": [
+             "string"
+            ]
+           }
           }
          },
          "r": [
@@ -5762,9 +6421,9 @@
      "example": {
       "items": [
        {
-        "contactId": "ctc_ARt5Gh8Kp2Ws9Zx3Nc6Vb1M",
+        "contactId": "ctc_AQocNtLcgTpg53uDXwjXLma",
         "tag": {
-         "id": "tag_ALq8sV2mN0pXr4TbK7cWy1Z"
+         "id": "tag_AN0LqIrbUSOvLHvVSdOEHIh"
         }
        }
       ]
@@ -5835,9 +6494,9 @@
      "example": {
       "items": [
        {
-        "contactId": "ctc_ARt5Gh8Kp2Ws9Zx3Nc6Vb1M",
+        "contactId": "ctc_AQocNtLcgTpg53uDXwjXLma",
         "tag": {
-         "id": "tag_ALq8sV2mN0pXr4TbK7cWy1Z"
+         "id": "tag_AN0LqIrbUSOvLHvVSdOEHIh"
         }
        }
       ]
@@ -6020,7 +6679,7 @@
          "string"
         ]
        },
-       "desc": "Nombre de la etiqueta; no se crean dos iguales"
+       "desc": "Nombre de la etiqueta; no se crean dos iguales: si ya hay una, responde esa con created: false"
       },
       "description": {
        "in": "body",
@@ -6042,7 +6701,7 @@
          "null"
         ]
        },
-       "desc": "Color de la etiqueta en el panel"
+       "desc": "Color de la etiqueta en el panel, en hexadecimal: #rgb o #rrggbb (#16A34A)"
       }
      },
      "example": {
@@ -6104,8 +6763,7 @@
      "destructive": false,
      "body": "object",
      "required": [
-      "tag_id",
-      "name"
+      "tag_id"
      ],
      "params": {
       "tag_id": {
@@ -6127,7 +6785,7 @@
          "string"
         ]
        },
-       "desc": "Nombre, nuevo o el mismo; repetido da 400"
+       "desc": "Opcional"
       },
       "description": {
        "in": "body",
@@ -6149,7 +6807,7 @@
          "null"
         ]
        },
-       "desc": "Color nuevo, en hexadecimal (#1D4ED8)"
+       "desc": "Color nuevo, en hexadecimal: #rgb o #rrggbb (#1D4ED8)"
       }
      },
      "example": {
@@ -6550,14 +7208,14 @@
          ]
         }
        },
-       "desc": "Ids de las etiquetas que borras; los ajenos se ignoran",
+       "desc": "Ids de las etiquetas que borras (tag_…)",
        "api": "tagIds"
       }
      },
      "example": {
       "tag_ids": [
-       "tag_ALq8sV2mN0pXr4TbK7cWy1Z",
-       "tag_AHd3QwE9tYk5uMz1RcPa7Ng"
+       "tag_AN0LqIrbUSOvLHvVSdOEHIh",
+       "tag_AYSWzvNPa6cwBwiWD8SXMY5"
       ]
      },
      "example_from": "spec",
@@ -6625,8 +7283,8 @@
      "example": {
       "items": [
        {
-        "customFieldId": "fld_AQw8Er3Ty6Ui1Op5As9Df2G",
-        "contactId": "ctc_ARt5Gh8Kp2Ws9Zx3Nc6Vb1M",
+        "customFieldId": "fld_Az2DvcIB2A8zBuIS91UvpIA",
+        "contactId": "ctc_AQocNtLcgTpg53uDXwjXLma",
         "value": "2026-11-30"
        }
       ]
@@ -6682,8 +7340,8 @@
      "example": {
       "items": [
        {
-        "customFieldId": "fld_AQw8Er3Ty6Ui1Op5As9Df2G",
-        "contactId": "ctc_ARt5Gh8Kp2Ws9Zx3Nc6Vb1M"
+        "customFieldId": "fld_Az2DvcIB2A8zBuIS91UvpIA",
+        "contactId": "ctc_AQocNtLcgTpg53uDXwjXLma"
        }
       ]
      },
@@ -6796,7 +7454,13 @@
          1,
          2,
          3,
-         4
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10
         ]
        },
        "enum": [
@@ -6804,7 +7468,13 @@
         1,
         2,
         3,
-        4
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
        ],
        "desc": "Solo campos de este tipo (0 Texto, 1 Numérico, 2 Fecha (AAAA-MM-DD), 3 URL, 4 Alfanumérico)"
       },
@@ -6935,7 +7605,13 @@
          1,
          2,
          3,
-         4
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10
         ]
        },
        "enum": [
@@ -6943,9 +7619,68 @@
         1,
         2,
         3,
-        4
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
        ],
-       "desc": "Tipo, fijo desde que se crea: 0 Texto, 1 Numérico, 2 Fecha (AAAA-MM-DD), 3 URL, 4 Alfanumérico"
+       "desc": "Tipo del campo: 0 Texto, 1 Numérico, 2 Fecha (AAAA-MM-DD), 3 URL, 4 Alfanumérico, 5 Lista, 6 Selección…"
+      },
+      "options": {
+       "in": "body",
+       "type": "array<{label*: string, color: string, previous_label: string}>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "i": {
+         "t": [
+          "object"
+         ],
+         "p": {
+          "label": {
+           "t": [
+            "string"
+           ]
+          },
+          "color": {
+           "t": [
+            "string"
+           ],
+           "e": [
+            "gray",
+            "blue",
+            "green",
+            "amber",
+            "red",
+            "purple",
+            "teal",
+            "pink"
+           ]
+          },
+          "previous_label": {
+           "t": [
+            "string"
+           ]
+          }
+         },
+         "r": [
+          "label"
+         ]
+        }
+       }
+      },
+      "currency": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       }
       }
      },
      "example": {
@@ -6981,13 +7716,13 @@
          ]
         }
        },
-       "desc": "Ids de los campos que borras; los ajenos se ignoran",
+       "desc": "IDs de los campos que quieres borrar",
        "api": "customFieldIds"
       }
      },
      "example": {
       "custom_field_ids": [
-       "fld_AZx2Cv5Bn8Mq1Wa4Se7Dr0T"
+       "fld_ALlGnQUjwWb8g2VLGDbIhHB"
       ]
      },
      "example_from": "spec",
@@ -7069,6 +7804,95 @@
         ]
        },
        "desc": "Descripción nueva; null la borra"
+      },
+      "type": {
+       "in": "body",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ],
+        "e": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10
+        ]
+       },
+       "enum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "desc": "Tipo del campo: 0 Texto, 1 Numérico, 2 Fecha (AAAA-MM-DD), 3 URL, 4 Alfanumérico, 5 Lista, 6 Selección…"
+      },
+      "options": {
+       "in": "body",
+       "type": "array<{label*: string, color: string, previous_label: string}>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "i": {
+         "t": [
+          "object"
+         ],
+         "p": {
+          "label": {
+           "t": [
+            "string"
+           ]
+          },
+          "color": {
+           "t": [
+            "string"
+           ],
+           "e": [
+            "gray",
+            "blue",
+            "green",
+            "amber",
+            "red",
+            "purple",
+            "teal",
+            "pink"
+           ]
+          },
+          "previous_label": {
+           "t": [
+            "string"
+           ]
+          }
+         },
+         "r": [
+          "label"
+         ]
+        }
+       }
+      },
+      "currency": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       }
       }
      },
      "example": {
@@ -7098,9 +7922,7 @@
       "device_id",
       "name",
       "language_code",
-      "category",
-      "type",
-      "body"
+      "category"
      ],
      "params": {
       "device_id": {
@@ -7111,7 +7933,7 @@
          "string"
         ]
        },
-       "desc": "Id del número oficial donde se crea (GET /devices) (dev_…)"
+       "desc": "Id del número oficial donde se crea (GET /devices) Con ids públicos: dev_…"
       },
       "name": {
        "in": "body",
@@ -7403,7 +8225,7 @@
         "location",
         "default"
        ],
-       "desc": "Encabezado: text, image, video o document"
+       "desc": "Encabezado clásico: text, image, video o document"
       },
       "header": {
        "in": "body",
@@ -7424,7 +8246,7 @@
          "string"
         ]
        },
-       "desc": "Archivo del encabezado ya guardado en tu cuenta (no una URL); obligatorio si type no es text"
+       "desc": "Archivo del encabezado ya guardado en tu cuenta (no una URL)"
       },
       "body": {
        "in": "body",
@@ -7435,6 +8257,26 @@
         ]
        },
        "desc": "Texto del mensaje"
+      },
+      "parameter_format": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ],
+        "e": [
+         "positional",
+         "named",
+         null
+        ]
+       },
+       "enum": [
+        "positional",
+        "named"
+       ],
+       "desc": "Formato de las variables de body: positional ({{1}}, {{2}}…, el de siempre si no lo mandas) o named…"
       },
       "params": {
        "in": "body",
@@ -7481,7 +8323,7 @@
       },
       "buttons": {
        "in": "body",
-       "type": "array<{type*: string, text*: string, url: string, phone_number: string}>",
+       "type": "array<{type*: string, text: string, url: string, phone_number: string, flow_id: string, flow_action: string, navigate_screen: string, section: string, example: string, otp_type: string}>",
        "schema": {
         "t": [
          "array",
@@ -7499,7 +8341,13 @@
            "e": [
             "QUICK_REPLY",
             "URL",
-            "PHONE_NUMBER"
+            "PHONE_NUMBER",
+            "FLOW",
+            "CATALOG",
+            "MPM",
+            "COPY_CODE",
+            "copy_code",
+            "OTP"
            ]
           },
           "text": {
@@ -7516,15 +8364,200 @@
            "t": [
             "string"
            ]
+          },
+          "flow_id": {
+           "t": [
+            "string"
+           ]
+          },
+          "flow_action": {
+           "t": [
+            "string"
+           ],
+           "e": [
+            "navigate",
+            "data_exchange"
+           ]
+          },
+          "navigate_screen": {
+           "t": [
+            "string"
+           ]
+          },
+          "section": {
+           "t": [
+            "string"
+           ]
+          },
+          "example": {
+           "t": [
+            "string"
+           ]
+          },
+          "otp_type": {
+           "t": [
+            "string"
+           ],
+           "e": [
+            "COPY_CODE"
+           ]
           }
          },
          "r": [
-          "type",
-          "text"
+          "type"
          ]
         }
        },
        "desc": "Hasta 3 botones, agrupados por tipo"
+      },
+      "carousel": {
+       "in": "body",
+       "type": "{cards*: array<{header*: object, body*: string, params: array<any>, buttons*: array<object>}>}",
+       "schema": {
+        "t": [
+         "object"
+        ],
+        "p": {
+         "cards": {
+          "t": [
+           "array"
+          ],
+          "i": {
+           "t": [
+            "object"
+           ],
+           "p": {
+            "header": {
+             "t": [
+              "object"
+             ],
+             "p": {
+              "type": {
+               "t": [
+                "string"
+               ],
+               "e": [
+                "image",
+                "video"
+               ]
+              },
+              "file": {
+               "t": [
+                "string"
+               ]
+              }
+             },
+             "r": [
+              "type",
+              "file"
+             ]
+            },
+            "body": {
+             "t": [
+              "string"
+             ]
+            },
+            "params": {
+             "t": [
+              "object",
+              "array",
+              "null"
+             ],
+             "p": {
+              "body": {
+               "t": [
+                "object"
+               ],
+               "libre": true
+              },
+              "samples": {
+               "t": [
+                "object"
+               ],
+               "p": {
+                "body": {
+                 "t": [
+                  "object"
+                 ],
+                 "libre": true
+                }
+               }
+              }
+             }
+            },
+            "buttons": {
+             "t": [
+              "array"
+             ],
+             "i": {
+              "t": [
+               "object"
+              ],
+              "p": {
+               "type": {
+                "t": [
+                 "string"
+                ],
+                "e": [
+                 "QUICK_REPLY",
+                 "URL"
+                ]
+               },
+               "text": {
+                "t": [
+                 "string"
+                ]
+               },
+               "url": {
+                "t": [
+                 "string"
+                ]
+               },
+               "example": {
+                "t": [
+                 "string"
+                ]
+               }
+              },
+              "r": [
+               "type",
+               "text"
+              ]
+             }
+            }
+           },
+           "r": [
+            "header",
+            "body",
+            "buttons"
+           ]
+          }
+         }
+        },
+        "r": [
+         "cards"
+        ]
+       },
+       "desc": "Todas las tarjetas tienen el mismo tipo de encabezado y los mismos tipos y orden de botones"
+      },
+      "add_security_recommendation": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       }
+      },
+      "code_expiration_minutes": {
+       "in": "body",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ]
+       },
+       "max": 90
       }
      },
      "example": {
@@ -7694,6 +8727,26 @@
        },
        "desc": "Texto del mensaje"
       },
+      "parameter_format": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ],
+        "e": [
+         "positional",
+         "named",
+         null
+        ]
+       },
+       "enum": [
+        "positional",
+        "named"
+       ],
+       "desc": "Formato de las variables de body: positional ({{1}}, {{2}}…, el de siempre si no lo mandas) o named…"
+      },
       "params": {
        "in": "body",
        "type": "{body: object, samples: {body: object}}",
@@ -7787,7 +8840,7 @@
      },
      "example": {
       "template_id": "tpl_AlgBF7nTNqV0atiwNuKFmT8",
-      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "device_id": "dev_AZ8XynAPjLSd7evwGP8WUeW",
       "category": "UTILITY",
       "type": "text",
       "body": "Hola {{1}}, tu cita es el {{2}}. Si no puedes venir, avísanos por aquí.",
@@ -8112,6 +9165,28 @@
        ],
        "desc": "waba con deviceId: toda su cuenta de WhatsApp Business"
       },
+      "source": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ],
+        "e": [
+         "manual",
+         "auto_generated",
+         "all",
+         null
+        ]
+       },
+       "enum": [
+        "manual",
+        "auto_generated",
+        "all"
+       ],
+       "desc": "manual (por defecto): sin las plantillas que Meta creó sola con un mensaje de utilidad (Direct Send, nombre…"
+      },
       "per_page": {
        "in": "query",
        "type": "integer",
@@ -8189,9 +9264,12 @@
      "purpose": "Úsalo si creaste o cambiaste una plantilla directamente en Meta y todavía no aparece en tu lista (llegan solas una vez por día): la trae en el momento",
      "read_only": false,
      "destructive": false,
-     "body": null,
+     "body": "object",
      "required": [
-      "device_id"
+      "device_id",
+      "name",
+      "language_code",
+      "category"
      ],
      "params": {
       "device_id": {
@@ -8204,12 +9282,647 @@
        },
        "desc": "Número oficial cuyas plantillas traes",
        "api": "device"
+      },
+      "name": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Nombre en Meta: minúsculas, números y _"
+      },
+      "language_code": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "af",
+         "sq",
+         "ar",
+         "ar_EG",
+         "ar_AE",
+         "ar_LB",
+         "ar_MA",
+         "ar_QA",
+         "az",
+         "be_BY",
+         "bn",
+         "bn_IN",
+         "bg",
+         "ca",
+         "zh_CN",
+         "zh_HK",
+         "zh_TW",
+         "hr",
+         "cs",
+         "da",
+         "prs_AF",
+         "nl",
+         "nl_BE",
+         "en",
+         "en_GB",
+         "en_US",
+         "en_AE",
+         "en_AU",
+         "en_CA",
+         "en_GH",
+         "en_IE",
+         "en_IN",
+         "en_JM",
+         "en_MY",
+         "en_NZ",
+         "en_QA",
+         "en_SG",
+         "en_UG",
+         "en_ZA",
+         "et",
+         "fil",
+         "fi",
+         "fr",
+         "fr_BE",
+         "fr_CA",
+         "fr_CH",
+         "fr_CI",
+         "fr_MA",
+         "ka",
+         "de",
+         "de_AT",
+         "de_CH",
+         "el",
+         "gu",
+         "ha",
+         "he",
+         "hi",
+         "hu",
+         "id",
+         "ga",
+         "it",
+         "ja",
+         "kn",
+         "kk",
+         "rw_RW",
+         "ko",
+         "ky_KG",
+         "lo",
+         "lv",
+         "lt",
+         "mk",
+         "ms",
+         "ml",
+         "mr",
+         "nb",
+         "ps_AF",
+         "fa",
+         "pl",
+         "pt_BR",
+         "pt_PT",
+         "pa",
+         "ro",
+         "ru",
+         "sr",
+         "si_LK",
+         "sk",
+         "sl",
+         "es",
+         "es_AR",
+         "es_CL",
+         "es_CO",
+         "es_CR",
+         "es_DO",
+         "es_EC",
+         "es_HN",
+         "es_MX",
+         "es_PA",
+         "es_PE",
+         "es_ES",
+         "es_UY",
+         "sw",
+         "sv",
+         "ta",
+         "te",
+         "th",
+         "tr",
+         "uk",
+         "ur",
+         "uz",
+         "vi",
+         "zu"
+        ]
+       },
+       "enum": [
+        "af",
+        "sq",
+        "ar",
+        "ar_EG",
+        "ar_AE",
+        "ar_LB",
+        "ar_MA",
+        "ar_QA",
+        "az",
+        "be_BY",
+        "bn",
+        "bn_IN",
+        "bg",
+        "ca",
+        "zh_CN",
+        "zh_HK",
+        "zh_TW",
+        "hr",
+        "cs",
+        "da",
+        "prs_AF",
+        "nl",
+        "nl_BE",
+        "en",
+        "en_GB",
+        "en_US",
+        "en_AE",
+        "en_AU",
+        "en_CA",
+        "en_GH",
+        "en_IE",
+        "en_IN",
+        "en_JM",
+        "en_MY",
+        "en_NZ",
+        "en_QA",
+        "en_SG",
+        "en_UG",
+        "en_ZA",
+        "et",
+        "fil",
+        "fi",
+        "fr",
+        "fr_BE",
+        "fr_CA",
+        "fr_CH",
+        "fr_CI",
+        "fr_MA",
+        "ka",
+        "de",
+        "de_AT",
+        "de_CH",
+        "el",
+        "gu",
+        "ha",
+        "he",
+        "hi",
+        "hu",
+        "id",
+        "ga",
+        "it",
+        "ja",
+        "kn",
+        "kk",
+        "rw_RW",
+        "ko",
+        "ky_KG",
+        "lo",
+        "lv",
+        "lt",
+        "mk",
+        "ms",
+        "ml",
+        "mr",
+        "nb",
+        "ps_AF",
+        "fa",
+        "pl",
+        "pt_BR",
+        "pt_PT",
+        "pa",
+        "ro",
+        "ru",
+        "sr",
+        "si_LK",
+        "sk",
+        "sl",
+        "es",
+        "es_AR",
+        "es_CL",
+        "es_CO",
+        "es_CR",
+        "es_DO",
+        "es_EC",
+        "es_HN",
+        "es_MX",
+        "es_PA",
+        "es_PE",
+        "es_ES",
+        "es_UY",
+        "sw",
+        "sv",
+        "ta",
+        "te",
+        "th",
+        "tr",
+        "uk",
+        "ur",
+        "uz",
+        "vi",
+        "zu"
+       ],
+       "desc": "Idioma, con el código de Meta"
+      },
+      "category": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "UTILITY",
+         "MARKETING",
+         "AUTHENTICATION"
+        ]
+       },
+       "enum": [
+        "UTILITY",
+        "MARKETING",
+        "AUTHENTICATION"
+       ],
+       "desc": "Categoría que pides"
+      },
+      "type": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "text",
+         "image",
+         "document",
+         "video",
+         "location",
+         "default"
+        ]
+       },
+       "enum": [
+        "text",
+        "image",
+        "document",
+        "video",
+        "location",
+        "default"
+       ],
+       "desc": "Encabezado clásico: text, image, video o document"
+      },
+      "header": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Texto del encabezado, con type text"
+      },
+      "file": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Archivo del encabezado ya guardado en tu cuenta (no una URL)"
+      },
+      "body": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Texto del mensaje"
+      },
+      "parameter_format": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ],
+        "e": [
+         "positional",
+         "named",
+         null
+        ]
+       },
+       "enum": [
+        "positional",
+        "named"
+       ],
+       "desc": "Formato de las variables de body: positional ({{1}}, {{2}}…, el de siempre si no lo mandas) o named…"
+      },
+      "params": {
+       "in": "body",
+       "type": "{body: object, samples: {body: object}}",
+       "schema": {
+        "t": [
+         "object",
+         "null"
+        ],
+        "p": {
+         "body": {
+          "t": [
+           "object"
+          ],
+          "libre": true
+         },
+         "samples": {
+          "t": [
+           "object"
+          ],
+          "p": {
+           "body": {
+            "t": [
+             "object"
+            ],
+            "libre": true
+           }
+          }
+         }
+        }
+       },
+       "desc": "Valor y ejemplo para Meta de cada variable; obligatorio si body tiene variables"
+      },
+      "footer": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Pie corto, debajo del mensaje"
+      },
+      "buttons": {
+       "in": "body",
+       "type": "array<{type*: string, text: string, url: string, phone_number: string, flow_id: string, flow_action: string, navigate_screen: string, section: string, example: string, otp_type: string}>",
+       "schema": {
+        "t": [
+         "array",
+         "null"
+        ],
+        "i": {
+         "t": [
+          "object"
+         ],
+         "p": {
+          "type": {
+           "t": [
+            "string"
+           ],
+           "e": [
+            "QUICK_REPLY",
+            "URL",
+            "PHONE_NUMBER",
+            "FLOW",
+            "CATALOG",
+            "MPM",
+            "COPY_CODE",
+            "copy_code",
+            "OTP"
+           ]
+          },
+          "text": {
+           "t": [
+            "string"
+           ]
+          },
+          "url": {
+           "t": [
+            "string"
+           ]
+          },
+          "phone_number": {
+           "t": [
+            "string"
+           ]
+          },
+          "flow_id": {
+           "t": [
+            "string"
+           ]
+          },
+          "flow_action": {
+           "t": [
+            "string"
+           ],
+           "e": [
+            "navigate",
+            "data_exchange"
+           ]
+          },
+          "navigate_screen": {
+           "t": [
+            "string"
+           ]
+          },
+          "section": {
+           "t": [
+            "string"
+           ]
+          },
+          "example": {
+           "t": [
+            "string"
+           ]
+          },
+          "otp_type": {
+           "t": [
+            "string"
+           ],
+           "e": [
+            "COPY_CODE"
+           ]
+          }
+         },
+         "r": [
+          "type"
+         ]
+        }
+       },
+       "desc": "Hasta 3 botones, agrupados por tipo"
+      },
+      "carousel": {
+       "in": "body",
+       "type": "{cards*: array<{header*: object, body*: string, params: array<any>, buttons*: array<object>}>}",
+       "schema": {
+        "t": [
+         "object"
+        ],
+        "p": {
+         "cards": {
+          "t": [
+           "array"
+          ],
+          "i": {
+           "t": [
+            "object"
+           ],
+           "p": {
+            "header": {
+             "t": [
+              "object"
+             ],
+             "p": {
+              "type": {
+               "t": [
+                "string"
+               ],
+               "e": [
+                "image",
+                "video"
+               ]
+              },
+              "file": {
+               "t": [
+                "string"
+               ]
+              }
+             },
+             "r": [
+              "type",
+              "file"
+             ]
+            },
+            "body": {
+             "t": [
+              "string"
+             ]
+            },
+            "params": {
+             "t": [
+              "object",
+              "array",
+              "null"
+             ],
+             "p": {
+              "body": {
+               "t": [
+                "object"
+               ],
+               "libre": true
+              },
+              "samples": {
+               "t": [
+                "object"
+               ],
+               "p": {
+                "body": {
+                 "t": [
+                  "object"
+                 ],
+                 "libre": true
+                }
+               }
+              }
+             }
+            },
+            "buttons": {
+             "t": [
+              "array"
+             ],
+             "i": {
+              "t": [
+               "object"
+              ],
+              "p": {
+               "type": {
+                "t": [
+                 "string"
+                ],
+                "e": [
+                 "QUICK_REPLY",
+                 "URL"
+                ]
+               },
+               "text": {
+                "t": [
+                 "string"
+                ]
+               },
+               "url": {
+                "t": [
+                 "string"
+                ]
+               },
+               "example": {
+                "t": [
+                 "string"
+                ]
+               }
+              },
+              "r": [
+               "type",
+               "text"
+              ]
+             }
+            }
+           },
+           "r": [
+            "header",
+            "body",
+            "buttons"
+           ]
+          }
+         }
+        },
+        "r": [
+         "cards"
+        ]
+       },
+       "desc": "Todas las tarjetas tienen el mismo tipo de encabezado y los mismos tipos y orden de botones"
+      },
+      "add_security_recommendation": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       }
+      },
+      "code_expiration_minutes": {
+       "in": "body",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ]
+       },
+       "max": 90
       }
      },
      "example": {
-      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "name": "codigo_acceso",
+      "category": "AUTHENTICATION",
+      "language_code": "es",
+      "buttons": [
+       {
+        "type": "COPY_CODE",
+        "text": "Copiar código"
+       }
+      ],
+      "add_security_recommendation": true,
+      "code_expiration_minutes": 5
      },
-     "example_from": "armado"
+     "example_from": "spec"
     }
    }
   },
@@ -8895,7 +10608,13 @@
          "image",
          "video",
          "audio",
-         "document"
+         "document",
+         "sticker",
+         "location",
+         "video_note",
+         "contact",
+         "poll",
+         "event"
         ]
        },
        "enum": [
@@ -8903,7 +10622,13 @@
         "image",
         "video",
         "audio",
-        "document"
+        "document",
+        "sticker",
+        "location",
+        "video_note",
+        "contact",
+        "poll",
+        "event"
        ],
        "desc": "Qué se manda; decide los demás campos"
       },
@@ -8915,7 +10640,7 @@
          "string"
         ]
        },
-       "desc": "Texto, solo con type: text"
+       "desc": "Texto con type: text, o la pregunta con type: poll (hasta 1024)"
       },
       "media_url": {
        "in": "body",
@@ -8925,7 +10650,17 @@
          "string"
         ]
        },
-       "desc": "URL https pública, de hasta 255 caracteres, con la extensión de su type"
+       "desc": "URL https pública, de hasta 255 caracteres, con la extensión de su type (sticker: .webp; video_note: .mp4)…"
+      },
+      "file": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "No va junto con media_url"
       },
       "caption": {
        "in": "body",
@@ -8948,6 +10683,161 @@
         ]
        },
        "desc": "Nombre del documento, solo con document"
+      },
+      "mention_all": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean",
+         "null"
+        ]
+       },
+       "desc": "Menciona a todos los participantes"
+      },
+      "location": {
+       "in": "body",
+       "type": "{latitude*: number, longitude*: number, name: string, address: string}",
+       "schema": {
+        "t": [
+         "object"
+        ],
+        "p": {
+         "latitude": {
+          "t": [
+           "number"
+          ]
+         },
+         "longitude": {
+          "t": [
+           "number"
+          ]
+         },
+         "name": {
+          "t": [
+           "string",
+           "null"
+          ]
+         },
+         "address": {
+          "t": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "r": [
+         "latitude",
+         "longitude"
+        ]
+       },
+       "desc": "Ubicación, solo con type: location (solo QR)"
+      },
+      "contact": {
+       "in": "body",
+       "type": "{name*: string, phone*: string}",
+       "schema": {
+        "t": [
+         "object"
+        ],
+        "p": {
+         "name": {
+          "t": [
+           "string"
+          ]
+         },
+         "phone": {
+          "t": [
+           "string"
+          ]
+         }
+        },
+        "r": [
+         "name",
+         "phone"
+        ]
+       },
+       "desc": "Tarjeta de contacto, solo con type: contact (solo QR)"
+      },
+      "poll": {
+       "in": "body",
+       "type": "{options*: array<string>, max_selections: integer}",
+       "schema": {
+        "t": [
+         "object"
+        ],
+        "p": {
+         "options": {
+          "t": [
+           "array"
+          ],
+          "i": {
+           "t": [
+            "string"
+           ]
+          }
+         },
+         "max_selections": {
+          "t": [
+           "integer",
+           "null"
+          ]
+         }
+        },
+        "r": [
+         "options"
+        ]
+       },
+       "desc": "Encuesta, solo con type: poll (solo QR)"
+      },
+      "event": {
+       "in": "body",
+       "type": "{name*: string, start_at*: string, description: string, location_name: string, call_link: string}",
+       "schema": {
+        "t": [
+         "object"
+        ],
+        "p": {
+         "name": {
+          "t": [
+           "string"
+          ]
+         },
+         "start_at": {
+          "t": [
+           "string"
+          ]
+         },
+         "description": {
+          "t": [
+           "string",
+           "null"
+          ]
+         },
+         "location_name": {
+          "t": [
+           "string",
+           "null"
+          ]
+         },
+         "call_link": {
+          "t": [
+           "string",
+           "null"
+          ],
+          "e": [
+           "voice",
+           "video",
+           null
+          ]
+         }
+        },
+        "r": [
+         "name",
+         "start_at"
+        ]
+       },
+       "desc": "Evento, solo con type: event (solo QR)"
       }
      },
      "example": {
@@ -9307,7 +11197,7 @@
   {
    "name": "group_actions",
    "title": "Acciones de grupo",
-   "description": "Cambiar un grupo: crearlo, participantes, admins, nombre, foto, link y solicitudes.",
+   "description": "Grupos, canales y comunidades de WhatsApp: invitaciones, búsqueda, miembros, administración y ajustes.",
    "actions": {
     "create": {
      "summary": "Crear un grupo",
@@ -9317,7 +11207,7 @@
      "permission": "communities:operate",
      "purpose": "Sirve para crear un grupo de WhatsApp desde uno de tus números, con su nombre, su descripción y hasta 20 participantes",
      "read_only": false,
-     "destructive": false,
+     "destructive": true,
      "body": "object",
      "required": [
       "device_id",
@@ -9390,7 +11280,8 @@
        "5491155550002"
       ]
      },
-     "example_from": "spec"
+     "example_from": "spec",
+     "destructive_reason": "Crear un grupo. Confirma los destinatarios y el alcance antes de continuar."
     },
     "list_actions": {
      "summary": "Ver las acciones sobre un grupo",
@@ -9522,7 +11413,7 @@
      "permission": "communities:operate",
      "purpose": "Úsalo para sumar a un grupo hasta 20 personas por su teléfono",
      "read_only": false,
-     "destructive": false,
+     "destructive": true,
      "body": "object",
      "required": [
       "group_uid",
@@ -9575,7 +11466,8 @@
        "573001234567"
       ]
      },
-     "example_from": "spec"
+     "example_from": "spec",
+     "destructive_reason": "Sumar participantes a un grupo. Confirma los destinatarios y el alcance antes de continuar."
     },
     "remove_participants": {
      "summary": "Sacar participantes de un grupo",
@@ -9648,7 +11540,7 @@
      "permission": "communities:operate",
      "purpose": "Úsalo para hacer administradores de un grupo a hasta 20 teléfonos; si alguno no estaba en el grupo, primero se suma",
      "read_only": false,
-     "destructive": false,
+     "destructive": true,
      "body": "object",
      "required": [
       "group_uid",
@@ -9700,7 +11592,8 @@
        "5491155550001"
       ]
      },
-     "example_from": "spec"
+     "example_from": "spec",
+     "destructive_reason": "Hacer administradores. Confirma los destinatarios y el alcance antes de continuar."
     },
     "remove_admins": {
      "summary": "Quitar administradores",
@@ -9710,7 +11603,7 @@
      "permission": "communities:operate",
      "purpose": "Sirve para quitarles el rol de administrador de un grupo a hasta 20 teléfonos",
      "read_only": false,
-     "destructive": false,
+     "destructive": true,
      "body": "object",
      "required": [
       "group_uid",
@@ -9762,7 +11655,8 @@
        "5491155550001"
       ]
      },
-     "example_from": "spec"
+     "example_from": "spec",
+     "destructive_reason": "Quitar administradores. Confirma los destinatarios y el alcance antes de continuar."
     },
     "update_name": {
      "summary": "Cambiar el nombre de un grupo",
@@ -9942,8 +11836,7 @@
      "body": "object",
      "required": [
       "group_uid",
-      "device_id",
-      "members_can_send_messages"
+      "device_id"
      ],
      "params": {
       "group_uid": {
@@ -9976,6 +11869,36 @@
         ]
        },
        "desc": "false: solo escriben y editan los administradores"
+      },
+      "members_can_edit_info": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "false: solo los administradores cambian el nombre, la descripción y la foto"
+      },
+      "members_can_add_participants": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "false: solo los administradores agregan participantes"
+      },
+      "join_approval_required": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "true: un administrador aprueba a quien quiere entrar por el link"
       }
      },
      "example": {
@@ -10123,7 +12046,7 @@
      "permission": "communities:operate",
      "purpose": "Sirve para aprobar, por el teléfono de cada persona, las solicitudes para unirse a un grupo de un número oficial, si caben en los lugares libres",
      "read_only": false,
-     "destructive": false,
+     "destructive": true,
      "body": "object",
      "required": [
       "group_uid",
@@ -10176,7 +12099,8 @@
        "573001234567"
       ]
      },
-     "example_from": "spec"
+     "example_from": "spec",
+     "destructive_reason": "Aprobar solicitudes para unirse. Confirma los destinatarios y el alcance antes de continuar."
     },
     "reject_join_requests": {
      "summary": "Rechazar solicitudes para unirse",
@@ -10240,6 +12164,1895 @@
      },
      "example_from": "spec",
      "destructive_reason": "Rechaza las solicitudes: esas personas tienen que pedir entrar de nuevo."
+    },
+    "leave_group": {
+     "summary": "Salir de un grupo",
+     "method": "POST",
+     "path": "/api/v1/groups/{group}/leave",
+     "grupo": "Acciones de grupo",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para que tu número salga de un grupo",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "group_uid",
+      "device_id"
+     ],
+     "params": {
+      "group_uid": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "uid del grupo",
+       "api": "group"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR que sale del grupo (dev_…)"
+      }
+     },
+     "example": {
+      "group_uid": "120363025246125888",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "spec",
+     "destructive_reason": "El número sale del grupo. Para que vuelva a entrar hace falta un link de invitación del grupo."
+    },
+    "join_group": {
+     "summary": "Unirse a un grupo por su link",
+     "method": "POST",
+     "path": "/api/v1/groups/join",
+     "grupo": "Acciones de grupo",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para que tu número entre a un grupo con su link de invitación",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "device_id",
+      "invite_code"
+     ],
+     "params": {
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR que se une al grupo (dev_…)"
+      },
+      "invite_code": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Código del link de invitación, o el link completo"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "invite_code": "AbCdEfGhIjKlMnOpQrStUv"
+     },
+     "example_from": "spec"
+    },
+    "invitation_metadata": {
+     "summary": "Ver un grupo por su link de invitación",
+     "method": "GET",
+     "path": "/api/v1/groups/invitation-metadata",
+     "grupo": "Acciones de grupo",
+     "permission": "communities:read",
+     "purpose": "Sirve para ver un grupo por su link de invitación antes de entrar: su nombre, su descripción, cuántos participantes tiene y si tu número ya está adentro",
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id",
+      "invite_code"
+     ],
+     "params": {
+      "device_id": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR que lee el link"
+      },
+      "invite_code": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Código del link de invitación, o el link completo"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "invite_code": "AbCdEfGhIjKlMnOpQrStUv"
+     },
+     "example_from": "armado"
+    },
+    "pin_message": {
+     "summary": "Fijar un mensaje en un grupo",
+     "method": "PUT",
+     "path": "/api/v1/groups/{group}/messages/{message}/pin",
+     "grupo": "Acciones de grupo",
+     "permission": "communities:send",
+     "purpose": "Sirve para fijar en un grupo un mensaje que ya está en él, por 1, 7 o 30 días",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "group_uid",
+      "message_id",
+      "device_id",
+      "duration_days"
+     ],
+     "params": {
+      "group_uid": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "uid del grupo",
+       "api": "group"
+      },
+      "message_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id en WhatsApp del mensaje (result.message.uid del envío)",
+       "api": "message"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR administrador del grupo (dev_…)"
+      },
+      "duration_days": {
+       "in": "body",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ],
+        "e": [
+         1,
+         7,
+         30
+        ]
+       },
+       "enum": [
+        1,
+        7,
+        30
+       ],
+       "desc": "Cuántos días queda fijado"
+      }
+     },
+     "example": {
+      "group_uid": "120363025246125888",
+      "message_id": "3EB0C4A1F2D3B4E5F6A7",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "duration_days": 7
+     },
+     "example_from": "spec"
+    },
+    "unpin_message": {
+     "summary": "Desfijar un mensaje en un grupo",
+     "method": "DELETE",
+     "path": "/api/v1/groups/{group}/messages/{message}/pin",
+     "grupo": "Acciones de grupo",
+     "permission": "communities:send",
+     "purpose": "Sirve para desfijar un mensaje que fijaste en un grupo antes de que venza",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "group_uid",
+      "message_id",
+      "device_id"
+     ],
+     "params": {
+      "group_uid": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "uid del grupo",
+       "api": "group"
+      },
+      "message_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id en WhatsApp del mensaje (result.message.uid del envío)",
+       "api": "message"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR administrador del grupo (dev_…)"
+      }
+     },
+     "example": {
+      "group_uid": "120363025246125888",
+      "message_id": "3EB0C4A1F2D3B4E5F6A7",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "spec"
+    },
+    "edit_event": {
+     "summary": "Editar un evento enviado a un grupo",
+     "method": "PUT",
+     "path": "/api/v1/groups/{group}/messages/{message}/event",
+     "grupo": "Acciones de grupo",
+     "permission": "communities:send",
+     "purpose": "Úsalo para cambiar un evento que mandaste a un grupo (nombre, fecha, lugar, descripción) o para cancelarlo",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "group_uid",
+      "message_id",
+      "device_id",
+      "event"
+     ],
+     "params": {
+      "group_uid": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "uid del grupo",
+       "api": "group"
+      },
+      "message_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id en WhatsApp del evento (result.message.uid del envío con type: event)",
+       "api": "message"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR administrador del grupo (dev_…)"
+      },
+      "event": {
+       "in": "body",
+       "type": "{name*: string, start_at*: string, description: string, location_name: string, call_link: string, canceled: boolean}",
+       "schema": {
+        "t": [
+         "object"
+        ],
+        "p": {
+         "name": {
+          "t": [
+           "string"
+          ]
+         },
+         "start_at": {
+          "t": [
+           "string"
+          ]
+         },
+         "description": {
+          "t": [
+           "string",
+           "null"
+          ]
+         },
+         "location_name": {
+          "t": [
+           "string",
+           "null"
+          ]
+         },
+         "call_link": {
+          "t": [
+           "string",
+           "null"
+          ],
+          "e": [
+           "voice",
+           "video",
+           null
+          ]
+         },
+         "canceled": {
+          "t": [
+           "boolean",
+           "null"
+          ]
+         }
+        },
+        "r": [
+         "name",
+         "start_at"
+        ]
+       },
+       "desc": "El evento completo, aunque no cambie (WhatsApp lo pide así)"
+      }
+     },
+     "example": {
+      "group_uid": "120363025246125888",
+      "message_id": "3EB0C4A1F2D3B4E5F6A7",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "event": {
+       "name": "Clase en vivo",
+       "start_at": "2026-12-10T20:00:00-05:00",
+       "description": "Trae tus dudas",
+       "location_name": "Online",
+       "call_link": "video",
+       "canceled": false
+      }
+     },
+     "example_from": "spec",
+     "destructive_reason": "El grupo recibe la actualización del evento."
+    },
+    "channel_create": {
+     "summary": "Crear un canal",
+     "method": "POST",
+     "path": "/api/v1/devices/{device}/channels",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para crear un canal de WhatsApp desde tu número, con su nombre, su descripción y su foto",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "device_id",
+      "name"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR que crea el canal",
+       "api": "device"
+      },
+      "name": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Nombre del canal"
+      },
+      "description": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Descripción opcional del canal"
+      },
+      "picture": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "URL https de imagen jpg, jpeg o png"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "name": "Novedades Funnelchat",
+      "description": "Avisos del producto",
+      "picture": "https://cdn.ejemplo.com/canal.png"
+     },
+     "example_from": "spec"
+    },
+    "channel_show": {
+     "summary": "Ver un canal",
+     "method": "GET",
+     "path": "/api/v1/channels/{channel}",
+     "grupo": "Canales",
+     "permission": "communities:read",
+     "purpose": "Sirve para ver un canal de WhatsApp: su nombre, sus seguidores, su link, su estado y el rol de tu número",
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "channel_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR autorizado; necesario cuando el canal no está importado"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z"
+     },
+     "example_from": "armado"
+    },
+    "channel_update": {
+     "summary": "Editar un canal",
+     "method": "PUT",
+     "path": "/api/v1/channels/{channel}",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para cambiar el nombre, la descripción o la foto de un canal que administra tu número",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "channel_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      },
+      "name": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Nuevo nombre del canal"
+      },
+      "description": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Nueva descripción del canal"
+      },
+      "picture": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "URL https de la nueva foto (jpg, jpeg o png)"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z",
+      "name": "Novedades Funnelchat",
+      "description": "Avisos del producto",
+      "picture": "https://cdn.ejemplo.com/canal.png"
+     },
+     "example_from": "spec"
+    },
+    "channel_delete": {
+     "summary": "Borrar un canal",
+     "method": "DELETE",
+     "path": "/api/v1/channels/{channel}",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para borrar un canal que administra tu número",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "channel_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z"
+     },
+     "example_from": "armado",
+     "destructive_reason": "WhatsApp borra el canal para todos sus seguidores, y deja de aparecer en los canales del número."
+    },
+    "channel_search": {
+     "summary": "Buscar canales",
+     "method": "GET",
+     "path": "/api/v1/channels/search",
+     "grupo": "Canales",
+     "permission": "communities:read",
+     "purpose": "Sirve para buscar canales públicos de WhatsApp por su nombre, con tu número, y seguirlos después con su uid",
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id",
+      "query"
+     ],
+     "params": {
+      "device_id": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR con el que se busca"
+      },
+      "query": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Texto a buscar"
+      },
+      "limit": {
+       "in": "query",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ]
+       },
+       "max": 50,
+       "desc": "Cuántos canales devolver"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "query": "noticias"
+     },
+     "example_from": "armado"
+    },
+    "channel_follow": {
+     "summary": "Seguir un canal",
+     "method": "PUT",
+     "path": "/api/v1/channels/{channel}/follow",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para que tu número siga un canal",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "channel_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z"
+     },
+     "example_from": "armado"
+    },
+    "channel_unfollow": {
+     "summary": "Dejar de seguir un canal",
+     "method": "DELETE",
+     "path": "/api/v1/channels/{channel}/follow",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para que tu número deje de seguir un canal",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "channel_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z"
+     },
+     "example_from": "armado"
+    },
+    "channel_mute": {
+     "summary": "Silenciar un canal",
+     "method": "PUT",
+     "path": "/api/v1/channels/{channel}/mute",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para silenciar un canal en tu número",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "channel_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z"
+     },
+     "example_from": "armado"
+    },
+    "channel_unmute": {
+     "summary": "Quitar el silencio de un canal",
+     "method": "DELETE",
+     "path": "/api/v1/channels/{channel}/mute",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para quitarle el silencio a un canal en tu número",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "channel_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z"
+     },
+     "example_from": "armado"
+    },
+    "channel_update_settings": {
+     "summary": "Cambiar los ajustes de un canal",
+     "method": "PUT",
+     "path": "/api/v1/channels/{channel}/settings",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Sirve para elegir qué reacciones aceptan los mensajes de un canal: las básicas o todas",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "channel_id",
+      "reaction_codes"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      },
+      "reaction_codes": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "basic",
+         "all"
+        ]
+       },
+       "enum": [
+        "basic",
+        "all"
+       ],
+       "desc": "Reacciones permitidas"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z",
+      "reaction_codes": "basic"
+     },
+     "example_from": "spec"
+    },
+    "channel_invite_admin": {
+     "summary": "Invitar a administrar un canal",
+     "method": "POST",
+     "path": "/api/v1/channels/{channel}/admins/invite",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para invitar a un teléfono a administrar tu canal: le llega un mensaje de WhatsApp con la invitación",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "channel_id",
+      "phone"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      },
+      "phone": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Teléfono con código de país, solo dígitos (8 a 15, sin +)"
+      },
+      "caption": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Texto del mensaje de invitación"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z",
+      "phone": "5491155550001",
+      "caption": "Te invito a administrar el canal"
+     },
+     "example_from": "spec",
+     "destructive_reason": "Invitar a administrar un canal. Confirma los destinatarios y el alcance antes de continuar."
+    },
+    "channel_revoke_admin_invite": {
+     "summary": "Anular la invitación a administrar un canal",
+     "method": "DELETE",
+     "path": "/api/v1/channels/{channel}/admins/invite",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para anular una invitación a administrar tu canal que todavía no se aceptó",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "channel_id",
+      "phone"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      },
+      "phone": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Teléfono con código de país, solo dígitos (8 a 15, sin +)"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z",
+      "phone": "5491155550001"
+     },
+     "example_from": "spec"
+    },
+    "channel_accept_admin": {
+     "summary": "Aceptar la invitación a administrar un canal",
+     "method": "POST",
+     "path": "/api/v1/channels/{channel}/admins/accept",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para que tu número acepte una invitación a administrar un canal que recibió",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "channel_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z"
+     },
+     "example_from": "armado"
+    },
+    "channel_remove_admin": {
+     "summary": "Quitar un administrador de un canal",
+     "method": "DELETE",
+     "path": "/api/v1/channels/{channel}/admins/{phone}",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para quitarle a un teléfono el rol de administrador de tu canal",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "channel_id",
+      "phone_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "phone_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Teléfono del administrador, con código de país y solo dígitos (8 a 15, sin +)",
+       "api": "phone"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z",
+      "phone_id": "5491155550001"
+     },
+     "example_from": "armado",
+     "destructive_reason": "Ese teléfono deja de administrar el canal. Para que vuelva, hay que invitarlo de nuevo."
+    },
+    "channel_transfer_ownership": {
+     "summary": "Transferir la propiedad de un canal",
+     "method": "POST",
+     "path": "/api/v1/channels/{channel}/transfer-ownership",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para pasarle la propiedad de tu canal a uno de sus administradores",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "channel_id",
+      "phone"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      },
+      "phone": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Teléfono con código de país, solo dígitos (8 a 15, sin +)"
+      },
+      "quit_admin": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "Si el número deja de administrar el canal después de transferirlo"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z",
+      "phone": "5491155550001",
+      "quit_admin": false
+     },
+     "example_from": "spec",
+     "destructive_reason": "El teléfono que indicas pasa a ser el dueño del canal; con quit_admin: true tu número deja además de administrarlo."
+    },
+    "channel_subscribers": {
+     "summary": "Ver los seguidores de un canal",
+     "method": "GET",
+     "path": "/api/v1/channels/{channel}/subscribers",
+     "grupo": "Canales",
+     "permission": "communities:read",
+     "purpose": "Sirve para ver quiénes siguen un canal que administra tu número; WhatsApp da solo los que están en sus contactos",
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "channel_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR autorizado; necesario cuando el canal no está importado"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z"
+     },
+     "example_from": "armado"
+    },
+    "community_index": {
+     "summary": "Ver las comunidades de un número",
+     "method": "GET",
+     "path": "/api/v1/devices/{device}/communities",
+     "grupo": "Comunidades",
+     "permission": "communities:read",
+     "purpose": "Sirve para ver las comunidades de WhatsApp de un número, por páginas",
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR que ejecuta",
+       "api": "device"
+      },
+      "page": {
+       "in": "query",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ]
+       },
+       "max": 1000
+      },
+      "per_page": {
+       "in": "query",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ]
+       },
+       "max": 50,
+       "api": "perPage"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "armado"
+    },
+    "community_create": {
+     "summary": "Crear una comunidad",
+     "method": "POST",
+     "path": "/api/v1/devices/{device}/communities",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para crear una comunidad de WhatsApp desde tu número, que queda como su dueño",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "device_id",
+      "name"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR que ejecuta",
+       "api": "device"
+      },
+      "name": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Nombre de la comunidad"
+      },
+      "description": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Descripción"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "name": "Comunidad Emprende",
+      "description": "Todo para emprendedores"
+     },
+     "example_from": "spec"
+    },
+    "community_show": {
+     "summary": "Ver una comunidad",
+     "method": "GET",
+     "path": "/api/v1/communities/{community}",
+     "grupo": "Comunidades",
+     "permission": "communities:read",
+     "purpose": "Sirve para ver una comunidad de WhatsApp con su nombre, su descripción y sus grupos",
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "community_id",
+      "device_id"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "device_id": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR que ejecuta"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "armado"
+    },
+    "community_update_description": {
+     "summary": "Cambiar la descripción de una comunidad",
+     "method": "PUT",
+     "path": "/api/v1/communities/{community}",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para cambiar o borrar la descripción de una comunidad",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "community_id",
+      "device_id",
+      "description"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR que actúa (dev_…)"
+      },
+      "description": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Descripción nueva; vacía la borra"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "description": "Novedades para emprendedores"
+     },
+     "example_from": "spec"
+    },
+    "community_deactivate": {
+     "summary": "Desactivar una comunidad",
+     "method": "DELETE",
+     "path": "/api/v1/communities/{community}",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para desactivar una comunidad",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "community_id",
+      "device_id"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número conectado que hace la llamada (dev_…)"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "spec",
+     "destructive_reason": "WhatsApp desactiva la comunidad y desvincula sus grupos. Los grupos siguen existiendo."
+    },
+    "community_add_admins": {
+     "summary": "Hacer administradores de una comunidad",
+     "method": "POST",
+     "path": "/api/v1/communities/{community}/admins",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para hacer administradores de una comunidad a algunos de sus miembros, hasta 20 por pedido",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "community_id",
+      "device_id",
+      "phones"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número que actúa: QR administrador u oficial del grupo (dev_…)"
+      },
+      "phones": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Teléfonos, hasta 20 distintos (si no, 422 max_phones)"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "phones": [
+       "5491155550001",
+       "5491155550002"
+      ]
+     },
+     "example_from": "spec",
+     "destructive_reason": "Hacer administradores de una comunidad. Confirma los destinatarios y el alcance antes de continuar."
+    },
+    "community_remove_admins": {
+     "summary": "Quitar administradores de una comunidad",
+     "method": "DELETE",
+     "path": "/api/v1/communities/{community}/admins",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para quitarles el rol de administrador de una comunidad a algunos miembros, hasta 20 por pedido",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "community_id",
+      "device_id",
+      "phones"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número que actúa: QR administrador u oficial del grupo (dev_…)"
+      },
+      "phones": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Teléfonos, hasta 20 distintos (si no, 422 max_phones)"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "phones": [
+       "5491155550001",
+       "5491155550002"
+      ]
+     },
+     "example_from": "spec",
+     "destructive_reason": "Quitar administradores de una comunidad. Confirma los destinatarios y el alcance antes de continuar."
+    },
+    "community_remove_participants": {
+     "summary": "Sacar participantes de una comunidad",
+     "method": "DELETE",
+     "path": "/api/v1/communities/{community}/participants",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para sacar personas de una comunidad, hasta 20 por pedido",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "community_id",
+      "device_id",
+      "phones"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número que actúa: QR administrador u oficial del grupo (dev_…)"
+      },
+      "phones": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Teléfonos, hasta 20 distintos (si no, 422 max_phones)"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "phones": [
+       "5491155550001",
+       "5491155550002"
+      ]
+     },
+     "example_from": "spec",
+     "destructive_reason": "WhatsApp saca a esas personas de la comunidad. Para que vuelvan, hay que mandarles el link de invitación."
+    },
+    "community_link_groups": {
+     "summary": "Vincular grupos a una comunidad",
+     "method": "POST",
+     "path": "/api/v1/communities/{community}/groups",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para vincular hasta 10 grupos a una comunidad",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "community_id",
+      "device_id",
+      "group_uids"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número conectado que hace la llamada (dev_…)"
+      },
+      "group_uids": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Ids de WhatsApp de los grupos (el uid de GET /groups), de 1 a 10"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "group_uids": [
+       "120363025246125888",
+       "120363025246125999"
+      ]
+     },
+     "example_from": "spec",
+     "destructive_reason": "Vincular grupos a una comunidad. Confirma los destinatarios y el alcance antes de continuar."
+    },
+    "community_unlink_group": {
+     "summary": "Desvincular un grupo de una comunidad",
+     "method": "DELETE",
+     "path": "/api/v1/communities/{community}/groups/{group}",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para sacar un grupo de una comunidad",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "community_id",
+      "group_id",
+      "device_id"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "group_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de WhatsApp del grupo, solo dígitos, con el sufijo @g.us o -group opcional",
+       "api": "group"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número conectado que hace la llamada (dev_…)"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "group_id": "120363025246125888",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "spec",
+     "destructive_reason": "WhatsApp saca el grupo de la comunidad; el grupo sigue existiendo. Para que vuelva, hay que vincularlo otra vez."
+    },
+    "community_update_settings": {
+     "summary": "Elegir quién agrega grupos a una comunidad",
+     "method": "PUT",
+     "path": "/api/v1/communities/{community}/settings",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Sirve para elegir si cualquier miembro o solo los administradores le suman grupos a una comunidad",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "community_id",
+      "device_id",
+      "who_can_add_new_groups"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número conectado que hace la llamada (dev_…)"
+      },
+      "who_can_add_new_groups": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "admins",
+         "all"
+        ]
+       },
+       "enum": [
+        "admins",
+        "all"
+       ],
+       "desc": "Quién agrega grupos a la comunidad: admins (solo los administradores) o all (cualquier miembro)"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "who_can_add_new_groups": "admins"
+     },
+     "example_from": "spec"
+    },
+    "community_renew_invite_link": {
+     "summary": "Renovar el link de una comunidad",
+     "method": "POST",
+     "path": "/api/v1/communities/{community}/invite-link/renew",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para renovar el link de invitación de una comunidad",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "community_id",
+      "device_id"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número conectado que hace la llamada (dev_…)"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "spec",
+     "destructive_reason": "El link de invitación anterior de la comunidad deja de servir: cambia el nuevo donde hayas compartido el otro."
     }
    }
   },
@@ -15219,7 +19032,7 @@
       },
       "custom_field_filters": {
        "in": "body",
-       "type": "array<{custom_field_ids*: array<string>, type*: integer, mode: string, value: string, numeric_operator: string, numeric_value: number, date_operator: string, date_from: string, date_to: string}>",
+       "type": "array<{custom_field_ids*: array<string>, type*: integer, mode: string, value: string, numeric_operator: string, numeric_value: number, date_operator: string, date_from: string, date_to: string, option_operator: string, option_values: array<string>}>",
        "schema": {
         "t": [
          "array",
@@ -15249,7 +19062,13 @@
             1,
             2,
             3,
-            4
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
            ]
           },
           "mode": {
@@ -15261,6 +19080,8 @@
             "any",
             "all",
             "exclude",
+            "equals",
+            "not_equals",
             null
            ]
           },
@@ -15312,6 +19133,34 @@
             "string",
             "null"
            ]
+          },
+          "option_operator": {
+           "t": [
+            "string",
+            "null"
+           ],
+           "e": [
+            "is",
+            "is_not",
+            "is_any_of",
+            "is_empty",
+            "contains_any",
+            "contains_all",
+            "is_true",
+            "is_false",
+            null
+           ]
+          },
+          "option_values": {
+           "t": [
+            "array",
+            "null"
+           ],
+           "i": {
+            "t": [
+             "string"
+            ]
+           }
           }
          },
          "r": [
@@ -15325,11 +19174,11 @@
      },
      "example": {
       "tags": [
-       "tag_AIJEDzSFQ6oDXbab3DubTEG",
-       "tag_A3nVq8LzR5wKt1YpM7cXe2B"
+       "tag_AQbPn5V7HgdTfAC4R2C22H8",
+       "tag_Aqz3P8wViT6khKR1nB9SwpO"
       ],
       "exclude_tags": [
-       "tag_AhW4s9JkP2dQv6ZnT8rLm1F"
+       "tag_AjKFFmRc5TMYa1CGNef0Vyc"
       ],
       "only_with_phone": true
      },
@@ -15576,7 +19425,7 @@
       },
       "custom_field_filters": {
        "in": "body",
-       "type": "array<{custom_field_ids*: array<string>, type*: integer, mode: string, value: string, numeric_operator: string, numeric_value: number, date_operator: string, date_from: string, date_to: string}>",
+       "type": "array<{custom_field_ids*: array<string>, type*: integer, mode: string, value: string, numeric_operator: string, numeric_value: number, date_operator: string, date_from: string, date_to: string, option_operator: string, option_values: array<string>}>",
        "schema": {
         "t": [
          "array",
@@ -15606,7 +19455,13 @@
             1,
             2,
             3,
-            4
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
            ]
           },
           "mode": {
@@ -15618,6 +19473,8 @@
             "any",
             "all",
             "exclude",
+            "equals",
+            "not_equals",
             null
            ]
           },
@@ -15669,6 +19526,34 @@
             "string",
             "null"
            ]
+          },
+          "option_operator": {
+           "t": [
+            "string",
+            "null"
+           ],
+           "e": [
+            "is",
+            "is_not",
+            "is_any_of",
+            "is_empty",
+            "contains_any",
+            "contains_all",
+            "is_true",
+            "is_false",
+            null
+           ]
+          },
+          "option_values": {
+           "t": [
+            "array",
+            "null"
+           ],
+           "i": {
+            "t": [
+             "string"
+            ]
+           }
           }
          },
          "r": [
@@ -15682,11 +19567,11 @@
      },
      "example": {
       "tags": [
-       "tag_AIJEDzSFQ6oDXbab3DubTEG",
-       "tag_A3nVq8LzR5wKt1YpM7cXe2B"
+       "tag_AQbPn5V7HgdTfAC4R2C22H8",
+       "tag_Aqz3P8wViT6khKR1nB9SwpO"
       ],
       "exclude_tags": [
-       "tag_AhW4s9JkP2dQv6ZnT8rLm1F"
+       "tag_AjKFFmRc5TMYa1CGNef0Vyc"
       ],
       "only_with_phone": true
      },
@@ -15750,10 +19635,10 @@
      },
      "example": {
       "broadcast_ids": [
-       "bcs_A5b6U3qLB7DSV2TZUayo5Qr",
-       "bcs_AqP0v7LwX3nTe9RkZs2mY4c"
+       "bcs_AgQEA9PkL3uweKzkYUv5YQE",
+       "bcs_ASHZmhIfiVJLbeM9KWb0UaH"
       ],
-      "folder_id": "fdr_AcPR1j7N9cs1PrbzZmC0ZiK"
+      "folder_id": "fdr_Arn4pi4tbWQgjCCXEyOqqA4"
      },
      "example_from": "spec"
     },
@@ -16292,7 +20177,7 @@
       }
      },
      "example": {
-      "contact_id": "ctc_AGwNSgD0EWHa0InQjG4FQYO"
+      "contact_id": "ctc_AhSwJRUEXYU8nWUq9NbiG1i"
      },
      "example_from": "armado"
     },
@@ -16355,7 +20240,7 @@
       }
      },
      "example": {
-      "contact_id": "ctc_AGwNSgD0EWHa0InQjG4FQYO"
+      "contact_id": "ctc_AhSwJRUEXYU8nWUq9NbiG1i"
      },
      "example_from": "armado"
     },
@@ -16460,7 +20345,7 @@
       }
      },
      "example": {
-      "contact_id": "ctc_AGwNSgD0EWHa0InQjG4FQYO"
+      "contact_id": "ctc_AhSwJRUEXYU8nWUq9NbiG1i"
      },
      "example_from": "armado"
     },
@@ -16491,7 +20376,7 @@
       }
      },
      "example": {
-      "contact_flow_id": "run_AQWAIJwpEhvi2JdVKBl47GY"
+      "contact_flow_id": "run_AEQZRWnGiZd2l7kroHqPO8d"
      },
      "example_from": "armado",
      "destructive_reason": "La ejecución del flujo para ese contacto termina y no se puede retomar. Para que vuelva a pasar por el flujo, inícialo otra vez."
@@ -16745,7 +20630,7 @@
       }
      },
      "example": {
-      "flow_id": "flw_A81fWCdCVpXI6WtDnDTa0pU"
+      "flow_id": "flw_A3QfxlbVRmiYJsvRvGTqiO4"
      },
      "example_from": "armado"
     },
@@ -16798,7 +20683,7 @@
       }
      },
      "example": {
-      "flow_id": "flw_A81fWCdCVpXI6WtDnDTa0pU"
+      "flow_id": "flw_A3QfxlbVRmiYJsvRvGTqiO4"
      },
      "example_from": "armado"
     },
@@ -16857,7 +20742,7 @@
       }
      },
      "example": {
-      "flow_id": "flw_A81fWCdCVpXI6WtDnDTa0pU"
+      "flow_id": "flw_A3QfxlbVRmiYJsvRvGTqiO4"
      },
      "example_from": "armado"
     },
@@ -16888,7 +20773,7 @@
       }
      },
      "example": {
-      "flow_id": "flw_A81fWCdCVpXI6WtDnDTa0pU"
+      "flow_id": "flw_A3QfxlbVRmiYJsvRvGTqiO4"
      },
      "example_from": "armado"
     },
@@ -16951,7 +20836,7 @@
       }
      },
      "example": {
-      "flow_id": "flw_A81fWCdCVpXI6WtDnDTa0pU"
+      "flow_id": "flw_A3QfxlbVRmiYJsvRvGTqiO4"
      },
      "example_from": "armado"
     },
@@ -17056,7 +20941,7 @@
       }
      },
      "example": {
-      "flow_id": "flw_A81fWCdCVpXI6WtDnDTa0pU"
+      "flow_id": "flw_A3QfxlbVRmiYJsvRvGTqiO4"
      },
      "example_from": "armado"
     },
@@ -17179,7 +21064,7 @@
       }
      },
      "example": {
-      "folder_id": "fdr_AduDXc22S3vA6cCoutuvEHY"
+      "folder_id": "fdr_AZSOnhumWEEy3n9cN2aroLR"
      },
      "example_from": "armado"
     },
@@ -17231,7 +21116,7 @@
       }
      },
      "example": {
-      "folder_id": "fdr_AduDXc22S3vA6cCoutuvEHY",
+      "folder_id": "fdr_AZSOnhumWEEy3n9cN2aroLR",
       "name": "Ventas 2026"
      },
      "example_from": "spec"
@@ -17263,7 +21148,7 @@
       }
      },
      "example": {
-      "folder_id": "fdr_AduDXc22S3vA6cCoutuvEHY"
+      "folder_id": "fdr_AZSOnhumWEEy3n9cN2aroLR"
      },
      "example_from": "armado",
      "destructive_reason": "La carpeta se borra. Sus flujos no se borran: quedan sin carpeta."
@@ -18341,7 +22226,7 @@
      },
      "example": {
       "id": "frv_Ath9bJ3RpAYPhnX0EfcLtHJ",
-      "device_id": "dev_AzS8oJHxlIH7JuXHPtQ3wms"
+      "device_id": "dev_AnMKXSGNkeON6hOucwtPZ2I"
      },
      "example_from": "spec"
     },
@@ -19280,8 +23165,8 @@
      },
      "example": {
       "kanban_setting_id": "knb_AD77AjVHX9JMsZN827QxGh9",
-      "contact_id": "ctc_AZHFzcSfMF7DZZeH6ESKEe8",
-      "stage_id": "stg_AJHj2aLjkpg6UMufi1BnnGz"
+      "contact_id": "ctc_AN8mtvpPBFQwJJ0lJNkpDzq",
+      "stage_id": "stg_Azlqj4H7AE71hHeTEwRBQm0"
      },
      "example_from": "spec"
     },
@@ -19336,16 +23221,26 @@
         ]
        },
        "desc": "Etapa de destino, de este tablero (stg_…)"
+      },
+      "start_stage_flows": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "Si es true, inicia el flujo de la etapa de destino para cada contacto movido, solo si esa automatización…"
       }
      },
      "example": {
       "kanban_setting_id": "knb_AD77AjVHX9JMsZN827QxGh9",
       "contact_ids": [
-       "ctc_AZHFzcSfMF7DZZeH6ESKEe8",
-       "ctc_A0EGpITi5lO2MHzLPtEu1EQ",
-       "ctc_AygGC1AhfCjr9SNC8t6yFLA"
+       "ctc_AN8mtvpPBFQwJJ0lJNkpDzq",
+       "ctc_ArR9BIGzC6AHpIf1GL0ZzN1",
+       "ctc_AJzxY9nLnUKLWj9iRwINoyr"
       ],
-      "stage_id": "stg_A8aEBGqVNdTnbIN5GgSLws4"
+      "stage_id": "stg_A7Shj3MOWtHta2KalTVAxJV"
      },
      "example_from": "spec"
     },
@@ -19388,7 +23283,7 @@
      },
      "example": {
       "kanban_setting_id": "knb_AD77AjVHX9JMsZN827QxGh9",
-      "contact_id": "ctc_AZHFzcSfMF7DZZeH6ESKEe8"
+      "contact_id": "ctc_AN8mtvpPBFQwJJ0lJNkpDzq"
      },
      "example_from": "spec"
     },
@@ -19437,8 +23332,8 @@
      "example": {
       "kanban_setting_id": "knb_AD77AjVHX9JMsZN827QxGh9",
       "contact_ids": [
-       "ctc_AZHFzcSfMF7DZZeH6ESKEe8",
-       "ctc_A0EGpITi5lO2MHzLPtEu1EQ"
+       "ctc_AN8mtvpPBFQwJJ0lJNkpDzq",
+       "ctc_ArR9BIGzC6AHpIf1GL0ZzN1"
       ]
      },
      "example_from": "spec"
@@ -19542,10 +23437,10 @@
      "example": {
       "kanban_setting_id": "knb_AD77AjVHX9JMsZN827QxGh9",
       "stage_ids": [
-       "stg_AgqJVrBUm31D6EQOqegKoeO",
-       "stg_AJHj2aLjkpg6UMufi1BnnGz",
-       "stg_AnKGRs72qkhadWMcYW0yyLH",
-       "stg_A8aEBGqVNdTnbIN5GgSLws4"
+       "stg_AjwiTbo26zKkzCm6YCFClP8",
+       "stg_Azlqj4H7AE71hHeTEwRBQm0",
+       "stg_AuFKsEpcAGIs8DeHv8b5bQL",
+       "stg_A7Shj3MOWtHta2KalTVAxJV"
       ]
      },
      "example_from": "spec"
@@ -20180,8 +24075,8 @@
       }
      },
      "example": {
-      "user_id": "usr_B7kPq2xLmN4rT8vW1yZ3aC5",
-      "contact_id": "ctc_AAOzYSKDiqHT4hM8LdPB8Ut",
+      "user_id": "usr_AsGH9eesH4jvjlqekXvajlQ",
+      "contact_id": "ctc_AIoM0CL1HbrWhV9TB0aFryh",
       "title": "Pedido 8841 sin entregar",
       "description": "La clienta dice que el pedido no llegó; revisar con la paquetería."
      },
@@ -20310,8 +24205,8 @@
       }
      },
      "example": {
-      "ticket_id": "tkt_AF55AkRPf2n0s11MKuItMb0",
-      "user_id": "usr_AdaVCroxOubVJxQ0exvtano"
+      "ticket_id": "tkt_ABuFxppQMdLuAhcXq9kT6m9",
+      "user_id": "usr_Ap7B8JwHna3auoFjvTd25Wo"
      },
      "example_from": "spec"
     },
@@ -20393,7 +24288,38 @@
      "destructive": false,
      "body": null,
      "required": [],
-     "params": {},
+     "params": {
+      "area": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "accounts",
+         "conversations",
+         "communities"
+        ]
+       },
+       "enum": [
+        "accounts",
+        "conversations",
+        "communities"
+       ],
+       "desc": "Solo los tipos de esta área"
+      },
+      "type": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Solo los tipos que empiezan así (group trae group.*, group_participant.*…)"
+      }
+     },
      "example": {},
      "example_from": "armado"
     },
@@ -20490,6 +24416,7 @@
           "device.quality_changed",
           "device.messaging_limit_changed",
           "device.display_name_reviewed",
+          "device.proxy_failed",
           "billing.payment_failed",
           "billing.upcoming_charge",
           "subscription.trial_ending",
@@ -20500,6 +24427,11 @@
           "mac.usage_100",
           "mac.expiring",
           "account.blocked",
+          "webhook.disabled",
+          "webhook.recovered",
+          "connect_link.attempt_started",
+          "connect_link.attempt_finished",
+          "connect_link.expired",
           "message.received",
           "flow.completed",
           "broadcast.finished",
@@ -20516,6 +24448,17 @@
           "whatsapp_form.completed",
           "contact.updated",
           "message.reaction_failed",
+          "message.deleted",
+          "message.delete_failed",
+          "message.edited",
+          "message.edit_failed",
+          "contact.blocked",
+          "contact.unblocked",
+          "chat.deleted",
+          "chat.delete_failed",
+          "message.pinned",
+          "message.unpinned",
+          "message.sent_from_phone",
           "group.created",
           "group.invite_link_down",
           "group.invite_link_renewed",
@@ -20545,12 +24488,24 @@
       },
       "filters": {
        "in": "body",
-       "type": "{campaign_ids: array<string>}",
+       "type": "{inactive_after_minutes: integer, ad_referral_only: boolean, campaign_ids: array<string>}",
        "schema": {
         "t": [
          "object"
         ],
         "p": {
+         "inactive_after_minutes": {
+          "t": [
+           "integer",
+           "null"
+          ]
+         },
+         "ad_referral_only": {
+          "t": [
+           "boolean",
+           "null"
+          ]
+         },
          "campaign_ids": {
           "t": [
            "array",
@@ -20564,7 +24519,168 @@
          }
         }
        },
-       "desc": "Solo eventos de esas campañas; los demás dejan de llegar"
+       "desc": "Filtros para campañas, inactividad y anuncios"
+      },
+      "delivery": {
+       "in": "body",
+       "type": "{mode*: string, buffer_window_seconds: integer, max_batch_size: integer}",
+       "schema": {
+        "o": [
+         {
+          "t": [
+           "object"
+          ],
+          "p": {
+           "mode": {
+            "t": [
+             "string"
+            ],
+            "e": [
+             "single",
+             "batch"
+            ]
+           },
+           "buffer_window_seconds": {
+            "t": [
+             "integer"
+            ]
+           },
+           "max_batch_size": {
+            "t": [
+             "integer"
+            ]
+           }
+          },
+          "r": [
+           "mode"
+          ]
+         },
+         {
+          "t": [
+           "null"
+          ]
+         }
+        ]
+       },
+       "desc": "Entrega en lote de message.received"
+      },
+      "ordering": {
+       "in": "body",
+       "type": "{mode*: string, timeout_seconds: integer}",
+       "schema": {
+        "o": [
+         {
+          "t": [
+           "object"
+          ],
+          "p": {
+           "mode": {
+            "t": [
+             "string"
+            ],
+            "e": [
+             "none",
+             "conversation"
+            ]
+           },
+           "timeout_seconds": {
+            "t": [
+             "integer"
+            ]
+           }
+          },
+          "r": [
+           "mode"
+          ]
+         },
+         {
+          "t": [
+           "null"
+          ]
+         }
+        ]
+       },
+       "desc": "Entrega en orden por conversación"
+      },
+      "failure_policy": {
+       "in": "body",
+       "type": "{mode*: string, consecutive_failures: integer, min_deliveries: integer, min_failures: integer, failure_rate: number, window_minutes: integer}",
+       "schema": {
+        "o": [
+         {
+          "t": [
+           "object"
+          ],
+          "p": {
+           "mode": {
+            "t": [
+             "string"
+            ],
+            "e": [
+             "consecutive",
+             "rate"
+            ]
+           },
+           "consecutive_failures": {
+            "t": [
+             "integer"
+            ]
+           },
+           "min_deliveries": {
+            "t": [
+             "integer"
+            ]
+           },
+           "min_failures": {
+            "t": [
+             "integer"
+            ]
+           },
+           "failure_rate": {
+            "t": [
+             "number"
+            ]
+           },
+           "window_minutes": {
+            "t": [
+             "integer"
+            ]
+           }
+          },
+          "r": [
+           "mode"
+          ]
+         },
+         {
+          "t": [
+           "null"
+          ]
+         }
+        ]
+       },
+       "desc": "Cuándo se deshabilita solo"
+      },
+      "channel_types": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array",
+         "null"
+        ],
+        "i": {
+         "t": [
+          "string"
+         ],
+         "e": [
+          "whatsapp_official",
+          "whatsapp_qr",
+          "instagram",
+          "messenger"
+         ]
+        }
+       },
+       "desc": "Tipos de número de los que llegan eventos: whatsapp_official, whatsapp_qr, instagram o messenger (estos dos…"
       }
      },
      "example": {
@@ -20673,6 +24789,7 @@
           "device.quality_changed",
           "device.messaging_limit_changed",
           "device.display_name_reviewed",
+          "device.proxy_failed",
           "billing.payment_failed",
           "billing.upcoming_charge",
           "subscription.trial_ending",
@@ -20683,6 +24800,11 @@
           "mac.usage_100",
           "mac.expiring",
           "account.blocked",
+          "webhook.disabled",
+          "webhook.recovered",
+          "connect_link.attempt_started",
+          "connect_link.attempt_finished",
+          "connect_link.expired",
           "message.received",
           "flow.completed",
           "broadcast.finished",
@@ -20699,6 +24821,17 @@
           "whatsapp_form.completed",
           "contact.updated",
           "message.reaction_failed",
+          "message.deleted",
+          "message.delete_failed",
+          "message.edited",
+          "message.edit_failed",
+          "contact.blocked",
+          "contact.unblocked",
+          "chat.deleted",
+          "chat.delete_failed",
+          "message.pinned",
+          "message.unpinned",
+          "message.sent_from_phone",
           "group.created",
           "group.invite_link_down",
           "group.invite_link_renewed",
@@ -20728,12 +24861,24 @@
       },
       "filters": {
        "in": "body",
-       "type": "{campaign_ids: array<string>}",
+       "type": "{inactive_after_minutes: integer, ad_referral_only: boolean, campaign_ids: array<string>}",
        "schema": {
         "t": [
          "object"
         ],
         "p": {
+         "inactive_after_minutes": {
+          "t": [
+           "integer",
+           "null"
+          ]
+         },
+         "ad_referral_only": {
+          "t": [
+           "boolean",
+           "null"
+          ]
+         },
          "campaign_ids": {
           "t": [
            "array",
@@ -20747,7 +24892,168 @@
          }
         }
        },
-       "desc": "Solo eventos de esas campañas; los demás dejan de llegar"
+       "desc": "Filtros para campañas, inactividad y anuncios"
+      },
+      "delivery": {
+       "in": "body",
+       "type": "{mode*: string, buffer_window_seconds: integer, max_batch_size: integer}",
+       "schema": {
+        "o": [
+         {
+          "t": [
+           "object"
+          ],
+          "p": {
+           "mode": {
+            "t": [
+             "string"
+            ],
+            "e": [
+             "single",
+             "batch"
+            ]
+           },
+           "buffer_window_seconds": {
+            "t": [
+             "integer"
+            ]
+           },
+           "max_batch_size": {
+            "t": [
+             "integer"
+            ]
+           }
+          },
+          "r": [
+           "mode"
+          ]
+         },
+         {
+          "t": [
+           "null"
+          ]
+         }
+        ]
+       },
+       "desc": "Entrega en lote de message.received"
+      },
+      "ordering": {
+       "in": "body",
+       "type": "{mode*: string, timeout_seconds: integer}",
+       "schema": {
+        "o": [
+         {
+          "t": [
+           "object"
+          ],
+          "p": {
+           "mode": {
+            "t": [
+             "string"
+            ],
+            "e": [
+             "none",
+             "conversation"
+            ]
+           },
+           "timeout_seconds": {
+            "t": [
+             "integer"
+            ]
+           }
+          },
+          "r": [
+           "mode"
+          ]
+         },
+         {
+          "t": [
+           "null"
+          ]
+         }
+        ]
+       },
+       "desc": "Entrega en orden por conversación"
+      },
+      "failure_policy": {
+       "in": "body",
+       "type": "{mode*: string, consecutive_failures: integer, min_deliveries: integer, min_failures: integer, failure_rate: number, window_minutes: integer}",
+       "schema": {
+        "o": [
+         {
+          "t": [
+           "object"
+          ],
+          "p": {
+           "mode": {
+            "t": [
+             "string"
+            ],
+            "e": [
+             "consecutive",
+             "rate"
+            ]
+           },
+           "consecutive_failures": {
+            "t": [
+             "integer"
+            ]
+           },
+           "min_deliveries": {
+            "t": [
+             "integer"
+            ]
+           },
+           "min_failures": {
+            "t": [
+             "integer"
+            ]
+           },
+           "failure_rate": {
+            "t": [
+             "number"
+            ]
+           },
+           "window_minutes": {
+            "t": [
+             "integer"
+            ]
+           }
+          },
+          "r": [
+           "mode"
+          ]
+         },
+         {
+          "t": [
+           "null"
+          ]
+         }
+        ]
+       },
+       "desc": "Cuándo se deshabilita solo"
+      },
+      "channel_types": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array",
+         "null"
+        ],
+        "i": {
+         "t": [
+          "string"
+         ],
+         "e": [
+          "whatsapp_official",
+          "whatsapp_qr",
+          "instagram",
+          "messenger"
+         ]
+        }
+       },
+       "desc": "Tipos de número de los que llegan eventos: whatsapp_official, whatsapp_qr, instagram o messenger (estos dos…"
       },
       "status": {
        "in": "body",
@@ -21120,7 +25426,7 @@
       }
      },
      "example": {
-      "user_id": "usr_AdaVCroxOubVJxQ0exvtano"
+      "user_id": "usr_AsaIFmTk519O17ZGzFuCp87"
      },
      "example_from": "armado"
     },
@@ -21145,6 +25451,82 @@
         ]
        },
        "desc": "Solo las personas cuyo nombre contenga este texto"
+      },
+      "role": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "admin",
+         "agent"
+        ]
+       },
+       "enum": [
+        "admin",
+        "agent"
+       ],
+       "desc": "Solo las personas con este rol"
+      },
+      "status": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "active",
+         "invited",
+         "deactivated"
+        ]
+       },
+       "enum": [
+        "active",
+        "invited",
+        "deactivated"
+       ],
+       "desc": "Solo las personas en este estado"
+      },
+      "device_id": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Solo las personas que atienden este número: todas las activas si es de tu cuenta y de tu workspace; si no…"
+      },
+      "department_id": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Identificador público opaco dpt_… cuando los IDs públicos están habilitados; entero en modo numérico"
+      },
+      "availability": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "available",
+         "away"
+        ]
+       },
+       "enum": [
+        "available",
+        "away"
+       ],
+       "desc": "Solo las personas con esta disponibilidad en la bandeja de equipo"
       },
       "per_page": {
        "in": "query",
@@ -21674,7 +26056,7 @@
       }
      },
      "example": {
-      "custom_domain_id": "dom_Av1pnwIr4tBmDHX5FCLBVpq"
+      "custom_domain_id": "dom_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado"
     },
@@ -21724,7 +26106,7 @@
       }
      },
      "example": {
-      "custom_domain_id": "dom_Av1pnwIr4tBmDHX5FCLBVpq",
+      "custom_domain_id": "dom_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "method": "TXT"
      },
      "example_from": "spec"
@@ -21756,7 +26138,7 @@
       }
      },
      "example": {
-      "custom_domain_id": "dom_Av1pnwIr4tBmDHX5FCLBVpq"
+      "custom_domain_id": "dom_Ac7Ku7iIZDXJTjdCu0UB1mX"
      },
      "example_from": "armado",
      "destructive_reason": "El dominio propio se borra y deja de usarse de inmediato."
@@ -21986,7 +26368,7 @@
          "boolean"
         ]
        },
-       "desc": "true lo prende; sin horas, no silencia nada"
+       "desc": "true lo prende y exige start_time y end_time, distintos (si no, 422)"
       },
       "start_time": {
        "in": "body",
@@ -21997,7 +26379,7 @@
          "null"
         ]
        },
-       "desc": "Desde qué hora, HH:MM de 24 horas"
+       "desc": "Desde qué hora, HH:MM de 24 horas; obligatoria con enabled: true"
       },
       "end_time": {
        "in": "body",
@@ -22061,7 +26443,8 @@
          "campaign",
          "group",
          "broadcast",
-         "ai_quota"
+         "ai_quota",
+         "alert"
         ]
        },
        "enum": [
@@ -22073,7 +26456,8 @@
         "campaign",
         "group",
         "broadcast",
-        "ai_quota"
+        "ai_quota",
+        "alert"
        ]
       },
       "action": {
@@ -22102,6 +26486,7 @@
          "message_failed",
          "full",
          "invalid_link",
+         "suspended",
          "started",
          "paused",
          "resumed",
@@ -22110,7 +26495,9 @@
          "summary",
          "low_balance",
          "topup_succeeded",
-         "topup_failed"
+         "topup_failed",
+         "destination_paused",
+         "webhook_disabled"
         ]
        },
        "enum": [
@@ -22132,6 +26519,7 @@
         "message_failed",
         "full",
         "invalid_link",
+        "suspended",
         "started",
         "paused",
         "resumed",
@@ -22140,7 +26528,9 @@
         "summary",
         "low_balance",
         "topup_succeeded",
-        "topup_failed"
+        "topup_failed",
+        "destination_paused",
+        "webhook_disabled"
        ]
       },
       "enabled": {
@@ -22155,7 +26545,7 @@
       }
      },
      "example": {
-      "id": "ald_Atlwq6tfM6G0SC3Hu6slnUc",
+      "id": "ald_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "module": "device",
       "action": "disconnected",
       "enabled": true

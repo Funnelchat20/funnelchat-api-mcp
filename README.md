@@ -2,7 +2,7 @@
 
 El servidor MCP de la API pública de Funnelchat. Con él, tu asistente (Claude Code, Cursor u otro cliente MCP) usa tus números de WhatsApp, tus mensajes, contactos, plantillas, grupos y webhooks con tu clave de API: los mismos permisos, límites y errores que la API.
 
-Cubre todas las llamadas que publica el [portal de desarrolladores](https://developers-portal.funnelchat.app/docs/) con 20 tools, unos 5.600 tokens en total (3.800 con `--read-only`).
+Consulta las acciones disponibles con `action=help` y la referencia de la API en el [portal de desarrolladores](https://developers-portal.funnelchat.app/docs/).
 
 ## Antes de empezar
 
@@ -92,7 +92,7 @@ Los parámetros tienen un solo nombre en todos los tools, en snake_case: `per_pa
 
 <!-- TOOLS:INICIO (lo escribe npm run generate) -->
 
-Generado desde la spec del portal v0.7.0-54-g5c9ed62 (sha256 `b98c53bd7dc1…`): 260 llamadas en 18 tools por recurso, más `status` y `search_docs`.
+Generado desde la spec del portal v0.7.0-69-g5f76875 (sha256 `4dd30488b332…`): 294 llamadas en 18 tools por recurso, más `status` y `search_docs`.
 
 | Tool | Qué hace | Acciones | Lecturas | No se deshacen |
 | --- | --- | ---: | ---: | ---: |
@@ -105,7 +105,7 @@ Generado desde la spec del portal v0.7.0-54-g5c9ed62 (sha256 `b98c53bd7dc1…`):
 | `custom_fields` | Campos personalizados y sus valores en cada contacto. | 8 | 3 | 1 |
 | `templates` | Plantillas de WhatsApp: ver, crear, editar, traer de Meta, métricas y borrar. | 7 | 3 | 1 |
 | `groups` | Grupos de WhatsApp: ver, seguir, mandarles un mensaje, participantes y canales. | 11 | 9 | 1 |
-| `group_actions` | Cambiar un grupo: crearlo, participantes, admins, nombre, foto, link y solicitudes. | 16 | 4 | 3 |
+| `group_actions` | Grupos, canales y comunidades de WhatsApp: invitaciones, búsqueda, miembros, administración y ajustes. | 50 | 10 | 21 |
 | `campaigns` | Campañas de grupos: crear, editar, pausar y borrar; envíos programados a grupos: programar, editar y cancelar; y estadísticas. | 35 | 28 | 2 |
 | `broadcasts` | Difusiones: ver, buscar contactos, costo, estadísticas, cancelar y carpetas. | 16 | 10 | 3 |
 | `automations` | Flujos: verlos, sus contactos, cancelar una ejecución, pausar a un contacto y carpetas. | 16 | 11 | 2 |
