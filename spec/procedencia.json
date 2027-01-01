@@ -13,14 +13,14 @@
     "commit_date": "2027-01-01T15:33:08-05:00",
     "file_tracked_in_git": false,
     "tracked_files_clean": true,
-    "file_modified_at": "2027-01-01T20:48:41.920Z",
+    "file_modified_at": "2027-01-01T20:48:39.056Z",
     "declared": [
       "url"
     ],
     "declared_note": "Los campos de `declared` se dieron con `--source`, no se leyeron de git.",
     "note": "El archivo es una salida del build del portal (no está en git): `commit` y `portal_version` dicen de qué código salió."
   },
-  "imported_at": "2027-01-01T20:49:50.696Z",
+  "imported_at": "2027-01-01T20:49:21.374Z",
   "spec": {
     "openapi": "3.1.0",
     "title": "Funnelchat API",

@@ -4,9 +4,9 @@
   "spec": "spec/funnelchat.json",
   "spec_sha256": "4dd30488b332e183ca54ccc84a6554d00376367d8f833f4524955467e82f3419",
   "spec_version": "v0.7.0-69-g5f76875",
-  "operaciones": 302,
+  "operaciones": 336,
   "tools": 18,
-  "nombres_a_mano": 74,
+  "nombres_a_mano": 108,
   "ejemplos_a_mano": 33
  },
  "tools": [
@@ -14216,7 +14216,7 @@
   {
    "name": "group_actions",
    "title": "Acciones de grupo",
-   "description": "Cambiar un grupo: crearlo, participantes, admins, nombre, foto, link y solicitudes.",
+   "description": "Grupos, canales y comunidades de WhatsApp: invitaciones, búsqueda, miembros, administración y ajustes.",
    "actions": {
     "create": {
      "summary": "Crear un grupo",
@@ -14226,7 +14226,7 @@
      "permission": "communities:operate",
      "purpose": "Sirve para crear un grupo de WhatsApp desde uno de tus números, con su nombre, su descripción y hasta 20 participantes",
      "read_only": false,
-     "destructive": false,
+     "destructive": true,
      "body": "object",
      "required": [
       "device_id",
@@ -14300,7 +14300,8 @@
        "5491155550002"
       ]
      },
-     "example_from": "spec"
+     "example_from": "spec",
+     "destructive_reason": "Crear un grupo. Confirma los destinatarios y el alcance antes de continuar."
     },
     "list_actions": {
      "summary": "Ver las acciones sobre un grupo",
@@ -14432,7 +14433,7 @@
      "permission": "communities:operate",
      "purpose": "Úsalo para sumar a un grupo hasta 20 personas por su teléfono",
      "read_only": false,
-     "destructive": false,
+     "destructive": true,
      "body": "object",
      "required": [
       "group_uid",
@@ -14487,7 +14488,8 @@
        "573001234567"
       ]
      },
-     "example_from": "spec"
+     "example_from": "spec",
+     "destructive_reason": "Sumar participantes a un grupo. Confirma los destinatarios y el alcance antes de continuar."
     },
     "remove_participants": {
      "summary": "Sacar participantes de un grupo",
@@ -14562,7 +14564,7 @@
      "permission": "communities:operate",
      "purpose": "Úsalo para hacer administradores de un grupo a hasta 20 teléfonos; si alguno no estaba en el grupo, primero se suma",
      "read_only": false,
-     "destructive": false,
+     "destructive": true,
      "body": "object",
      "required": [
       "group_uid",
@@ -14616,7 +14618,8 @@
        "5491155550001"
       ]
      },
-     "example_from": "spec"
+     "example_from": "spec",
+     "destructive_reason": "Hacer administradores. Confirma los destinatarios y el alcance antes de continuar."
     },
     "remove_admins": {
      "summary": "Quitar administradores",
@@ -14626,7 +14629,7 @@
      "permission": "communities:operate",
      "purpose": "Sirve para quitarles el rol de administrador de un grupo a hasta 20 teléfonos",
      "read_only": false,
-     "destructive": false,
+     "destructive": true,
      "body": "object",
      "required": [
       "group_uid",
@@ -14680,7 +14683,8 @@
        "5491155550001"
       ]
      },
-     "example_from": "spec"
+     "example_from": "spec",
+     "destructive_reason": "Quitar administradores. Confirma los destinatarios y el alcance antes de continuar."
     },
     "update_name": {
      "summary": "Cambiar el nombre de un grupo",
@@ -15070,7 +15074,7 @@
      "permission": "communities:operate",
      "purpose": "Sirve para aprobar, por el teléfono de cada persona, las solicitudes para unirse a un grupo de un número oficial, si caben en los lugares libres",
      "read_only": false,
-     "destructive": false,
+     "destructive": true,
      "body": "object",
      "required": [
       "group_uid",
@@ -15125,7 +15129,8 @@
        "573001234567"
       ]
      },
-     "example_from": "spec"
+     "example_from": "spec",
+     "destructive_reason": "Aprobar solicitudes para unirse. Confirma los destinatarios y el alcance antes de continuar."
     },
     "reject_join_requests": {
      "summary": "Rechazar solicitudes para unirse",
@@ -15191,6 +15196,1902 @@
      },
      "example_from": "spec",
      "destructive_reason": "Rechaza las solicitudes: esas personas tienen que pedir entrar de nuevo."
+    },
+    "leave_group": {
+     "summary": "Salir de un grupo",
+     "method": "POST",
+     "path": "/api/v1/groups/{group}/leave",
+     "grupo": "Acciones de grupo",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para que tu número salga de un grupo",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "group_uid",
+      "device_id"
+     ],
+     "params": {
+      "group_uid": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "uid del grupo",
+       "api": "group"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR que sale del grupo (dev_…)"
+      }
+     },
+     "example": {
+      "group_uid": "120363025246125888",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "spec",
+     "destructive_reason": "El número sale del grupo. Para que vuelva a entrar hace falta un link de invitación del grupo."
+    },
+    "join_group": {
+     "summary": "Unirse a un grupo por su link",
+     "method": "POST",
+     "path": "/api/v1/groups/join",
+     "grupo": "Acciones de grupo",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para que tu número entre a un grupo con su link de invitación",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "device_id",
+      "invite_code"
+     ],
+     "params": {
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR que se une al grupo (dev_…)"
+      },
+      "invite_code": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Código del link de invitación, o el link completo"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "invite_code": "AbCdEfGhIjKlMnOpQrStUv"
+     },
+     "example_from": "spec"
+    },
+    "invitation_metadata": {
+     "summary": "Ver un grupo por su link de invitación",
+     "method": "GET",
+     "path": "/api/v1/groups/invitation-metadata",
+     "grupo": "Acciones de grupo",
+     "permission": "communities:read",
+     "purpose": "Sirve para ver un grupo por su link de invitación antes de entrar: su nombre, su descripción, cuántos participantes tiene y si tu número ya está adentro",
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id",
+      "invite_code"
+     ],
+     "params": {
+      "device_id": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR que lee el link"
+      },
+      "invite_code": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Código del link de invitación, o el link completo"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "invite_code": "AbCdEfGhIjKlMnOpQrStUv"
+     },
+     "example_from": "armado"
+    },
+    "pin_message": {
+     "summary": "Fijar un mensaje en un grupo",
+     "method": "PUT",
+     "path": "/api/v1/groups/{group}/messages/{message}/pin",
+     "grupo": "Acciones de grupo",
+     "permission": "communities:send",
+     "purpose": "Sirve para fijar en un grupo un mensaje que ya está en él, por 1, 7 o 30 días",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "group_uid",
+      "message_id",
+      "device_id",
+      "duration_days"
+     ],
+     "params": {
+      "group_uid": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "uid del grupo",
+       "api": "group"
+      },
+      "message_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id en WhatsApp del mensaje (result.message.uid del envío)",
+       "api": "message"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR administrador del grupo (dev_…)"
+      },
+      "duration_days": {
+       "in": "body",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ],
+        "e": [
+         1,
+         7,
+         30
+        ]
+       },
+       "enum": [
+        1,
+        7,
+        30
+       ],
+       "desc": "Cuántos días queda fijado"
+      }
+     },
+     "example": {
+      "group_uid": "120363025246125888",
+      "message_id": "3EB0C4A1F2D3B4E5F6A7",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "duration_days": 7
+     },
+     "example_from": "spec"
+    },
+    "unpin_message": {
+     "summary": "Desfijar un mensaje en un grupo",
+     "method": "DELETE",
+     "path": "/api/v1/groups/{group}/messages/{message}/pin",
+     "grupo": "Acciones de grupo",
+     "permission": "communities:send",
+     "purpose": "Sirve para desfijar un mensaje que fijaste en un grupo antes de que venza",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "group_uid",
+      "message_id"
+     ],
+     "params": {
+      "group_uid": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "uid del grupo",
+       "api": "group"
+      },
+      "message_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id en WhatsApp del mensaje (result.message.uid del envío)",
+       "api": "message"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR administrador del grupo (dev_…)"
+      }
+     },
+     "example": {
+      "group_uid": "120363025246125888",
+      "message_id": "3EB0C4A1F2D3B4E5F6A7",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "spec"
+    },
+    "edit_event": {
+     "summary": "Editar un evento enviado a un grupo",
+     "method": "PUT",
+     "path": "/api/v1/groups/{group}/messages/{message}/event",
+     "grupo": "Acciones de grupo",
+     "permission": "communities:send",
+     "purpose": "Úsalo para cambiar un evento que mandaste a un grupo (nombre, fecha, lugar, descripción) o para cancelarlo",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "group_uid",
+      "message_id",
+      "device_id",
+      "event"
+     ],
+     "params": {
+      "group_uid": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "uid del grupo",
+       "api": "group"
+      },
+      "message_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id en WhatsApp del evento (result.message.uid del envío con type: event)",
+       "api": "message"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR administrador del grupo (dev_…)"
+      },
+      "event": {
+       "in": "body",
+       "type": "{name*: string, start_at*: string, description: string, location_name: string, call_link: string, canceled: boolean}",
+       "schema": {
+        "t": [
+         "object"
+        ],
+        "p": {
+         "name": {
+          "t": [
+           "string"
+          ]
+         },
+         "start_at": {
+          "t": [
+           "string"
+          ]
+         },
+         "description": {
+          "t": [
+           "string",
+           "null"
+          ]
+         },
+         "location_name": {
+          "t": [
+           "string",
+           "null"
+          ]
+         },
+         "call_link": {
+          "t": [
+           "string",
+           "null"
+          ],
+          "e": [
+           "voice",
+           "video",
+           null
+          ]
+         },
+         "canceled": {
+          "t": [
+           "boolean",
+           "null"
+          ]
+         }
+        },
+        "r": [
+         "name",
+         "start_at"
+        ]
+       },
+       "desc": "El evento completo, aunque no cambie (WhatsApp lo pide así)"
+      }
+     },
+     "example": {
+      "group_uid": "120363025246125888",
+      "message_id": "3EB0C4A1F2D3B4E5F6A7",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "event": {
+       "name": "Clase en vivo",
+       "start_at": "2026-12-10T20:00:00-05:00",
+       "description": "Trae tus dudas",
+       "location_name": "Online",
+       "call_link": "video",
+       "canceled": false
+      }
+     },
+     "example_from": "spec",
+     "destructive_reason": "El grupo recibe la actualización del evento."
+    },
+    "channel_create": {
+     "summary": "Crear un canal",
+     "method": "POST",
+     "path": "/api/v1/devices/{device}/channels",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para crear un canal de WhatsApp desde tu número, con su nombre, su descripción y su foto",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "device_id",
+      "name"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR que crea el canal",
+       "api": "device"
+      },
+      "name": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Nombre del canal"
+      },
+      "description": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Descripción opcional del canal"
+      },
+      "picture": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "URL https de imagen jpg, jpeg o png"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "name": "Novedades Funnelchat",
+      "description": "Avisos del producto",
+      "picture": "https://cdn.ejemplo.com/canal.png"
+     },
+     "example_from": "spec"
+    },
+    "channel_show": {
+     "summary": "Ver un canal",
+     "method": "GET",
+     "path": "/api/v1/channels/{channel}",
+     "grupo": "Canales",
+     "permission": "communities:read",
+     "purpose": "Sirve para ver un canal de WhatsApp: su nombre, sus seguidores, su link, su estado y el rol de tu número",
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "channel_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR autorizado; necesario cuando el canal no está importado"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z"
+     },
+     "example_from": "armado"
+    },
+    "channel_update": {
+     "summary": "Editar un canal",
+     "method": "PUT",
+     "path": "/api/v1/channels/{channel}",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para cambiar el nombre, la descripción o la foto de un canal que administra tu número",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "channel_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      },
+      "name": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Nuevo nombre del canal"
+      },
+      "description": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Nueva descripción del canal"
+      },
+      "picture": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "URL https de la nueva foto (jpg, jpeg o png)"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z",
+      "name": "Novedades Funnelchat",
+      "description": "Avisos del producto",
+      "picture": "https://cdn.ejemplo.com/canal.png"
+     },
+     "example_from": "spec"
+    },
+    "channel_delete": {
+     "summary": "Borrar un canal",
+     "method": "DELETE",
+     "path": "/api/v1/channels/{channel}",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para borrar un canal que administra tu número",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "channel_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z"
+     },
+     "example_from": "armado",
+     "destructive_reason": "WhatsApp borra el canal para todos sus seguidores, y deja de aparecer en los canales del número."
+    },
+    "channel_search": {
+     "summary": "Buscar canales",
+     "method": "GET",
+     "path": "/api/v1/channels/search",
+     "grupo": "Canales",
+     "permission": "communities:read",
+     "purpose": "Sirve para buscar canales públicos de WhatsApp por su nombre, con tu número, y seguirlos después con su uid",
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id",
+      "query"
+     ],
+     "params": {
+      "device_id": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR con el que se busca"
+      },
+      "query": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Texto a buscar"
+      },
+      "limit": {
+       "in": "query",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ]
+       },
+       "max": 50,
+       "desc": "Cuántos canales devolver"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "query": "noticias"
+     },
+     "example_from": "armado"
+    },
+    "channel_follow": {
+     "summary": "Seguir un canal",
+     "method": "PUT",
+     "path": "/api/v1/channels/{channel}/follow",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para que tu número siga un canal",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "channel_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z"
+     },
+     "example_from": "armado"
+    },
+    "channel_unfollow": {
+     "summary": "Dejar de seguir un canal",
+     "method": "DELETE",
+     "path": "/api/v1/channels/{channel}/follow",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para que tu número deje de seguir un canal",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "channel_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z"
+     },
+     "example_from": "armado"
+    },
+    "channel_mute": {
+     "summary": "Silenciar un canal",
+     "method": "PUT",
+     "path": "/api/v1/channels/{channel}/mute",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para silenciar un canal en tu número",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "channel_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z"
+     },
+     "example_from": "armado"
+    },
+    "channel_unmute": {
+     "summary": "Quitar el silencio de un canal",
+     "method": "DELETE",
+     "path": "/api/v1/channels/{channel}/mute",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para quitarle el silencio a un canal en tu número",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "channel_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z"
+     },
+     "example_from": "armado"
+    },
+    "channel_update_settings": {
+     "summary": "Cambiar los ajustes de un canal",
+     "method": "PUT",
+     "path": "/api/v1/channels/{channel}/settings",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Sirve para elegir qué reacciones aceptan los mensajes de un canal: las básicas o todas",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "channel_id",
+      "reaction_codes"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      },
+      "reaction_codes": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "basic",
+         "all"
+        ]
+       },
+       "enum": [
+        "basic",
+        "all"
+       ],
+       "desc": "Reacciones permitidas"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z",
+      "reaction_codes": "basic"
+     },
+     "example_from": "spec"
+    },
+    "channel_invite_admin": {
+     "summary": "Invitar a administrar un canal",
+     "method": "POST",
+     "path": "/api/v1/channels/{channel}/admins/invite",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para invitar a un teléfono a administrar tu canal: le llega un mensaje de WhatsApp con la invitación",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "channel_id",
+      "phone"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      },
+      "phone": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Teléfono con código de país, solo dígitos (8 a 15, sin +)"
+      },
+      "caption": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Texto del mensaje de invitación"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z",
+      "phone": "5491155550001",
+      "caption": "Te invito a administrar el canal"
+     },
+     "example_from": "spec",
+     "destructive_reason": "Invitar a administrar un canal. Confirma los destinatarios y el alcance antes de continuar."
+    },
+    "channel_revoke_admin_invite": {
+     "summary": "Anular la invitación a administrar un canal",
+     "method": "DELETE",
+     "path": "/api/v1/channels/{channel}/admins/invite",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para anular una invitación a administrar tu canal que todavía no se aceptó",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "channel_id",
+      "phone"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      },
+      "phone": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Teléfono con código de país, solo dígitos (8 a 15, sin +)"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z",
+      "phone": "5491155550001"
+     },
+     "example_from": "spec"
+    },
+    "channel_accept_admin": {
+     "summary": "Aceptar la invitación a administrar un canal",
+     "method": "POST",
+     "path": "/api/v1/channels/{channel}/admins/accept",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para que tu número acepte una invitación a administrar un canal que recibió",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "channel_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z"
+     },
+     "example_from": "armado"
+    },
+    "channel_remove_admin": {
+     "summary": "Quitar un administrador de un canal",
+     "method": "DELETE",
+     "path": "/api/v1/channels/{channel}/admins/{phone}",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para quitarle a un teléfono el rol de administrador de tu canal",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "channel_id",
+      "phone_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "phone_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Teléfono del administrador, con código de país y solo dígitos (8 a 15, sin +)",
+       "api": "phone"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z",
+      "phone_id": "5491155550001"
+     },
+     "example_from": "armado",
+     "destructive_reason": "Ese teléfono deja de administrar el canal. Para que vuelva, hay que invitarlo de nuevo."
+    },
+    "channel_transfer_ownership": {
+     "summary": "Transferir la propiedad de un canal",
+     "method": "POST",
+     "path": "/api/v1/channels/{channel}/transfer-ownership",
+     "grupo": "Canales",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para pasarle la propiedad de tu canal a uno de sus administradores",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "channel_id",
+      "phone"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Número QR autorizado (dev_…): necesario cuando el canal no está importado; con él, el canal se busca en ese…"
+      },
+      "phone": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Teléfono con código de país, solo dígitos (8 a 15, sin +)"
+      },
+      "quit_admin": {
+       "in": "body",
+       "type": "boolean",
+       "schema": {
+        "t": [
+         "boolean"
+        ]
+       },
+       "desc": "Si el número deja de administrar el canal después de transferirlo"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z",
+      "phone": "5491155550001",
+      "quit_admin": false
+     },
+     "example_from": "spec",
+     "destructive_reason": "El teléfono que indicas pasa a ser el dueño del canal; con quit_admin: true tu número deja además de administrarlo."
+    },
+    "channel_subscribers": {
+     "summary": "Ver los seguidores de un canal",
+     "method": "GET",
+     "path": "/api/v1/channels/{channel}/subscribers",
+     "grupo": "Canales",
+     "permission": "communities:read",
+     "purpose": "Sirve para ver quiénes siguen un canal que administra tu número; WhatsApp da solo los que están en sus contactos",
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "channel_id"
+     ],
+     "params": {
+      "channel_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id del canal en Funnelchat (grp_…) o uid en WhatsApp (…@newsletter; el sufijo es opcional)",
+       "api": "channel"
+      },
+      "device_id": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR autorizado; necesario cuando el canal no está importado"
+      }
+     },
+     "example": {
+      "channel_id": "grp_AK2GMGeWAAdd8fZbtOVvE3Z"
+     },
+     "example_from": "armado"
+    },
+    "community_index": {
+     "summary": "Ver las comunidades de un número",
+     "method": "GET",
+     "path": "/api/v1/devices/{device}/communities",
+     "grupo": "Comunidades",
+     "permission": "communities:read",
+     "purpose": "Sirve para ver las comunidades de WhatsApp de un número, por páginas",
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "device_id"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR que ejecuta",
+       "api": "device"
+      },
+      "page": {
+       "in": "query",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ]
+       },
+       "max": 1000
+      },
+      "per_page": {
+       "in": "query",
+       "type": "integer",
+       "schema": {
+        "t": [
+         "integer"
+        ]
+       },
+       "max": 50,
+       "api": "perPage"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "armado"
+    },
+    "community_create": {
+     "summary": "Crear una comunidad",
+     "method": "POST",
+     "path": "/api/v1/devices/{device}/communities",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para crear una comunidad de WhatsApp desde tu número, que queda como su dueño",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "device_id",
+      "name"
+     ],
+     "params": {
+      "device_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR que ejecuta",
+       "api": "device"
+      },
+      "name": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Nombre de la comunidad"
+      },
+      "description": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Descripción"
+      }
+     },
+     "example": {
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "name": "Comunidad Emprende",
+      "description": "Todo para emprendedores"
+     },
+     "example_from": "spec"
+    },
+    "community_show": {
+     "summary": "Ver una comunidad",
+     "method": "GET",
+     "path": "/api/v1/communities/{community}",
+     "grupo": "Comunidades",
+     "permission": "communities:read",
+     "purpose": "Sirve para ver una comunidad de WhatsApp con su nombre, su descripción y sus grupos",
+     "read_only": true,
+     "destructive": false,
+     "body": null,
+     "required": [
+      "community_id",
+      "device_id"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "device_id": {
+       "in": "query",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR que ejecuta"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "armado"
+    },
+    "community_update_description": {
+     "summary": "Cambiar la descripción de una comunidad",
+     "method": "PUT",
+     "path": "/api/v1/communities/{community}",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para cambiar o borrar la descripción de una comunidad",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "community_id",
+      "device_id",
+      "description"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número QR que actúa (dev_…)"
+      },
+      "description": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string",
+         "null"
+        ]
+       },
+       "desc": "Descripción nueva; vacía la borra"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "description": "Novedades para emprendedores"
+     },
+     "example_from": "spec"
+    },
+    "community_deactivate": {
+     "summary": "Desactivar una comunidad",
+     "method": "DELETE",
+     "path": "/api/v1/communities/{community}",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para desactivar una comunidad",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "community_id",
+      "device_id"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número conectado que hace la llamada (dev_…)"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "spec",
+     "destructive_reason": "WhatsApp desactiva la comunidad y desvincula sus grupos. Los grupos siguen existiendo."
+    },
+    "community_add_admins": {
+     "summary": "Hacer administradores de una comunidad",
+     "method": "POST",
+     "path": "/api/v1/communities/{community}/admins",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para hacer administradores de una comunidad a algunos de sus miembros, hasta 20 por pedido",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "community_id",
+      "device_id",
+      "phones"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número que actúa: QR administrador u oficial del grupo (dev_…)"
+      },
+      "phones": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "minItems": 1,
+        "maxItems": 20,
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Teléfonos, hasta 20 distintos (si no, 422 max_phones)"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "phones": [
+       "5491155550001",
+       "5491155550002"
+      ]
+     },
+     "example_from": "spec",
+     "destructive_reason": "Hacer administradores de una comunidad. Confirma los destinatarios y el alcance antes de continuar."
+    },
+    "community_remove_admins": {
+     "summary": "Quitar administradores de una comunidad",
+     "method": "DELETE",
+     "path": "/api/v1/communities/{community}/admins",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para quitarles el rol de administrador de una comunidad a algunos miembros, hasta 20 por pedido",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "community_id",
+      "device_id",
+      "phones"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número que actúa: QR administrador u oficial del grupo (dev_…)"
+      },
+      "phones": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "minItems": 1,
+        "maxItems": 20,
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Teléfonos, hasta 20 distintos (si no, 422 max_phones)"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "phones": [
+       "5491155550001",
+       "5491155550002"
+      ]
+     },
+     "example_from": "spec",
+     "destructive_reason": "Quitar administradores de una comunidad. Confirma los destinatarios y el alcance antes de continuar."
+    },
+    "community_remove_participants": {
+     "summary": "Sacar participantes de una comunidad",
+     "method": "DELETE",
+     "path": "/api/v1/communities/{community}/participants",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para sacar personas de una comunidad, hasta 20 por pedido",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "community_id",
+      "device_id",
+      "phones"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número que actúa: QR administrador u oficial del grupo (dev_…)"
+      },
+      "phones": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "minItems": 1,
+        "maxItems": 20,
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Teléfonos, hasta 20 distintos (si no, 422 max_phones)"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "phones": [
+       "5491155550001",
+       "5491155550002"
+      ]
+     },
+     "example_from": "spec",
+     "destructive_reason": "WhatsApp saca a esas personas de la comunidad. Para que vuelvan, hay que mandarles el link de invitación."
+    },
+    "community_link_groups": {
+     "summary": "Vincular grupos a una comunidad",
+     "method": "POST",
+     "path": "/api/v1/communities/{community}/groups",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para vincular hasta 10 grupos a una comunidad",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "community_id",
+      "device_id",
+      "group_uids"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número conectado que hace la llamada (dev_…)"
+      },
+      "group_uids": {
+       "in": "body",
+       "type": "array<string>",
+       "schema": {
+        "t": [
+         "array"
+        ],
+        "minItems": 1,
+        "maxItems": 10,
+        "i": {
+         "t": [
+          "string"
+         ]
+        }
+       },
+       "desc": "Ids de WhatsApp de los grupos (el uid de GET /groups), de 1 a 10"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "group_uids": [
+       "120363025246125888",
+       "120363025246125999"
+      ]
+     },
+     "example_from": "spec",
+     "destructive_reason": "Vincular grupos a una comunidad. Confirma los destinatarios y el alcance antes de continuar."
+    },
+    "community_unlink_group": {
+     "summary": "Desvincular un grupo de una comunidad",
+     "method": "DELETE",
+     "path": "/api/v1/communities/{community}/groups/{group}",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para sacar un grupo de una comunidad",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "community_id",
+      "group_id",
+      "device_id"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "group_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de WhatsApp del grupo, solo dígitos, con el sufijo @g.us o -group opcional",
+       "api": "group"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número conectado que hace la llamada (dev_…)"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "group_id": "120363025246125888",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "spec",
+     "destructive_reason": "WhatsApp saca el grupo de la comunidad; el grupo sigue existiendo. Para que vuelva, hay que vincularlo otra vez."
+    },
+    "community_update_settings": {
+     "summary": "Elegir quién agrega grupos a una comunidad",
+     "method": "PUT",
+     "path": "/api/v1/communities/{community}/settings",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Sirve para elegir si cualquier miembro o solo los administradores le suman grupos a una comunidad",
+     "read_only": false,
+     "destructive": false,
+     "body": "object",
+     "required": [
+      "community_id",
+      "device_id",
+      "who_can_add_new_groups"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número conectado que hace la llamada (dev_…)"
+      },
+      "who_can_add_new_groups": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ],
+        "e": [
+         "admins",
+         "all"
+        ]
+       },
+       "enum": [
+        "admins",
+        "all"
+       ],
+       "desc": "Quién agrega grupos a la comunidad: admins (solo los administradores) o all (cualquier miembro)"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
+      "who_can_add_new_groups": "admins"
+     },
+     "example_from": "spec"
+    },
+    "community_renew_invite_link": {
+     "summary": "Renovar el link de una comunidad",
+     "method": "POST",
+     "path": "/api/v1/communities/{community}/invite-link/renew",
+     "grupo": "Comunidades",
+     "permission": "communities:operate",
+     "purpose": "Úsalo para renovar el link de invitación de una comunidad",
+     "read_only": false,
+     "destructive": true,
+     "body": "object",
+     "required": [
+      "community_id",
+      "device_id"
+     ],
+     "params": {
+      "community_id": {
+       "in": "path",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Id de la comunidad en WhatsApp, solo dígitos, con el sufijo @g.us o -group opcional (el communityUid de GET…",
+       "api": "community"
+      },
+      "device_id": {
+       "in": "body",
+       "type": "string",
+       "schema": {
+        "t": [
+         "string"
+        ]
+       },
+       "desc": "Número conectado que hace la llamada (dev_…)"
+      }
+     },
+     "example": {
+      "community_id": "120363111222333444",
+      "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+     },
+     "example_from": "spec",
+     "destructive_reason": "El link de invitación anterior de la comunidad deja de servir: cambia el nuevo donde hayas compartido el otro."
     }
    }
   },

@@ -197,6 +197,8 @@ test('las instrucciones dicen cómo pedir los datos sin llamadas de más, en mod
     // Lo actual se lee cuando hace falta: nada de pedirle que evite los datos en tiempo real.
     assert.doesNotMatch(t, /no (leas|pidas) (de nuevo|otra vez)|evita (leer|los datos)/i, modo);
     assert.match(t, readOnly ? /solo lectura/ : /confirm: true/, modo);
+    assert.match(t, /paréntesis indican los params obligatorios/, modo);
+    if (!readOnly) assert.match(t, /confirm: true solo después del sí explícito de la persona/);
   }
   // Los nombres que cita existen: per_page es un param de las listas y hay acciones count_*.
   const params = new Set(tabla.tools.flatMap((x) => Object.values(x.actions).flatMap((a) => Object.keys(a.params))));

@@ -2,7 +2,7 @@
 
 El servidor MCP de la API pública de Funnelchat. Con él, tu asistente (Claude Code, Cursor u otro cliente MCP) usa tus números de WhatsApp, tus mensajes, contactos, plantillas, grupos y webhooks con tu clave de API: los mismos permisos, límites y errores que la API.
 
-Cubre todas las llamadas que publica el [portal de desarrolladores](https://developers-portal.funnelchat.app/docs/) con 20 tools, unos 5.600 tokens en total (3.800 con `--read-only`).
+Consulta las acciones disponibles con `action=help` y la referencia de la API en el [portal de desarrolladores](https://developers-portal.funnelchat.app/docs/).
 
 ## Antes de empezar
 
@@ -78,7 +78,7 @@ Sin `FUNNELCHAT_BASE_URL`, el MCP va a la API real (`https://api.funnelchat.com`
 
 Le pides a tu asistente lo que quieres («manda un WhatsApp a…», «¿cuántas conversaciones sin leer tengo?») y él elige el tool. Empieza por `status`: dice qué números tienes conectados, si tienes webhooks y cuál es el siguiente paso.
 
-Cada tool agrupa las llamadas de un recurso y recibe `action`, `params` y, en lo que no se deshace, `confirm`:
+Cada tool agrupa las llamadas de un recurso y recibe `action`, `params` y, cuando la acción requiere confirmación, `confirm`:
 
 ```json
 { "action": "help" }
@@ -92,9 +92,9 @@ Los parámetros tienen un solo nombre en todos los tools, en snake_case: `per_pa
 
 <!-- TOOLS:INICIO (lo escribe npm run generate) -->
 
-Generado desde la spec del portal v0.7.0-69-g5f76875 (sha256 `4dd30488b332…`): 302 llamadas en 18 tools por recurso, más `status` y `search_docs`.
+Generado desde la spec del portal v0.7.0-69-g5f76875 (sha256 `4dd30488b332…`): 336 llamadas en 18 tools por recurso, más `status` y `search_docs`.
 
-| Tool | Qué hace | Acciones | Lecturas | No se deshacen |
+| Tool | Qué hace | Acciones | Lecturas | Requieren confirmación |
 | --- | --- | ---: | ---: | ---: |
 | `numbers` | Números de WhatsApp: ver, crear por QR, editar, desconectar, salud, cola de mensajes y Conversions API. | 22 | 10 | 5 |
 | `connect_links` | Links para conectar un número por QR, tuyo o de un cliente, o para reconectarlo. | 4 | 2 | 1 |
@@ -105,7 +105,7 @@ Generado desde la spec del portal v0.7.0-69-g5f76875 (sha256 `4dd30488b332…`):
 | `custom_fields` | Campos personalizados y sus valores en cada contacto. | 8 | 3 | 1 |
 | `templates` | Plantillas de WhatsApp: ver, crear, editar, traer de Meta, métricas y borrar. | 7 | 3 | 1 |
 | `groups` | Grupos de WhatsApp: ver, seguir, mandarles un mensaje, participantes y canales. | 11 | 9 | 1 |
-| `group_actions` | Cambiar un grupo: crearlo, participantes, admins, nombre, foto, link y solicitudes. | 16 | 4 | 3 |
+| `group_actions` | Grupos, canales y comunidades de WhatsApp: invitaciones, búsqueda, miembros, administración y ajustes. | 50 | 10 | 21 |
 | `campaigns` | Campañas de grupos: crear, editar, pausar y borrar; envíos programados a grupos: programar, editar y cancelar; y estadísticas. | 35 | 28 | 2 |
 | `broadcasts` | Difusiones: crear, editar, iniciar, pausar, reanudar, cancelar, costos y estadísticas. | 21 | 10 | 8 |
 | `automations` | Flujos: verlos, sus contactos, cancelar una ejecución, pausar a un contacto y carpetas. | 16 | 11 | 2 |
@@ -122,7 +122,7 @@ Generado desde la spec del portal v0.7.0-69-g5f76875 (sha256 `4dd30488b332…`):
 ### Antes de llamar a la API
 
 - **Los parámetros se revisan contra la spec**: nombres, obligatorios, tipos y valores permitidos. Si sobra o falta algo, la llamada no sale y el error dice qué corregir (el parámetro, el nombre parecido si lo hay y cómo pedir el `help`). Un filtro mal escrito nunca devuelve la lista entera.
-- **Lo que no se deshace pide `confirm: true`**: mandar un WhatsApp (un mensaje, una plantilla, una tarjeta de contacto o un formulario, reenviar o escribirle a un grupo), borrar contactos, etiquetas o campos, cancelar una difusión o un envío programado, borrar una campaña, desconectar o borrar un número, sacar personas de un grupo… Sin `confirm`, el MCP no llama a la API y le pide al asistente que te pregunte primero, con la pregunta corta que trae en `ask` (en un envío, dice qué se manda y a quién). `help` marca esas acciones con «no se deshace».
+- **Algunas acciones requieren `confirm: true`**, como mandar un WhatsApp, borrar un contacto, transferir la propiedad de un canal o dar y quitar permisos de administrador de grupo. Sin esa confirmación, el MCP no llama a la API y devuelve en `ask` la pregunta que el asistente debe hacerte antes de continuar.
 - **`--read-only`** deja solo las lecturas: no crea, no cambia ni borra nada, y tampoco da el QR de un número, porque con él se toma el control del número. Deja fuera también lo que le pregunta a Meta y guarda la respuesta (`numbers` `refresh_health` y `test_capi`). Una acción que escribe responde `read_only`, también en su `help`.
 
 ### Errores

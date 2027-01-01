@@ -456,21 +456,21 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
   const usados = { nombres: new Set(), destructivas: new Set(), noDestructivas: new Set(), envios: new Set(), lecturas: new Set(), escrituras: new Set(), parches: new Set(), ejemplos: new Set() };
 
   // Las operaciones de la spec, por grupo del portal (tags[0]).
-  // El portal publica varias tandas juntas. Solo se omiten operaciones enumeradas explícitamente.
-  const pendientes = new Set(diseno.pendientes);
+  // El portal publica varias tandas juntas. Solo se omiten métodos y rutas explícitos.
+  const aplazadas = new Set(diseno.aplazadas || []);
   const porGrupo = new Map();
   for (const [ruta, item] of Object.entries(spec.paths || {})) {
     for (const m of METODOS) {
       const op = item[m];
       if (!op) continue;
-      if (pendientes.delete(`${m.toUpperCase()} ${ruta}`)) continue;
       const g = op.tags?.[0];
+      if (aplazadas.delete(`${m.toUpperCase()} ${ruta}`)) continue;
       if (!g) throw new Error(`${m.toUpperCase()} ${ruta}: sin grupo (tags[0]) en la spec`);
       if (!porGrupo.has(g)) porGrupo.set(g, []);
       porGrupo.get(g).push([`${m.toUpperCase()} ${ruta}`, op, item]);
     }
   }
-  if (pendientes.size) throw new Error(`Pendientes sin llamada: ${[...pendientes].join(', ')}`);
+  if (aplazadas.size) throw new Error(`Llamadas aplazadas sin ruta: ${[...aplazadas].join(', ')}`);
   const ultimoEstatico = (ruta) => ruta.split('/').filter((s) => s && !s.startsWith('{')).at(-1);
   const asignadas = new Map();
   const tools = [];
@@ -526,6 +526,8 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
           const o = aplanar(s);
           const req = new Set(op.requestBody.required === false ? [] : o.required || []);
           for (const [k, v] of Object.entries(o.properties || {})) {
+            // Al desfijar, device_id admite cuerpo o query opcional. Enviarlo solo en el cuerpo.
+            if (op.operationId === 'apiGroupAction.unpinMessage' && k === 'device_id' && params[k]?.in === 'query') delete params[k];
             if (params[k]) throw new Error(`${clave}: el campo «${k}» del cuerpo choca con un parámetro`);
             params[k] = { in: 'body', type: forma(v), schema: esquema(v) };
             const e = enumDe(v);
@@ -746,7 +748,7 @@ function bloqueReadme(tabla) {
     '',
     `Generado desde la spec del portal ${g.spec_version ?? ''} (sha256 \`${g.spec_sha256.slice(0, 12)}…\`): ${g.operaciones} llamadas en ${tabla.tools.length} tools por recurso, más \`status\` y \`search_docs\`.`,
     '',
-    '| Tool | Qué hace | Acciones | Lecturas | No se deshacen |',
+    '| Tool | Qué hace | Acciones | Lecturas | Requieren confirmación |',
     '| --- | --- | ---: | ---: | ---: |',
     ...filas,
     '',
@@ -758,7 +760,9 @@ function conBloque(readme, bloque) {
   const i = readme.indexOf(INICIO);
   const f = readme.indexOf(FIN);
   if (i < 0 || f < 0) return null;
-  return readme.slice(0, i) + bloque + readme.slice(f + FIN.length);
+  const inicio = readme.slice(0, i).replace(/^Cubre todas las llamadas que publica el .*$/m,
+    'Consulta las acciones disponibles con `action=help` y la referencia de la API en el [portal de desarrolladores](https://developers-portal.funnelchat.app/docs/).');
+  return inicio + bloque + readme.slice(f + FIN.length);
 }
 
 // ---------- main ----------
