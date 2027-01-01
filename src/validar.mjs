@@ -60,6 +60,8 @@ function revisar(valor, sch, ruta, errores, enTexto) {
     errores.push(`${ruta}: tiene que ser ${sch.e.filter((x) => x !== null).map((x) => JSON.stringify(x)).join(', ')}`);
     return v;
   }
+  if (real === 'array' && v.length < sch.minItems) errores.push(`${ruta}: requiere al menos ${sch.minItems} elementos`);
+  if (real === 'array' && v.length > sch.maxItems) errores.push(`${ruta}: admite hasta ${sch.maxItems} elementos`);
   if (real === 'array' && sch.i) return v.map((x, i) => revisar(x, sch.i, `${ruta}[${i}]`, errores, false));
   if (real === 'object' && sch.p) {
     for (const r of sch.r || []) if (v[r] === undefined) errores.push(`${ruta}.${r}: falta (es obligatorio)`);
@@ -191,6 +193,10 @@ export function validarParams(accion, params) {
     // a DELETE …/forms/{id}, otra acción, que además pide confirm.
     if (def.in === 'path' && v !== '' && /^\s*\.{0,2}\s*$/.test(String(v))) {
       errores.push(`${k}: ${JSON.stringify(v)} no es un id`);
+      continue;
+    }
+    if (def.in === 'header' && (typeof v !== 'string' || !/^[ -~]{1,255}$/.test(v) || v.trim() !== v)) {
+      errores.push(`${k}: usa de 1 a 255 caracteres ASCII visibles sin espacios al principio ni al final`);
       continue;
     }
     valores[k] = revisar(v, def.schema, k, errores, def.in === 'query' || def.in === 'path');

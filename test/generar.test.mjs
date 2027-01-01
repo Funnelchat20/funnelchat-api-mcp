@@ -148,9 +148,11 @@ test('con la spec del portal, diseno.json no tiene nada que sobre y templates.cr
   assert.deepEqual(Object.keys(crear.params.params.schema.p), ['body', 'samples']);
   // Lo que no se deshace lo dice la spec, con su motivo; diseno.json solo suma lo que la spec marca false.
   const destructivas = tools.flatMap((t) => Object.entries(t.actions).filter(([, a]) => a.destructive).map(([n, a]) => [`${t.name}.${n}`, a]));
-  const marcadas = Object.values(actual.paths).flatMap((it) => Object.values(it).filter((op) => op?.['x-fc-destructive'] === true));
+  const marcadas = Object.entries(actual.paths).flatMap(([ruta, it]) =>
+    Object.entries(it).filter(([m, op]) => op?.['x-fc-destructive'] === true && !diseno.pendientes.includes(`${m.toUpperCase()} ${ruta}`)),
+  );
   const aMano = (o) => Object.keys(o).filter((k) => !k.startsWith('_')).length;
-  assert.equal(destructivas.length, marcadas.length + aMano(diseno.destructivas) + aMano(diseno.envios));
+  assert.equal(destructivas.length, marcadas.length + aMano(diseno.destructivas) + aMano(diseno.masivas) + aMano(diseno.envios));
   const borrar = destructivas.find(([n]) => n === 'contacts.delete')[1];
   assert.match(borrar.destructive_reason, /^Los contactos se borran para siempre/);
 });

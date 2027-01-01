@@ -51,7 +51,7 @@ export function resumenAcciones(acciones) {
   const lista = Object.entries(acciones);
   const leen = lista.filter(([, a]) => a.read_only).map(firma);
   const escriben = lista.filter(([, a]) => !a.read_only).map(firma);
-  return [leen.length ? `Leen: ${leen.join(', ')}.` : '', escriben.length ? `Escriben: ${escriben.join(', ')}.` : '', 'Entre paréntesis, lo obligatorio de params.']
+  return [leen.length ? `Leen: ${leen.join(', ')}.` : '', escriben.length ? `Escriben: ${escriben.join(', ')}.` : '', '(params obligatorios).']
     .filter(Boolean)
     .join(' ');
 }
@@ -66,7 +66,7 @@ export function definiciones({ readOnly = false } = {}) {
     const destructiva = acciones.some((a) => a.destructive);
     const properties = {
       action: { type: 'string', enum: ['help', ...Object.keys(visibles)], description: resumenAcciones(visibles) },
-      params: { type: 'object', description: 'Parámetros de la acción. Tipos, opcionales y un ejemplo: action=help con params.action.' },
+      params: { type: 'object', description: 'Ver action=help con params.action.' },
     };
     if (destructiva) properties.confirm = { type: 'boolean', description: 'true solo con el sí de la persona.' };
     // Lo que no se dice vale lo que dice el protocolo: readOnlyHint false, destructiveHint true y
@@ -110,8 +110,9 @@ const error = (obj) => ({ isError: true, content: [{ type: 'text', text: texto(o
 
 const PREGUNTA = 'Antes de llamarla, cuéntale a la persona qué se va a perder y pregúntale si quiere seguir; confirm: true va solo con su sí.';
 const PREGUNTA_ENVIO = 'Antes de mandarlo, muéstrale a la persona qué se manda y a quién y pregúntale si quiere seguir; confirm: true va solo con su sí.';
-const pregunta = (a) => (a.sends ? PREGUNTA_ENVIO : PREGUNTA);
-const pedirConfirmacion = (a) => `No se puede deshacer. ${a.destructive_reason} ${pregunta(a)}`;
+const PREGUNTA_MASIVA = 'Explica el alcance del cambio y pide confirm: true solo con el sí de la persona.';
+const pregunta = (a) => (a.bulk ? PREGUNTA_MASIVA : a.sends ? PREGUNTA_ENVIO : PREGUNTA);
+const pedirConfirmacion = (a) => `${a.bulk ? 'Operación masiva.' : 'No se puede deshacer.'} ${a.destructive_reason} ${pregunta(a)}`;
 const NOTA = 'Con note: true queda como nota interna del chat y no le llega al contacto, pero pide confirm igual.';
 
 // La pregunta corta para la persona. En un envío dice qué se manda y a quién, con lo que trae params
@@ -128,6 +129,7 @@ const dado = (x) => x !== undefined && x !== null && corto(x) !== '' && !(Array.
 
 export function preguntaCorta(a, params = {}) {
   // Lo que no envía: el summary es un infinitivo («Borrar contactos»).
+  if (a.bulk) return `¿Confirmas ${a.summary.charAt(0).toLowerCase()}${a.summary.slice(1)}?`;
   if (!a.sends) return `¿Confirmas ${a.summary.charAt(0).toLowerCase()}${a.summary.slice(1)}? No se puede deshacer.`;
   const p = params;
   let que = '';
@@ -150,7 +152,7 @@ export function ayuda(tool, cual, { readOnly = false } = {}) {
     return {
       tool: tool.name,
       actions: Object.fromEntries(
-        Object.entries(acciones).map(([n, a]) => [n, `${a.summary}${a.required.length ? ` (${a.required.join(', ')})` : ''}${a.destructive ? ' [no se deshace]' : ''}`]),
+        Object.entries(acciones).map(([n, a]) => [n, `${a.summary}${a.required.length ? ` (${a.required.join(', ')})` : ''}${a.bulk ? ' [requiere confirmación]' : a.destructive ? ' [no se deshace]' : ''}`]),
       ),
       next: 'help con params.action da los parámetros y un ejemplo.',
     };
@@ -189,6 +191,7 @@ const numero = (x) => (x === null || x.trim() === '' || !Number.isFinite(Number(
 export function metaDe(res, ms) {
   const h = res.headers;
   const meta = { http_status: res.status };
+  if (h.get('idempotent-replayed') === 'true') meta.idempotent_replayed = true;
   const id = h.get('x-request-id');
   if (id) meta.request_id = id;
   const limite = { limit: numero(h.get('x-ratelimit-limit')), remaining: numero(h.get('x-ratelimit-remaining')), reset: numero(h.get('x-ratelimit-reset')) };
@@ -203,7 +206,7 @@ export function metaDe(res, ms) {
   return meta;
 }
 
-export async function llamarApi(ctx, metodo, ruta, { query, body } = {}) {
+export async function llamarApi(ctx, metodo, ruta, { query, body, idempotencyKey } = {}) {
   if (!ctx.apiKey) {
     return {
       status: 0,
@@ -218,6 +221,7 @@ export async function llamarApi(ctx, metodo, ruta, { query, body } = {}) {
   const url = new URL(ctx.baseUrl + ruta);
   for (const [k, v] of query || []) url.searchParams.append(k, v);
   const headers = { Authorization: `Bearer ${ctx.apiKey}`, Accept: 'application/json', 'User-Agent': `funnelchat-mcp/${VERSION}` };
+  if (idempotencyKey !== undefined) headers['Idempotency-Key'] = idempotencyKey;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   const ahora = ctx.ahora ?? (() => performance.now());
   const inicio = ahora();
@@ -317,6 +321,7 @@ export function recortar(cuerpo, max = MAX_RESPUESTA, accion = undefined) {
 
 async function ejecutar(ctx, a, valores) {
   let ruta = a.path;
+  let idempotencyKey;
   const query = [];
   let body = a.body === 'object' ? {} : undefined;
   // Cada param viaja con el nombre de la API (perPage, {device}); el id de la ruta que la API pide también
@@ -327,14 +332,30 @@ async function ejecutar(ctx, a, valores) {
     if (def.in === 'path') {
       ruta = ruta.replace(`{${n}}`, encodeURIComponent(String(v)));
       if (def.copia && a.body === 'object') body[def.copia] = v;
-    } else if (def.in === 'query') query.push(...aQuery(n, v, def));
+    } else if (def.in === 'header' && n === 'Idempotency-Key') idempotencyKey = v;
+    else if (def.in === 'query') query.push(...aQuery(n, v, def));
     else if (a.body === 'array' && k === 'items') body = v;
     else if (a.body === 'object') body[n] = v;
   }
-  const r = await llamarApi(ctx, a.method, ruta, { query, body });
+  const r = await llamarApi(ctx, a.method, ruta, { query, body, idempotencyKey });
   if (!r.ok) {
     const det = r.body && typeof r.body === 'object' && !Array.isArray(r.body) ? r.body : { message: r.body };
     const out = { status: r.status, ...det };
+    if (out.error === 'provider_unsupported' && a.path.includes('/transmission-lists')) {
+      out.next_step ??= 'Usa un número conectado por QR para gestionar listas de transmisión.';
+    }
+    if (out.error === 'idempotency_key_mismatch') out.next_step ??= 'Reintenta con el mismo cuerpo o usa otra clave para una operación nueva.';
+    if (out.error_code === 'broadcast_not_running') out.next_step ??= 'Consulta la difusión con broadcasts action=get. Solo se puede pausar un envío en curso.';
+    const pasos = {
+      401: 'Comprueba la clave de API con status.',
+      403: `Comprueba el permiso ${a.permission || 'de la acción'} en la clave de API.`,
+      404: 'Comprueba que el recurso exista en esta cuenta.',
+      409: 'Consulta el estado actual del recurso antes de volver a intentarlo.',
+      429: 'Espera el tiempo indicado en retry_after antes de continuar.',
+    };
+    out.next_step ??= pasos[r.status] ?? (r.status >= 500 || !r.status
+      ? 'Comprueba si la operación se completó antes de reintentar.'
+      : 'Revisa los parámetros de la acción con help antes de volver a intentarlo.');
     if (r.retryAfter) out.retry_after = Number(r.retryAfter);
     if (r.deprecation) out.deprecation = r.deprecation;
     if (r.meta) out._meta = r.meta;
@@ -519,7 +540,7 @@ export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = f
     // Una escritura en el modo de solo lectura está bloqueada, no falta: lo mismo al llamarla y en su help.
     const bloqueada = (cual) =>
       readOnly && propia(tool.actions, cual)
-        ? error({ error: 'read_only', message: `${name}.${cual} cambia datos y este servidor es de solo lectura.`, actions: listaAcciones })
+        ? error({ error: 'read_only', next_step: 'Usa un servidor con escritura habilitada para esta acción.', message: `${name}.${cual} cambia datos y este servidor es de solo lectura.`, actions: listaAcciones })
         : null;
 
     if (accion === 'help') {
@@ -543,12 +564,14 @@ export function crearServidor({ apiKey, baseUrl = BASE_POR_DEFECTO, readOnly = f
 
     // El error es corto: qué parámetro está mal y cómo pedir el help, no el help entero.
     const v = validarParams(a, params);
-    if (v.error) return error({ ...v.error, hint: `${name} action=help params.action=${accion} da sus parámetros` });
+    if (v.error) return error({ ...v.error, next_step: 'Revisa los parámetros con help y corrige los campos indicados.', hint: `${name} action=help params.action=${accion} da sus parámetros` });
 
     if (a.destructive && args.confirm !== true) {
       return error({
         error: 'confirmation_required',
-        message: `No se llamó a ${name}.${accion} porque no se puede deshacer. ${a.destructive_reason}${a.sends && v.valores.note === true ? ` ${NOTA}` : ''} ${pregunta(a)}`,
+        next_step: pregunta(a),
+        message: a.bulk ? `No se llamó a ${name}.${accion}. ${pedirConfirmacion(a)}` :
+          `No se llamó a ${name}.${accion} porque no se puede deshacer. ${a.destructive_reason}${a.sends && v.valores.note === true ? ` ${NOTA}` : ''} ${pregunta(a)}`,
         ask: preguntaCorta(a, v.valores),
         action: `${name}.${accion}`,
         params,

@@ -32,10 +32,12 @@
     {
       "name": "messages",
       "title": "Mensajes",
-      "description": "Mandar mensajes y plantillas, ver un mensaje, marcarlo leído, reaccionar, reenviar y mandar formularios.",
+      "description": "Mensajes, plantillas, estados, listas de transmisión, catálogo y pedidos.",
       "grupos": [
         "Mensajes",
-        "Atender una conversación"
+        "Atender una conversación",
+        "Catálogo y pedidos",
+        "Estados y listas de transmisión"
       ],
       "quitar": [
         "contacts",
@@ -65,7 +67,7 @@
     {
       "name": "contacts",
       "title": "Contactos",
-      "description": "Contactos: ver, crear, editar y borrar, su ventana de 24 h, sus notas y su puntaje.",
+      "description": "Contactos: ver, crear, editar y borrar, su ventana de 24 h, sus notas y su puntaje. Bloqueos, denuncias, foto y borrado de chat.",
       "grupos": [
         "Contactos",
         "Notas",
@@ -151,7 +153,7 @@
     {
       "name": "broadcasts",
       "title": "Difusiones",
-      "description": "Difusiones: ver, buscar contactos, costo, estadísticas, cancelar y carpetas.",
+      "description": "Difusiones: crear, editar, iniciar, pausar, reanudar, cancelar, costos y estadísticas.",
       "grupos": [
         "Difusiones"
       ],
@@ -267,12 +269,55 @@
     "GET /api/v1/scheduled-messages/{scheduledMessage}/readed-played-rates": "get_scheduled_message_rates",
     "POST /api/v1/devices/{device}/clean": "disconnect",
     "POST /api/v1/campaigns/{campaign}/status": "set_status",
-    "DELETE /api/v1/scheduled-messages/{scheduledMessage}": "cancel_scheduled_message"
+    "DELETE /api/v1/scheduled-messages/{scheduledMessage}": "cancel_scheduled_message",
+    "POST /api/v1/broadcasts": "create",
+    "PUT /api/v1/broadcasts/{broadcast}": "update",
+    "POST /api/v1/broadcasts/{broadcast}/start": "start",
+    "POST /api/v1/broadcasts/{broadcast}/pause": "pause",
+    "POST /api/v1/broadcasts/{broadcast}/resume": "resume",
+    "POST /api/v1/contacts/{contact}/refresh-image": "refresh_image",
+    "DELETE /api/v1/contacts/{contact}/chat": "delete_chat",
+    "POST /api/v1/contacts/{contact}/message/cta-buttons": "send_cta_buttons",
+    "POST /api/v1/contacts/{contact}/message/video-note": "send_video_note",
+    "PUT /api/v1/contacts/{contact}/messages/{message}": "edit",
+    "DELETE /api/v1/contacts/{contact}/messages/{message}": "delete",
+    "GET /api/v1/devices/{device}/catalog/products": "list_products",
+    "POST /api/v1/devices/{device}/catalog/products": "create_product",
+    "GET /api/v1/devices/{device}/catalog/products/{product}": "get_product",
+    "DELETE /api/v1/devices/{device}/catalog/products/{product}": "delete_product",
+    "GET /api/v1/devices/{device}/catalog/numbers/{phone}/products": "list_number_products",
+    "GET /api/v1/devices/{device}/catalog/collections": "list_collections",
+    "POST /api/v1/devices/{device}/catalog/collections": "create_collection",
+    "PUT /api/v1/devices/{device}/catalog/collections/{collection}": "update_collection",
+    "DELETE /api/v1/devices/{device}/catalog/collections/{collection}": "delete_collection",
+    "GET /api/v1/devices/{device}/catalog/collections/{collection}/products": "list_collection_products",
+    "POST /api/v1/devices/{device}/catalog/collections/{collection}/products": "add_collection_products",
+    "DELETE /api/v1/devices/{device}/catalog/collections/{collection}/products/{product}": "remove_collection_product",
+    "PUT /api/v1/devices/{device}/catalog/config": "update_catalog_config",
+    "POST /api/v1/devices/{device}/whatsapp-status": "publish_status",
+    "POST /api/v1/devices/{device}/whatsapp-status/{status}/reply": "reply_status",
+    "GET /api/v1/devices/{device}/transmission-lists": "list_transmission_lists",
+    "POST /api/v1/devices/{device}/transmission-lists": "create_transmission_list",
+    "PUT /api/v1/devices/{device}/transmission-lists/{list}": "update_transmission_list",
+    "DELETE /api/v1/devices/{device}/transmission-lists/{list}": "delete_transmission_list",
+    "POST /api/v1/contacts/{contact}/message/location": "send_location",
+    "POST /api/v1/contacts/{contact}/message/carousel": "send_carousel",
+    "POST /api/v1/contacts/{contact}/message/otp": "send_otp",
+    "POST /api/v1/contacts/{contact}/message/product": "send_product",
+    "POST /api/v1/contacts/{contact}/message/catalog": "send_catalog",
+    "POST /api/v1/contacts/{contact}/message/order": "send_order",
+    "POST /api/v1/contacts/{contact}/message/pix": "send_pix",
+    "PUT /api/v1/contacts/{contact}/messages/{message}/pin": "pin",
+    "DELETE /api/v1/contacts/{contact}/messages/{message}/pin": "unpin",
+    "PUT /api/v1/contacts/{contact}/block": "block",
+    "POST /api/v1/contacts/{contact}/report": "report",
+    "GET /api/v1/devices/{device}/blocked-contacts": "list_blocked"
   },
   "destructivas": {
     "_comment": "La spec dice qué no se deshace con x-fc-destructive y qué se pierde con su aviso «No se puede deshacer». Aquí va solo lo que la spec no marca, o marca false y el MCP pide confirmación igual; el texto es lo que el modelo le cuenta a la persona antes de preguntarle. Cuando la spec marque una, el generador avisa que sobra.",
     "DELETE /api/v1/forms/{id}": "Borra el borrador del formulario: la API no tiene cómo recuperarlo y hay que armarlo de nuevo.",
-    "POST /api/v1/groups/{group}/join-requests/reject": "Rechaza las solicitudes: esas personas tienen que pedir entrar de nuevo."
+    "POST /api/v1/groups/{group}/join-requests/reject": "Rechaza las solicitudes: esas personas tienen que pedir entrar de nuevo.",
+    "PUT /api/v1/contacts/{contact}/messages/{message}": "El destinatario verá el cambio del mensaje."
   },
   "envios": {
     "_comment": "Lo que manda un WhatsApp: le llega a alguien en cuanto sale y no se retira, así que pide confirm aunque la spec lo marque x-fc-destructive false. El texto es lo que el modelo le cuenta a la persona; el MCP suma la pregunta (ask) con lo que se manda y a quién.",
@@ -282,7 +327,18 @@
     "POST /api/v1/contacts/{contact}/message": "El mensaje le llega por WhatsApp al contacto en cuanto sale y no hay cómo retirarlo.",
     "POST /api/v1/contacts/{contact}/messages/{message}/forward": "El mensaje les llega por WhatsApp a todos los destinos en cuanto sale y no hay cómo retirarlo.",
     "POST /api/v1/contacts/{contact}/message/form": "El formulario le llega por WhatsApp al contacto en cuanto sale y no hay cómo retirarlo.",
-    "POST /api/v1/groups/{group}/messages": "El mensaje les llega por WhatsApp a todos los del grupo en cuanto sale y no hay cómo retirarlo."
+    "POST /api/v1/groups/{group}/messages": "El mensaje les llega por WhatsApp a todos los del grupo en cuanto sale y no hay cómo retirarlo.",
+    "POST /api/v1/contacts/{contact}/message/cta-buttons": "El contacto recibirá el botón con el enlace.",
+    "POST /api/v1/contacts/{contact}/message/video-note": "El contacto recibirá el video redondo.",
+    "POST /api/v1/devices/{device}/whatsapp-status": "El estado quedará visible para la audiencia del número.",
+    "POST /api/v1/devices/{device}/whatsapp-status/{status}/reply": "El autor del estado recibirá la respuesta.",
+    "POST /api/v1/contacts/{contact}/message/location": "El contacto recibirá las coordenadas de la ubicación.",
+    "POST /api/v1/contacts/{contact}/message/carousel": "El contacto recibirá todas las tarjetas del carrusel.",
+    "POST /api/v1/contacts/{contact}/message/otp": "El contacto recibirá el código para copiar.",
+    "POST /api/v1/contacts/{contact}/message/product": "El contacto recibirá la ficha del producto.",
+    "POST /api/v1/contacts/{contact}/message/catalog": "El contacto recibirá el catálogo.",
+    "POST /api/v1/contacts/{contact}/message/order": "El contacto recibirá el pedido. Los cambios de estado y pago siguen en validación y no están disponibles.",
+    "POST /api/v1/contacts/{contact}/message/pix": "El contacto recibirá la clave PIX para copiar."
   },
   "no_destructivas": {
     "_comment": "Lo que parece un borrado, la spec no marca con x-fc-destructive y se deshace con otra acción: no pide confirm. Si la spec lo marca false, el generador avisa que sobra."
@@ -578,6 +634,80 @@
     "forms.create": {
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "template_key": "lead"
+    },
+    "templates.sync_from_meta": {
+      "device": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX"
+    },
+    "broadcasts.create": {
+      "name": "Black Friday clientes VIP",
+      "device_id": "dev_AEW0Gibzils4BOTakmeDLER",
+      "message": {
+        "type": 2,
+        "template_id": "tpl_A9Acuxz2VtEFqJsjXIgGtMj"
+      },
+      "audience": {
+        "tags": [
+          "tag_AQbPn5V7HgdTfAC4R2C22H8"
+        ]
+      },
+      "dry_run": true
     }
+  },
+  "pendientes": [
+    "POST /api/v1/devices/{device}/channels",
+    "POST /api/v1/groups/{group}/leave",
+    "POST /api/v1/groups/join",
+    "GET /api/v1/groups/invitation-metadata",
+    "POST /api/v1/devices/{device}/communities",
+    "GET /api/v1/devices/{device}/communities",
+    "GET /api/v1/communities/{community}",
+    "PUT /api/v1/communities/{community}",
+    "DELETE /api/v1/communities/{community}",
+    "POST /api/v1/communities/{community}/admins",
+    "DELETE /api/v1/communities/{community}/admins",
+    "DELETE /api/v1/communities/{community}/participants",
+    "POST /api/v1/communities/{community}/groups",
+    "DELETE /api/v1/communities/{community}/groups/{group}",
+    "PUT /api/v1/communities/{community}/settings",
+    "POST /api/v1/communities/{community}/invite-link/renew",
+    "PUT /api/v1/groups/{group}/messages/{message}/pin",
+    "DELETE /api/v1/groups/{group}/messages/{message}/pin",
+    "PUT /api/v1/groups/{group}/messages/{message}/event",
+    "GET /api/v1/channels/{channel}",
+    "PUT /api/v1/channels/{channel}",
+    "DELETE /api/v1/channels/{channel}",
+    "GET /api/v1/channels/search",
+    "PUT /api/v1/channels/{channel}/follow",
+    "DELETE /api/v1/channels/{channel}/follow",
+    "PUT /api/v1/channels/{channel}/mute",
+    "DELETE /api/v1/channels/{channel}/mute",
+    "PUT /api/v1/channels/{channel}/settings",
+    "POST /api/v1/channels/{channel}/admins/invite",
+    "DELETE /api/v1/channels/{channel}/admins/invite",
+    "POST /api/v1/channels/{channel}/admins/accept",
+    "DELETE /api/v1/channels/{channel}/admins/{phone}",
+    "POST /api/v1/channels/{channel}/transfer-ownership",
+    "GET /api/v1/channels/{channel}/subscribers",
+    "POST /api/v1/devices/delete",
+    "GET /api/v1/devices/{device}/business-profile",
+    "PATCH /api/v1/devices/{device}/business-profile",
+    "GET /api/v1/devices/{device}/business-profile/categories",
+    "POST /api/v1/devices/{device}/pairing-code",
+    "POST /api/v1/devices/{device}/phone-check",
+    "PUT /api/v1/devices/{device}/proxy",
+    "DELETE /api/v1/devices/{device}/proxy",
+    "GET /api/v1/devices/{device}/profile",
+    "PUT /api/v1/devices/{device}/profile",
+    "PUT /api/v1/devices/{device}/privacy",
+    "GET /api/v1/devices/{device}/privacy/disallowed-contacts"
+  ],
+  "masivas": {
+    "POST /api/v1/broadcasts": "Puede programar un envío masivo. Usa dry_run para estimar sin crear.",
+    "PUT /api/v1/broadcasts/{broadcast}": "Cambia la difusión para todos sus destinatarios.",
+    "POST /api/v1/broadcasts/{broadcast}/pause": "Se interrumpe el envío a los contactos pendientes.",
+    "POST /api/v1/devices/{device}/catalog/collections/{collection}/products": "Se modifica la colección del catálogo en WhatsApp.",
+    "POST /api/v1/devices/{device}/transmission-lists": "Se modifica la lista de destinatarios de WhatsApp.",
+    "PUT /api/v1/devices/{device}/transmission-lists/{list}": "Se modifica la lista de destinatarios de WhatsApp.",
+    "POST /api/v1/devices/{device}/catalog/collections": "La colección puede incluir varios productos del catálogo."
   }
 }

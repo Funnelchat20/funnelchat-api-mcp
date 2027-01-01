@@ -92,22 +92,22 @@ Los parámetros tienen un solo nombre en todos los tools, en snake_case: `per_pa
 
 <!-- TOOLS:INICIO (lo escribe npm run generate) -->
 
-Generado desde la spec del portal v0.7.0-54-g5c9ed62 (sha256 `b98c53bd7dc1…`): 260 llamadas en 18 tools por recurso, más `status` y `search_docs`.
+Generado desde la spec del portal v0.7.0-69-g5f76875 (sha256 `4dd30488b332…`): 302 llamadas en 18 tools por recurso, más `status` y `search_docs`.
 
 | Tool | Qué hace | Acciones | Lecturas | No se deshacen |
 | --- | --- | ---: | ---: | ---: |
 | `numbers` | Números de WhatsApp: ver, crear por QR, editar, desconectar, salud, cola de mensajes y Conversions API. | 22 | 10 | 5 |
 | `connect_links` | Links para conectar un número por QR, tuyo o de un cliente, o para reconectarlo. | 4 | 2 | 1 |
-| `messages` | Mandar mensajes y plantillas, ver un mensaje, marcarlo leído, reaccionar, reenviar y mandar formularios. | 11 | 1 | 6 |
+| `messages` | Mensajes, plantillas, estados, listas de transmisión, catálogo y pedidos. | 43 | 7 | 26 |
 | `conversations` | Conversaciones: mensajes con un contacto, listar, contar, marcar leídas y respuestas rápidas. | 13 | 8 | 1 |
-| `contacts` | Contactos: ver, crear, editar y borrar, su ventana de 24 h, sus notas y su puntaje. | 16 | 8 | 2 |
+| `contacts` | Contactos: ver, crear, editar y borrar, su ventana de 24 h, sus notas y su puntaje. Bloqueos, denuncias, foto y borrado de chat. | 21 | 9 | 4 |
 | `tags` | Etiquetas: crearlas, editarlas y ponerlas o quitarlas a contactos. | 9 | 4 | 1 |
 | `custom_fields` | Campos personalizados y sus valores en cada contacto. | 8 | 3 | 1 |
 | `templates` | Plantillas de WhatsApp: ver, crear, editar, traer de Meta, métricas y borrar. | 7 | 3 | 1 |
 | `groups` | Grupos de WhatsApp: ver, seguir, mandarles un mensaje, participantes y canales. | 11 | 9 | 1 |
 | `group_actions` | Cambiar un grupo: crearlo, participantes, admins, nombre, foto, link y solicitudes. | 16 | 4 | 3 |
 | `campaigns` | Campañas de grupos: crear, editar, pausar y borrar; envíos programados a grupos: programar, editar y cancelar; y estadísticas. | 35 | 28 | 2 |
-| `broadcasts` | Difusiones: ver, buscar contactos, costo, estadísticas, cancelar y carpetas. | 16 | 10 | 3 |
+| `broadcasts` | Difusiones: crear, editar, iniciar, pausar, reanudar, cancelar, costos y estadísticas. | 21 | 10 | 8 |
 | `automations` | Flujos: verlos, sus contactos, cancelar una ejecución, pausar a un contacto y carpetas. | 16 | 11 | 2 |
 | `forms` | Formularios de WhatsApp: ver, crear, publicar, números, versiones y respuestas. | 18 | 9 | 1 |
 | `boards` | Tableros: etapas y mover contactos entre ellas. | 16 | 5 | 2 |

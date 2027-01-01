@@ -234,6 +234,8 @@ export function esquema(s, prof = 0) {
   if (t.length) out.t = t;
   if (s.enum) out.e = s.enum;
   else if (s.const !== undefined) out.e = [s.const];
+  if (s.minItems !== undefined) out.minItems = s.minItems;
+  if (s.maxItems !== undefined) out.maxItems = s.maxItems;
   if (t.includes('array') && s.items && prof < 8) out.i = esquema(s.items, prof + 1);
   if ((t.includes('object') || s.properties) && prof < 8) {
     if (s.properties) {
@@ -290,6 +292,8 @@ export function motivoDeLaSpec(op) {
 // ---------- ejemplos que se arman solos ----------
 
 const POR_NOMBRE = {
+  collection: '123456789',
+  product: '987654321',
   phone: '5491122334455',
   text: 'Hola, Ana',
   name: 'Ana',
@@ -388,6 +392,7 @@ function nombreAccion(metodo, ruta, quitar, op) {
 // El nombre de la API queda en `api` y sigue valiendo como alias. Lo de adentro de un objeto o de una
 // lista viaja tal cual.
 export function nombreCanonico(nombre, def) {
+  if (def.in === 'header' && nombre === 'Idempotency-Key') return 'idempotency_key';
   let c = nombre.includes('_') ? nombre.toLowerCase() : nombre.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase();
   if (def.in === 'path' && !def.enum && !/(^|_)u?id$/.test(c)) c += /^uid\b/i.test(def.desc || '') ? '_uid' : '_id';
   return c;
@@ -441,7 +446,7 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
   spec = specObj;
   const avisos = [];
   const nombres = sinComentarios(diseno.nombres);
-  const destructivas = sinComentarios(diseno.destructivas);
+  const destructivas = { ...sinComentarios(diseno.destructivas), ...diseno.masivas };
   const noDestructivas = sinComentarios(diseno.no_destructivas);
   const envios = sinComentarios(diseno.envios);
   const lecturasPost = sinComentarios(diseno.lecturas_por_post);
@@ -451,17 +456,21 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
   const usados = { nombres: new Set(), destructivas: new Set(), noDestructivas: new Set(), envios: new Set(), lecturas: new Set(), escrituras: new Set(), parches: new Set(), ejemplos: new Set() };
 
   // Las operaciones de la spec, por grupo del portal (tags[0]).
+  // El portal publica varias tandas juntas. Solo se omiten operaciones enumeradas explícitamente.
+  const pendientes = new Set(diseno.pendientes);
   const porGrupo = new Map();
   for (const [ruta, item] of Object.entries(spec.paths || {})) {
     for (const m of METODOS) {
       const op = item[m];
       if (!op) continue;
+      if (pendientes.delete(`${m.toUpperCase()} ${ruta}`)) continue;
       const g = op.tags?.[0];
       if (!g) throw new Error(`${m.toUpperCase()} ${ruta}: sin grupo (tags[0]) en la spec`);
       if (!porGrupo.has(g)) porGrupo.set(g, []);
       porGrupo.get(g).push([`${m.toUpperCase()} ${ruta}`, op, item]);
     }
   }
+  if (pendientes.size) throw new Error(`Pendientes sin llamada: ${[...pendientes].join(', ')}`);
   const ultimoEstatico = (ruta) => ruta.split('/').filter((s) => s && !s.startsWith('{')).at(-1);
   const asignadas = new Map();
   const tools = [];
@@ -490,14 +499,14 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
       const obligatorios = [];
       const props = {};
       for (const p of [...(item.parameters || []), ...(op.parameters || [])].map(ref)) {
-        if (p.in === 'header' || p.in === 'cookie') continue;
+        if ((p.in === 'header' && p.name !== 'Idempotency-Key') || p.in === 'cookie') continue;
         const nom = p.name.replace(/\[\]$/, '');
         const s = p.schema || {};
         params[nom] = { in: p.in, type: forma(s), schema: esquema(s) };
         const e = enumDe(s);
         if (e?.length) params[nom].enum = e;
         if (typeof ref(s).maximum === 'number') params[nom].max = ref(s).maximum;
-        const d = corta(p.description || ref(s).description);
+        const d = p.in === 'header' ? p.description : corta(p.description || ref(s).description);
         if (d) params[nom].desc = d;
         if (p.name.endsWith('[]')) params[nom].brackets = true;
         props[nom] = s;
@@ -515,7 +524,7 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
         } else {
           cuerpo = 'object';
           const o = aplanar(s);
-          const req = new Set(o.required || []);
+          const req = new Set(op.requestBody.required === false ? [] : o.required || []);
           for (const [k, v] of Object.entries(o.properties || {})) {
             if (params[k]) throw new Error(`${clave}: el campo «${k}» del cuerpo choca con un parámetro`);
             params[k] = { in: 'body', type: forma(v), schema: esquema(v) };
@@ -674,6 +683,7 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
         example_from: origenEj,
       };
       if (destructiva) accion.destructive_reason = motivo;
+      if (diseno.masivas?.[clave]) accion.bulk = true;
       if (envio) accion.sends = true;
       if (Object.keys(canon.quitados).length) accion.unavailable = canon.quitados;
       acciones[nombre] = accion;
