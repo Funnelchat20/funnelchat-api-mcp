@@ -1,15 +1,15 @@
 {
   "description": "De dónde salió docs/indice.json. Lo escribe `npm run docs -- --portal <carpeta>`; no se edita a mano.",
   "file": "docs/indice.json",
-  "sha256": "7c903d0481217d048ac1e2ad86be87699b43d6d442194c2dbb5803fccfadcb51",
+  "sha256": "cf71017f0bd8fe2e44ea63910412bc738422efe18d053a89ed27350866ae6869",
   "source": {
-    "portal_version": "v0.7.0-54-g5c9ed62",
+    "portal_version": "v0.7.0-69-g5f76875",
     "repository": "https://github.com/Funnelchat20/developers-portal.git",
     "branch": "main",
-    "commit": "5c9ed623381df7c7474c6c975b6ba2c73fc18eb4",
+    "commit": "5f76875bb962105da9be1ee4088e5ad8e5c86315",
     "folder": "public",
-    "files": 355
+    "files": 451
   },
-  "sections": 875,
-  "imported_at": "2026-11-27T21:02:49.141Z"
+  "sections": 1078,
+  "imported_at": "2027-01-01T20:58:56.855Z"
 }

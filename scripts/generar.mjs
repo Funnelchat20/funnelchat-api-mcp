@@ -234,6 +234,8 @@ export function esquema(s, prof = 0) {
   if (t.length) out.t = t;
   if (s.enum) out.e = s.enum;
   else if (s.const !== undefined) out.e = [s.const];
+  if (s.minItems !== undefined) out.minItems = s.minItems;
+  if (s.maxItems !== undefined) out.maxItems = s.maxItems;
   if (t.includes('array') && s.items && prof < 8) out.i = esquema(s.items, prof + 1);
   if ((t.includes('object') || s.properties) && prof < 8) {
     if (s.properties) {
@@ -451,17 +453,21 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
   const usados = { nombres: new Set(), destructivas: new Set(), noDestructivas: new Set(), envios: new Set(), lecturas: new Set(), escrituras: new Set(), parches: new Set(), ejemplos: new Set() };
 
   // Las operaciones de la spec, por grupo del portal (tags[0]).
+  // El portal publica varias tandas juntas. Solo se omiten operaciones enumeradas explícitamente.
+  const pendientes = new Set(diseno.pendientes);
   const porGrupo = new Map();
   for (const [ruta, item] of Object.entries(spec.paths || {})) {
     for (const m of METODOS) {
       const op = item[m];
       if (!op) continue;
+      if (pendientes.delete(`${m.toUpperCase()} ${ruta}`)) continue;
       const g = op.tags?.[0];
       if (!g) throw new Error(`${m.toUpperCase()} ${ruta}: sin grupo (tags[0]) en la spec`);
       if (!porGrupo.has(g)) porGrupo.set(g, []);
       porGrupo.get(g).push([`${m.toUpperCase()} ${ruta}`, op, item]);
     }
   }
+  if (pendientes.size) throw new Error(`Pendientes sin llamada: ${[...pendientes].join(', ')}`);
   const ultimoEstatico = (ruta) => ruta.split('/').filter((s) => s && !s.startsWith('{')).at(-1);
   const asignadas = new Map();
   const tools = [];
@@ -504,7 +510,8 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
         if ((p.required || p.in === 'path') && !obligatorios.includes(nom)) obligatorios.push(nom);
       }
       let cuerpo = null;
-      const cont = op.requestBody?.content?.['application/json'];
+      const contenido = parches[clave]?.sin_cuerpo ? undefined : op.requestBody?.content;
+      const cont = contenido?.['application/json'];
       if (cont?.schema) {
         const s = ref(cont.schema);
         if (tipos(s).includes('array')) {
@@ -528,7 +535,7 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
             if (req.has(k)) obligatorios.push(k);
           }
         }
-      } else if (op.requestBody?.content && !cont) {
+      } else if (contenido && !cont) {
         avisos.push(`${clave}: el cuerpo no es JSON (${Object.keys(op.requestBody.content).join(', ')}); el MCP manda JSON`);
       }
 
@@ -659,7 +666,7 @@ export function generar(specObj, diseno, { anterior = null, permitirCambios = fa
 
       const canon = canonizar(clave, params, obligatorios, quitados, ej);
       const accion = {
-        summary: op.summary,
+        summary: parche?.summary ?? op.summary,
         method: metodo,
         path: ruta,
         grupo: op.tags[0],

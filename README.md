@@ -92,11 +92,11 @@ Los parámetros tienen un solo nombre en todos los tools, en snake_case: `per_pa
 
 <!-- TOOLS:INICIO (lo escribe npm run generate) -->
 
-Generado desde la spec del portal v0.7.0-54-g5c9ed62 (sha256 `b98c53bd7dc1…`): 260 llamadas en 18 tools por recurso, más `status` y `search_docs`.
+Generado desde la spec del portal v0.7.0-69-g5f76875 (sha256 `4dd30488b332…`): 272 llamadas en 18 tools por recurso, más `status` y `search_docs`.
 
 | Tool | Qué hace | Acciones | Lecturas | No se deshacen |
 | --- | --- | ---: | ---: | ---: |
-| `numbers` | Números de WhatsApp: ver, crear por QR, editar, desconectar, salud, cola de mensajes y Conversions API. | 22 | 10 | 5 |
+| `numbers` | Números de WhatsApp: conexión, verificación de teléfonos, perfiles, privacidad, proxy, salud, cola y Conversions API. | 34 | 15 | 6 |
 | `connect_links` | Links para conectar un número por QR, tuyo o de un cliente, o para reconectarlo. | 4 | 2 | 1 |
 | `messages` | Mandar mensajes y plantillas, ver un mensaje, marcarlo leído, reaccionar, reenviar y mandar formularios. | 11 | 1 | 6 |
 | `conversations` | Conversaciones: mensajes con un contacto, listar, contar, marcar leídas y respuestas rápidas. | 13 | 8 | 1 |

@@ -161,3 +161,14 @@ test('«constructor», «toString» o «__proto__» no son parámetros ni accion
   }
   assert.equal(api.pedidos.length, 0);
 });
+
+test('templates.sync_from_meta sigue sin cuerpo y no crea plantillas', async () => {
+  const { llamar, api } = await conectar();
+  const action = 'sync_from_meta';
+  const params = { device_id: 'dev_prueba' };
+  const alta = await llamar('templates', { action, params: { ...params, name: 'ventas' } });
+  assert.equal(alta.datos.error, 'unknown_params');
+  assert.equal(api.pedidos.length, 0);
+  await llamar('templates', { action, params });
+  assert.equal(api.pedidos[0].body, undefined);
+});

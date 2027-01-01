@@ -61,7 +61,7 @@ test('cada lectura, llamada solo con los obligatorios que dice el schema, pasa l
       n++;
     }
   }
-  assert.equal(n, 141);
+  assert.equal(n, 146);
 });
 
 test('help da el tope de per_page, y los listados sin obligatorios traen un ejemplo con el tamaño de página', async () => {

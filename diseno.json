@@ -4,7 +4,7 @@
     {
       "name": "numbers",
       "title": "Números",
-      "description": "Números de WhatsApp: ver, crear por QR, editar, desconectar, salud, cola de mensajes y Conversions API.",
+      "description": "Números de WhatsApp: conexión, verificación de teléfonos, perfiles, privacidad, proxy, salud, cola y Conversions API.",
       "grupos": [
         "Números",
         "Cola de mensajes de un número",
@@ -267,7 +267,19 @@
     "GET /api/v1/scheduled-messages/{scheduledMessage}/readed-played-rates": "get_scheduled_message_rates",
     "POST /api/v1/devices/{device}/clean": "disconnect",
     "POST /api/v1/campaigns/{campaign}/status": "set_status",
-    "DELETE /api/v1/scheduled-messages/{scheduledMessage}": "cancel_scheduled_message"
+    "DELETE /api/v1/scheduled-messages/{scheduledMessage}": "cancel_scheduled_message",
+    "POST /api/v1/devices/delete": "bulk_delete",
+    "GET /api/v1/devices/{device}/business-profile": "get_business_profile",
+    "PATCH /api/v1/devices/{device}/business-profile": "update_business_profile",
+    "GET /api/v1/devices/{device}/business-profile/categories": "list_business_categories",
+    "POST /api/v1/devices/{device}/pairing-code": "pairing_code",
+    "POST /api/v1/devices/{device}/phone-check": "phone_check",
+    "PUT /api/v1/devices/{device}/proxy": "set_proxy",
+    "DELETE /api/v1/devices/{device}/proxy": "delete_proxy",
+    "GET /api/v1/devices/{device}/profile": "get_profile",
+    "PUT /api/v1/devices/{device}/profile": "update_profile",
+    "PUT /api/v1/devices/{device}/privacy": "update_privacy",
+    "GET /api/v1/devices/{device}/privacy/disallowed-contacts": "list_disallowed_contacts"
   },
   "destructivas": {
     "_comment": "La spec dice qué no se deshace con x-fc-destructive y qué se pierde con su aviso «No se puede deshacer». Aquí va solo lo que la spec no marca, o marca false y el MCP pide confirmación igual; el texto es lo que el modelo le cuenta a la persona antes de preguntarle. Cuando la spec marque una, el generador avisa que sobra.",
@@ -290,7 +302,8 @@
   "lecturas_por_post": {
     "_comment": "POST que solo leen: van en el modo --read-only.",
     "POST /api/v1/broadcasts/contacts": "Solo busca contactos.",
-    "POST /api/v1/broadcasts/contacts-count": "Solo cuenta contactos."
+    "POST /api/v1/broadcasts/contacts-count": "Solo cuenta contactos.",
+    "POST /api/v1/devices/{device}/phone-check": "Solo verifica teléfonos, sin enviar ni guardar."
   },
   "escrituras_por_get": {
     "_comment": "GET que guardan algo: quedan fuera del modo --read-only. Si la spec lo marca con x-fc-access write, el generador avisa que sobra.",
@@ -328,6 +341,23 @@
         "input_tag",
         "output_tag"
       ]
+    },
+    "POST /api/v1/devices/{device}/templates": {
+      "sin_cuerpo": true,
+      "motivo": "Con cuerpo esta ruta crea una plantilla. sync_from_meta solo sincroniza."
+    },
+    "PUT /api/v1/devices/{device}/profile": {
+      "summary": "Editar el nombre y el recado de WhatsApp",
+      "quitar_params": [
+        "picture"
+      ],
+      "motivo": "La foto se ofrece solo para consulta en el MCP."
+    },
+    "PATCH /api/v1/devices/{device}/business-profile": {
+      "quitar_params": [
+        "name"
+      ],
+      "motivo": "El perfil comercial no admite cambiar el nombre."
     }
   },
   "ejemplos": {
@@ -578,6 +608,88 @@
     "forms.create": {
       "device_id": "dev_Ac7Ku7iIZDXJTjdCu0UB1mX",
       "template_key": "lead"
+    },
+    "numbers.set_proxy": {
+      "device": "dev_prueba",
+      "url": "https://proxy.example:8080"
     }
-  }
+  },
+  "pendientes": [
+    "POST /api/v1/broadcasts",
+    "PUT /api/v1/broadcasts/{broadcast}",
+    "POST /api/v1/broadcasts/{broadcast}/start",
+    "POST /api/v1/broadcasts/{broadcast}/pause",
+    "POST /api/v1/broadcasts/{broadcast}/resume",
+    "POST /api/v1/contacts/{contact}/refresh-image",
+    "DELETE /api/v1/contacts/{contact}/chat",
+    "POST /api/v1/contacts/{contact}/message/cta-buttons",
+    "POST /api/v1/contacts/{contact}/message/video-note",
+    "PUT /api/v1/contacts/{contact}/messages/{message}",
+    "DELETE /api/v1/contacts/{contact}/messages/{message}",
+    "GET /api/v1/devices/{device}/catalog/products",
+    "POST /api/v1/devices/{device}/catalog/products",
+    "GET /api/v1/devices/{device}/catalog/products/{product}",
+    "DELETE /api/v1/devices/{device}/catalog/products/{product}",
+    "GET /api/v1/devices/{device}/catalog/numbers/{phone}/products",
+    "GET /api/v1/devices/{device}/catalog/collections",
+    "POST /api/v1/devices/{device}/catalog/collections",
+    "PUT /api/v1/devices/{device}/catalog/collections/{collection}",
+    "DELETE /api/v1/devices/{device}/catalog/collections/{collection}",
+    "GET /api/v1/devices/{device}/catalog/collections/{collection}/products",
+    "POST /api/v1/devices/{device}/catalog/collections/{collection}/products",
+    "DELETE /api/v1/devices/{device}/catalog/collections/{collection}/products/{product}",
+    "PUT /api/v1/devices/{device}/catalog/config",
+    "POST /api/v1/devices/{device}/whatsapp-status",
+    "POST /api/v1/devices/{device}/whatsapp-status/{status}/reply",
+    "GET /api/v1/devices/{device}/transmission-lists",
+    "POST /api/v1/devices/{device}/transmission-lists",
+    "PUT /api/v1/devices/{device}/transmission-lists/{list}",
+    "DELETE /api/v1/devices/{device}/transmission-lists/{list}",
+    "POST /api/v1/contacts/{contact}/message/location",
+    "POST /api/v1/contacts/{contact}/message/carousel",
+    "POST /api/v1/contacts/{contact}/message/otp",
+    "POST /api/v1/contacts/{contact}/message/product",
+    "POST /api/v1/contacts/{contact}/message/catalog",
+    "POST /api/v1/contacts/{contact}/message/order",
+    "POST /api/v1/contacts/{contact}/message/pix",
+    "PUT /api/v1/contacts/{contact}/messages/{message}/pin",
+    "DELETE /api/v1/contacts/{contact}/messages/{message}/pin",
+    "PUT /api/v1/contacts/{contact}/block",
+    "POST /api/v1/contacts/{contact}/report",
+    "GET /api/v1/devices/{device}/blocked-contacts",
+    "POST /api/v1/devices/{device}/channels",
+    "POST /api/v1/groups/{group}/leave",
+    "POST /api/v1/groups/join",
+    "GET /api/v1/groups/invitation-metadata",
+    "POST /api/v1/devices/{device}/communities",
+    "GET /api/v1/devices/{device}/communities",
+    "GET /api/v1/communities/{community}",
+    "PUT /api/v1/communities/{community}",
+    "DELETE /api/v1/communities/{community}",
+    "POST /api/v1/communities/{community}/admins",
+    "DELETE /api/v1/communities/{community}/admins",
+    "DELETE /api/v1/communities/{community}/participants",
+    "POST /api/v1/communities/{community}/groups",
+    "DELETE /api/v1/communities/{community}/groups/{group}",
+    "PUT /api/v1/communities/{community}/settings",
+    "POST /api/v1/communities/{community}/invite-link/renew",
+    "PUT /api/v1/groups/{group}/messages/{message}/pin",
+    "DELETE /api/v1/groups/{group}/messages/{message}/pin",
+    "PUT /api/v1/groups/{group}/messages/{message}/event",
+    "GET /api/v1/channels/{channel}",
+    "PUT /api/v1/channels/{channel}",
+    "DELETE /api/v1/channels/{channel}",
+    "GET /api/v1/channels/search",
+    "PUT /api/v1/channels/{channel}/follow",
+    "DELETE /api/v1/channels/{channel}/follow",
+    "PUT /api/v1/channels/{channel}/mute",
+    "DELETE /api/v1/channels/{channel}/mute",
+    "PUT /api/v1/channels/{channel}/settings",
+    "POST /api/v1/channels/{channel}/admins/invite",
+    "DELETE /api/v1/channels/{channel}/admins/invite",
+    "POST /api/v1/channels/{channel}/admins/accept",
+    "DELETE /api/v1/channels/{channel}/admins/{phone}",
+    "POST /api/v1/channels/{channel}/transfer-ownership",
+    "GET /api/v1/channels/{channel}/subscribers"
+  ]
 }
