@@ -51,7 +51,7 @@ export function resumenAcciones(acciones) {
   const lista = Object.entries(acciones);
   const leen = lista.filter(([, a]) => a.read_only).map(firma);
   const escriben = lista.filter(([, a]) => !a.read_only).map(firma);
-  return [leen.length ? `Leen: ${leen.join(', ')}.` : '', escriben.length ? `Escriben: ${escriben.join(', ')}.` : '', 'Entre paréntesis, lo obligatorio de params.']
+  return [leen.length ? `Leen: ${leen.join(', ')}.` : '', escriben.length ? `Escriben: ${escriben.join(', ')}.` : '', 'Paréntesis: params obligatorios.']
     .filter(Boolean)
     .join(' ');
 }
@@ -66,7 +66,7 @@ export function definiciones({ readOnly = false } = {}) {
     const destructiva = acciones.some((a) => a.destructive);
     const properties = {
       action: { type: 'string', enum: ['help', ...Object.keys(visibles)], description: resumenAcciones(visibles) },
-      params: { type: 'object', description: 'Parámetros de la acción. Tipos, opcionales y un ejemplo: action=help con params.action.' },
+      params: { type: 'object', description: 'Tipos y ejemplo: action=help, params.action.' },
     };
     if (destructiva) properties.confirm = { type: 'boolean', description: 'true solo con el sí de la persona.' };
     // Lo que no se dice vale lo que dice el protocolo: readOnlyHint false, destructiveHint true y
@@ -335,6 +335,13 @@ async function ejecutar(ctx, a, valores) {
   if (!r.ok) {
     const det = r.body && typeof r.body === 'object' && !Array.isArray(r.body) ? r.body : { message: r.body };
     const out = { status: r.status, ...det };
+    if (['Grupos', 'Acciones de grupo', 'Canales', 'Comunidades'].includes(a.grupo) && !out.next_step) {
+      if (out.error === 'provider_unsupported') out.next_step = 'Usa un número conectado por QR que admita esta acción.';
+      else if (r.status === 403) out.next_step = `Revisa el permiso ${a.permission} de la clave y el acceso al recurso.`;
+      else if (r.status === 429) out.next_step = 'Espera a que se restablezca el límite antes de reintentar.';
+      else if (r.status === 401) out.next_step = 'Comprueba que la clave de API siga vigente.';
+      else out.next_step = 'Revisa el dispositivo y los parámetros en la ayuda de la acción antes de reintentar.';
+    }
     if (r.retryAfter) out.retry_after = Number(r.retryAfter);
     if (r.deprecation) out.deprecation = r.deprecation;
     if (r.meta) out._meta = r.meta;
